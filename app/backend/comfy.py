@@ -20,6 +20,7 @@ import requests
 from .style_lora import is_acceleration_lora
 from .render_progress import render_progress
 from .h3_pipeline import MODEL, TEXT_ENCODER, adapt_h3_graph
+from .h3_timing import H3_CHAIN_CONTEXT_FRAMES
 from .audio import audio_duration, cut_audio, pad_audio
 from .local_model_lifecycle import release_local_models_before_video
 from .config import (
@@ -241,9 +242,11 @@ def inject_chain_workflow(
     workflow: dict[str, Any],
     *,
     is_first: bool,
+    prompt_mode: str = "multi_reference",
     prompt: str,
     reference_images: list[str],
     audio_name: str | None,
+    extra_audio_names: list[str] | None = None,
     duration: float,
     aspect: str,
     resolution: str,
@@ -259,7 +262,9 @@ def inject_chain_workflow(
     reference_video: str | None = None,
     reference_video_width: int = 0,
     reference_video_height: int = 0,
+    motion_context_video: str | None = None,
     drive_video_audio: bool = False,
+    audio_mode: str | None = None,
     source_as_reference: bool = True,
     exact_duration: bool = False,
     video_quality: str | None = None,
@@ -275,6 +280,10 @@ def inject_chain_workflow(
     framing / move the camera), which is what a product showcase wants — a clean
     cut between segments is acceptable and even desirable.
     """
+    if prompt_mode not in {
+        "text_to_video", "first_frame", "last_frame", "first_last", "multi_reference",
+    }:
+        raise ValueError("接龙提示词模式无效")
     result = apply_video_quality(workflow, video_quality)
 
     for node in result.values():
@@ -317,10 +326,13 @@ def inject_chain_workflow(
     # 人物图 / 产品图 / 风格图 references follow as extra identity/product/style
     # anchors. Unused slots keep the first image so ComfyUI never opens an empty
     # input path.
-    load_image_ids = [
-        str(node_id) for node_id, node in result.items()
-        if isinstance(node, dict) and node.get("class_type") == "LoadImage"
-    ]
+    load_image_ids = sorted(
+        (
+            str(node_id) for node_id, node in result.items()
+            if isinstance(node, dict) and node.get("class_type") == "LoadImage"
+        ),
+        key=lambda node_id: int(node_id) if node_id.isdigit() else 10**9,
+    )
     fallback = reference_images[0] if reference_images else ""
     for index, node_id in enumerate(load_image_ids):
         result[node_id]["inputs"]["image"] = (
@@ -335,6 +347,45 @@ def inject_chain_workflow(
         existing_ids = [int(node_id) for node_id in result if str(node_id).isdigit()]
         cond_inputs = cond_node["inputs"]
         next_id = (max(existing_ids) + 1) if existing_ids else 900
+        # The legacy e-commerce graph ships with three picture slots, while the
+        # H3 conditioning node accepts up to nine. Expand only when the current
+        # job actually supplies more pictures so one- and three-image relay
+        # graphs remain byte-for-byte compatible with their previous wiring.
+        for index in range(len(load_image_ids), min(9, len(reference_images))):
+            node_id = str(next_id)
+            next_id += 1
+            result[node_id] = {
+                "inputs": {"image": reference_images[index]},
+                "class_type": "LoadImage",
+                "_meta": {"title": f"接龙参考图 {index + 1}"},
+            }
+            load_image_ids.append(node_id)
+            cond_inputs[f"ref_images.ref_image_{index}"] = [node_id, 0]
+        if prompt_mode in {"first_frame", "last_frame", "first_last"}:
+            required = 2 if prompt_mode == "first_last" else 1
+            if len(reference_images) < required or len(load_image_ids) < required:
+                raise ValueError("当前接龙模式缺少所需的首帧或尾帧图片")
+            for key in list(cond_inputs):
+                if key.startswith("ref_images.") or key in {"first_frame", "last_frame"}:
+                    cond_inputs.pop(key, None)
+            first_id = load_image_ids[0]
+            result[first_id]["inputs"]["image"] = reference_images[0]
+            if prompt_mode in {"first_frame", "first_last"}:
+                cond_inputs["first_frame"] = [first_id, 0]
+            if prompt_mode == "last_frame":
+                cond_inputs["last_frame"] = [first_id, 0]
+            elif prompt_mode == "first_last":
+                last_id = load_image_ids[1]
+                result[last_id]["inputs"]["image"] = reference_images[1]
+                cond_inputs["last_frame"] = [last_id, 0]
+            cond_inputs["task_type"] = {
+                "first_frame": "I2VA", "last_frame": "L2VA", "first_last": "FL2VA",
+            }[prompt_mode]
+        elif prompt_mode == "text_to_video":
+            for key in list(cond_inputs):
+                if key.startswith("ref_images.") or key in {"first_frame", "last_frame"}:
+                    cond_inputs.pop(key, None)
+            cond_inputs["task_type"] = "T2VA"
         video_node_id = ""
         if reference_video:
             video_node_id = str(next_id)
@@ -360,13 +411,24 @@ def inject_chain_workflow(
             if drive_video_audio:
                 cond_inputs["ref_video_audios.ref_video_audio_0"] = [video_node_id, 2]
         audio_node_id = ""
+        extra_audio_ids: list[str] = []
         if audio_name:
             audio_node_id = str(next_id)
+            next_id += 1
             result[audio_node_id] = {
                 "inputs": {"audio": audio_name},
                 "class_type": "LoadAudio",
                 "_meta": {"title": "带货参考配音"},
             }
+        for audio_index, extra_audio_name in enumerate((extra_audio_names or [])[:2], 1):
+            extra_audio_id = str(next_id)
+            next_id += 1
+            result[extra_audio_id] = {
+                "inputs": {"audio": extra_audio_name},
+                "class_type": "LoadAudio",
+                "_meta": {"title": f"额外音色参考 {audio_index}"},
+            }
+            extra_audio_ids.append(extra_audio_id)
         if chain and len(reference_images) == 1:
             # Talking-head has one scene image, not three different references.
             for key in list(cond_inputs):
@@ -380,6 +442,14 @@ def inject_chain_workflow(
             for key in list(cond_inputs):
                 if key.startswith("ref_images.ref_image_") and int(key.rsplit("_", 1)[1]) >= len(reference_images):
                     cond_inputs.pop(key)
+        elif chain and not reference_images:
+            # A text-only canvas root still saves Motion Context for later clips.
+            cond_inputs.pop("first_frame", None)
+            cond_inputs.pop("last_frame", None)
+            cond_inputs["task_type"] = "Ref2VA" if reference_video else "T2VA"
+            for key in list(cond_inputs):
+                if key.startswith("ref_images.ref_image_"):
+                    cond_inputs.pop(key)
         for key in list(cond_inputs):
             if key.startswith("ref_audios.ref_audio_") or key.startswith("drive_audio"):
                 cond_inputs.pop(key, None)
@@ -389,10 +459,19 @@ def inject_chain_workflow(
         elif audio_node_id:
             cond_inputs["ref_audios.ref_audio_0"] = [audio_node_id, 0]
             cond_inputs["drive_audio"] = [audio_node_id, 0]
+            for audio_index, extra_audio_id in enumerate(extra_audio_ids, 1):
+                cond_inputs[f"ref_audios.ref_audio_{audio_index}"] = [extra_audio_id, 0]
         if "audio_mode" in cond_inputs:
-            cond_inputs["audio_mode"] = (
-                "lock_source" if audio_node_id or drive_video_audio else "native"
+            resolved_audio_mode = (
+                str(audio_mode).lower()
+                if audio_mode is not None
+                else ("lock_source" if audio_node_id or drive_video_audio else "native")
             )
+            if resolved_audio_mode not in {"native", "reference_only", "lock_source", "remix_source"}:
+                raise ValueError(f"不支持的音频驱动模式：{resolved_audio_mode}")
+            if resolved_audio_mode != "native" and not (audio_node_id or drive_video_audio):
+                raise ValueError(f"音频驱动模式 {resolved_audio_mode} 需要连接参考音频")
+            cond_inputs["audio_mode"] = resolved_audio_mode
         if "add_source_as_reference" in cond_inputs:
             cond_inputs["add_source_as_reference"] = bool(source_as_reference)
 
@@ -408,7 +487,23 @@ def inject_chain_workflow(
         save_node["inputs"]["filename_prefix"] = f"{context_dir}/clip"
     if chain and not is_first:
         load_id, load_node = _find_node_by_class_type(result, ("MiniMaxH3MotionContextLoadLatent",))
-        if load_node:
+        if motion_context_video:
+            _, context_node = _find_node_by_class_type(result, ("MiniMaxH3MotionContext",))
+            if not load_node or not context_node:
+                raise RuntimeError("缺少画布接龙所需的运动上下文节点")
+            # A rendered tail is a pinned timeline prefix, not an ordinary reference video.
+            result[load_id] = {
+                "class_type": "VHS_LoadVideo",
+                "inputs": {
+                    "video": motion_context_video, "force_rate": 24, "custom_width": 0,
+                    "custom_height": 0, "frame_load_cap": H3_CHAIN_CONTEXT_FRAMES,
+                    "skip_first_frames": 0, "select_every_nth": 1,
+                },
+                "_meta": {"title": "上一段视频尾部"},
+            }
+            context_node["inputs"].pop("context_latent", None)
+            context_node["inputs"]["context_frames"] = [load_id, 0]
+        elif load_node:
             load_node["inputs"]["clip_index"] = int(load_clip_index)
             load_node["inputs"]["latent_path"] = context_dir
     return adapt_h3_graph(result, h3, relay=chain)
@@ -1198,6 +1293,8 @@ class ComfyClient:
         scene_replace: bool = False,
         first_steps: int | None = None,
         second_steps: int | None = None,
+        second_image_name: str = "",
+        global_stream: bool = False,
     ) -> dict[str, Any]:
         try:
             template = read_resource_text(FEIHOU_REMAKE_WORKFLOW_PATH)
@@ -1257,8 +1354,8 @@ class ComfyClient:
             "media_1": image_name,
             "media_type_1": "image",
             "media_trim_1": "",
-            "media_2": "",
-            "media_type_2": "",
+            "media_2": second_image_name,
+            "media_type_2": "image" if second_image_name else "",
             "media_trim_2": "",
             "media_10": video_name,
             "media_type_10": "video",
@@ -1290,6 +1387,17 @@ class ComfyClient:
         graph["540"]["inputs"]["filename_prefix"] = filename_prefix
         graph["571"]["inputs"]["latent_upscaler"] = "h3_upscaler_lms_v0.1.safetensors"
         graph["571"]["inputs"]["upscale_by"] = first_scale
+        if global_stream:
+            next_id = max(int(key) for key in graph if key.isdigit()) + 1
+            refine = graph["571"]["inputs"]
+            ffn_id, attention_id = str(next_id), str(next_id + 1)
+            graph[ffn_id] = {"class_type": "MiniMaxChunkFeedForward", "inputs": {
+                "model": refine["model"], "chunks": 8, "seq_threshold": 4096,
+            }}
+            graph[attention_id] = {"class_type": "MiniMaxLowVRAMAttention", "inputs": {
+                "model": [ffn_id, 0], "head_chunks": 4,
+            }}
+            refine["model"] = [attention_id, 0]
         graph["571"]["inputs"]["default_trigger_words"] = bool(dynamic_enhance)
         graph["658"]["inputs"].update({
             "mode": "关闭" if scene_replace else "人物替换",
@@ -1533,6 +1641,8 @@ class ComfyClient:
         scene_replace: bool = False,
         first_steps: int | None = None,
         second_steps: int | None = None,
+        second_reference_image: Path | None = None,
+        global_stream: bool = False,
         continuation: tuple[Path, int, int] | None = None,
         progress: Callable[[str], None] | None = None,
         stop_requested: Callable[[], bool] | None = None,
@@ -1545,6 +1655,10 @@ class ComfyClient:
         it never imports or converts the user-facing ComfyUI workflow.
         """
         image_name = self._copy_input(reference_image, f"feihou_character_{index:03d}")
+        second_image_name = (
+            self._copy_input(second_reference_image, f"feihou_character2_{index:03d}")
+            if second_reference_image is not None else ""
+        )
         video_name = self._copy_input(reference_video, f"feihou_source_{index:03d}")
         graph = self._feihou_remake_workflow(
             image_name=image_name,
@@ -1564,6 +1678,8 @@ class ComfyClient:
             scene_replace=scene_replace,
             first_steps=first_steps,
             second_steps=second_steps,
+            second_image_name=second_image_name,
+            global_stream=global_stream,
         )
         if continuation is not None:
             previous_video, start_frame, frame_count = continuation
@@ -1840,10 +1956,18 @@ class ComfyClient:
         self,
         *,
         index: int,
+        prompt_mode: str = "multi_reference",
         prompt: str,
         reference_images: list[Path],
-        audio: Path,
+        audio: Path | None,
+        extra_audios: list[Path] | None = None,
         reference_audio: Path | None = None,
+        reference_video: Path | None = None,
+        reference_video_size: tuple[int, int] = (0, 0),
+        motion_context_video: Path | None = None,
+        drive_video_audio: bool = False,
+        audio_mode: str | None = None,
+        source_as_reference: bool = True,
         duration: float,
         aspect: str,
         resolution: str,
@@ -1854,6 +1978,7 @@ class ComfyClient:
         lora_strength: float = 1.0,
         video_quality: str | None = None,
         style_lora: dict | None = None,
+        save_prefix: str | None = None,
         progress: Callable[[str], None] | None = None,
         stop_requested: Callable[[], bool] | None = None,
         h3: dict | None = None,
@@ -1864,7 +1989,10 @@ class ComfyClient:
         an independent clip per segment so the customer can see real framing and
         camera cuts (product showcase style).
         """
-        is_first = not chain or index == 1
+        is_first = not chain or index == 1 or (
+            reference_video is not None and motion_context_video is None
+        )
+        job_label = f"{'画布' if context_dir.startswith('h3_context/canvas/') else '电商'}接龙段 {index}"
         workflow_path = (
             ECOM_CHAIN_SEGMENT1_WORKFLOW_PATH if is_first else ECOM_CHAIN_CONTINUE_WORKFLOW_PATH
         )
@@ -1873,18 +2001,32 @@ class ComfyClient:
             self._copy_input(path, f"ecom_ref_{index:03d}_{position + 1}")
             for position, path in enumerate(reference_images)
         ]
-        audio_name = self._copy_input(audio, f"ecom_audio_{index:03d}")
+        audio_name = self._copy_input(audio, f"ecom_audio_{index:03d}") if audio is not None else None
+        extra_audio_names = [
+            self._copy_input(path, f"ecom_extra_audio_{index:03d}_{position + 1}")
+            for position, path in enumerate((extra_audios or [])[:2])
+        ]
         reference_audio_name = (
             self._copy_input(reference_audio, f"ecom_ref_audio_{index:03d}")
             if reference_audio is not None else None
         )
-        save_prefix = f"shuziren_ecom_segment_{index:03d}"
+        reference_video_name = (
+            self._copy_input(reference_video, f"ecom_seed_video_{index:03d}")
+            if reference_video is not None else None
+        )
+        motion_context_name = (
+            self._copy_input(motion_context_video, f"canvas_motion_context_{index:03d}")
+            if motion_context_video is not None else None
+        )
+        save_prefix = save_prefix or f"shuziren_ecom_segment_{index:03d}"
         workflow = inject_chain_workflow(
             workflow,
             is_first=is_first,
+            prompt_mode=prompt_mode,
             prompt=prompt,
             reference_images=image_names,
             audio_name=audio_name,
+            extra_audio_names=extra_audio_names,
             duration=duration,
             aspect=aspect,
             resolution=resolution,
@@ -1897,11 +2039,23 @@ class ComfyClient:
             steps=steps,
             lora_strength=lora_strength,
             reference_audio=reference_audio_name,
+            reference_video=reference_video_name,
+            reference_video_width=reference_video_size[0],
+            reference_video_height=reference_video_size[1],
+            motion_context_video=motion_context_name,
+            drive_video_audio=drive_video_audio,
+            audio_mode=audio_mode,
+            source_as_reference=source_as_reference,
             video_quality=video_quality,
             style_lora=style_lora, h3=h3,
         )
+        if chain:
+            # Save the native first pass from the first segment onward.
+            _, sampler_node = _find_node_by_class_type(workflow, ("SelfLiftH3Sampler",))
+            if sampler_node:
+                sampler_node["inputs"]["relay_native_low"] = True
         if progress:
-            progress(f"正在提交电商接龙段 {index}")
+            progress(f"正在提交{job_label}")
         # 接力路线（主播 + 自媒体口播）加上"低 sigma 精修步"：
         # 长片武戏与无限数字人这两条链用的都是这套（BasicScheduler(beta)
         # + ExtendIntermediateSigmas(+1 @0.75→0.70) + H3SigmaRefiner(+1 @0.7→0)），
@@ -1917,7 +2071,7 @@ class ComfyClient:
         release_local_models_before_video()
         try:
             return self._submit_video_workflow(
-                workflow, f"电商接龙段 {index}", progress, stop_requested
+                workflow, job_label, progress, stop_requested
             )
         except Exception as exc:
             # 这个 ComfyUI 没有精修节点时，退回原采样重试一次，别让生成直接失败。
@@ -1927,7 +2081,7 @@ class ComfyClient:
                 raise
             print("[ecom] ComfyUI 缺少精修节点，已退回原采样重试", flush=True)
             return self._submit_video_workflow(
-                plain_workflow, f"电商接龙段 {index}", progress, stop_requested
+                plain_workflow, job_label, progress, stop_requested
             )
 
     def clear_chain_context(self, prefix: str = "h3_context/ecom", start_index: int = 1) -> int:

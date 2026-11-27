@@ -1360,12 +1360,44 @@ def regenerate(project_id: str, payload: dict[str, Any] = Body(...)) -> dict[str
     return _public(_submit(project, kind=kind, index=index))
 
 
+def _repair_imported_asset_names(project: dict[str, Any]) -> None:
+    """Migrate old auto-asset library names without touching user renames."""
+    from .infinite_canvas import media, update_media
+
+    expected: dict[str, tuple[str, tuple[str, ...]]] = {}
+    for item in project.get("characters") or []:
+        if item.get("imported_audio_id"):
+            expected[str(item["imported_audio_id"])] = (
+                f"{item['name']}音色", (" · 音色", "音色", "MOSS生成"),
+            )
+        if item.get("imported_image_id"):
+            expected[str(item["imported_image_id"])] = (
+                str(item["name"]), (" · 角色三视图", "角色三视图", "MOSS生成"),
+            )
+    for item in project.get("scenes") or []:
+        if item.get("imported_image_id"):
+            expected[str(item["imported_image_id"])] = (
+                str(item["name"]), (" · 场景", "场景", "MOSS生成"),
+            )
+    for media_id, (target, legacy_markers) in expected.items():
+        try:
+            current = str(media(media_id).get("name") or "")
+        except HTTPException:
+            continue
+        if current != target and any(marker in current for marker in legacy_markers):
+            try:
+                update_media(media_id, {"name": target})
+            except HTTPException:
+                pass
+
+
 @router.post("/projects/{project_id}/import")
 def import_project(project_id: str) -> dict[str, Any]:
     project = _load(project_id)
     if project.get("status") in ACTIVE:
         raise HTTPException(409, "请等待自动资产生成完成")
     if project.get("imported"):
+        _repair_imported_asset_names(project)
         return _public(project)
     from .infinite_canvas import register
     imported: list[str] = []
@@ -1376,7 +1408,7 @@ def import_project(project_id: str) -> dict[str, Any]:
         if audio_path.is_file():
             media = register(
                 audio_path.read_bytes(),
-                f"{item['name']} · 音色",
+                f"{item['name']}音色",
                 ".wav",
                 asset=True,
                 auto_project_id=project_id,
@@ -1388,7 +1420,7 @@ def import_project(project_id: str) -> dict[str, Any]:
         if image_path.is_file():
             media = register(
                 image_path.read_bytes(),
-                f"{item['name']} · 角色三视图",
+                str(item['name']),
                 ".png",
                 asset=True,
                 auto_project_id=project_id,
@@ -1402,7 +1434,7 @@ def import_project(project_id: str) -> dict[str, Any]:
         if image_path.is_file():
             media = register(
                 image_path.read_bytes(),
-                f"{item['name']} · 场景",
+                str(item['name']),
                 ".png",
                 asset=True,
                 auto_project_id=project_id,
@@ -1459,7 +1491,7 @@ def stop_project(project_id: str) -> dict[str, Any]:
 
 _CANVAS_SHOT_MARKER = re.compile(r"\[镜头\s*(\d+)\]")
 _CANVAS_TIMED_BLOCK = re.compile(
-    r"(?m)^[ \t]*【[^】\n]*?\d+(?:\.\d+)?\s*(?:—|–|-|~|～|至)\s*"
+    r"(?<!\S)[ \t]*【[^】\n]*?\d+(?:\.\d+)?\s*(?:—|–|-|~|～|至)\s*"
     r"\d+(?:\.\d+)?\s*秒[^】\n]*】"
 )
 _CANVAS_CUT_CUE = re.compile(
@@ -1488,6 +1520,7 @@ _CANVAS_CAMERA_FALLBACKS = (
     "俯仰摇镜",
     "镜头轻微晃动",
 )
+_CANVAS_CAMERA_FALLBACK_RE = re.compile("|".join(map(re.escape, _CANVAS_CAMERA_FALLBACKS)))
 _CANVAS_SPEECH_CUE = re.compile(
     r"[“”\"]|<d\b|(?:说|问|喊|答|道|叫|念白|台词|低声|大声|怒吼|自语)[：:\s]",
     re.I,
@@ -1513,9 +1546,14 @@ def _canvas_timed_blocks(script: str) -> list[dict[str, Any]]:
         text = script[mark.start():end]
         marker_count = len(_CANVAS_SHOT_MARKER.findall(text))
         cut_count = len(_CANVAS_CUT_CUE.findall(text))
+        starts_at_cut = bool(re.match(
+            r"\s*(?:切镜至|切镜到|镜头切至|镜头切到|画面切至|画面切到|硬切|跳切)",
+            script[mark.end():end],
+        ))
+        inferred_from_cuts = cut_count if starts_at_cut else cut_count + 1
         sounds = [value.strip() for value in _CANVAS_SOUND_LINE.findall(text) if value.strip()]
         blocks.append({
-            "min_shots": max(1, marker_count, cut_count + 1),
+            "min_shots": max(1, marker_count, inferred_from_cuts),
             "sound_line": f"音效：{sounds[-1]}" if sounds else "",
         })
     return blocks
@@ -1524,6 +1562,45 @@ def _canvas_timed_blocks(script: str) -> list[dict[str, Any]]:
 def _canvas_extract_sound_line(description: str) -> str:
     values = [value.strip() for value in _CANVAS_SOUND_LINE.findall(description) if value.strip()]
     return f"音效：{values[-1]}" if values else ""
+
+
+def _canvas_shot_content(body: str) -> str:
+    text = _CANVAS_SOUND_LINE.sub("", body)
+    text = _CANVAS_CUT_CUE.sub("", text)
+    text = _CANVAS_CAMERA_FALLBACK_RE.sub("", text)
+    return re.sub(r"[\s\"'“”‘’《》〈〉，,。.!！？?；;：:、…—\-（）()\[\]]+", "", text)
+
+
+def _canvas_shot_integrity_issues(description: str) -> list[str]:
+    markers = list(_CANVAS_SHOT_MARKER.finditer(description))
+    issues: list[str] = []
+    for index, marker in enumerate(markers):
+        end = markers[index + 1].start() if index + 1 < len(markers) else len(description)
+        body = description[marker.end():end]
+        if not _canvas_shot_content(body):
+            issues.append(f"第{marker.group(1)}镜只有切镜提示，没有可见动作或画面内容")
+    return issues
+
+
+def _canvas_drop_empty_shots(description: str) -> str:
+    sound_line = _canvas_extract_sound_line(description)
+    text = _CANVAS_SOUND_LINE.sub("", description).rstrip()
+    markers = list(_CANVAS_SHOT_MARKER.finditer(text))
+    if not markers:
+        return description
+    prefix = text[:markers[0].start()].strip()
+    blocks: list[str] = []
+    for index, marker in enumerate(markers):
+        end = markers[index + 1].start() if index + 1 < len(markers) else len(text)
+        body = text[marker.end():end].strip()
+        if _canvas_shot_content(body):
+            blocks.append(body)
+    if not blocks:
+        fallback = "[镜头1] 按原文剧情自然表演，主体动作与空间关系连贯，镜头平稳推进。"
+        return f"{fallback}\n{sound_line}" if sound_line else fallback
+    lines = [f"[镜头{index}] {body}" for index, body in enumerate(blocks, 1)]
+    result = "\n".join(([prefix] if prefix else []) + lines)
+    return f"{result}\n{sound_line}" if sound_line else result
 
 
 def _canvas_camera_issues(description: str, source_mode: str) -> list[str]:
@@ -1556,9 +1633,10 @@ def _canvas_camera_issues(description: str, source_mode: str) -> list[str]:
 
 def _canvas_repair_camera_motion(description: str, source_mode: str) -> str:
     if source_mode == "script":
-        return description
+        return _canvas_drop_empty_shots(description)
     sound_line = _canvas_extract_sound_line(description)
     description = _CANVAS_SOUND_LINE.sub("", description).rstrip()
+    description = _canvas_drop_empty_shots(description)
     markers = list(_CANVAS_SHOT_MARKER.finditer(description))
     if len(markers) < 2:
         return f"{description}\n{sound_line}".strip() if sound_line else description
@@ -1602,12 +1680,13 @@ def _normalize_canvas_shots(
     )
     preferred_sound = sound_line.strip() or _canvas_extract_sound_line(description)
     text = _CANVAS_SOUND_LINE.sub("", description).strip()
+    text = _canvas_drop_empty_shots(text)
     markers = _CANVAS_SHOT_MARKER.findall(text)
     sequential = (
         bool(markers)
         and [int(value) for value in markers] == list(range(1, len(markers) + 1))
     )
-    if len(markers) >= required and sequential:
+    if len(markers) == required and sequential:
         body = text
     else:
         text = _CANVAS_SHOT_MARKER.sub("", text).strip()
@@ -1616,9 +1695,9 @@ def _normalize_canvas_shots(
         parts = [
             part.strip(" \t\r\n，,；;")
             for part in re.split(r"(?<=[。！？!?；;])|\n+", text)
-            if part.strip(" \t\r\n，,；;")
+            if part.strip(" \t\r\n，,；;") and _canvas_shot_content(part)
         ]
-        target = max(required, len(markers))
+        target = required
         while len(parts) < target:
             split_at = -1
             split_part = ""
@@ -1635,7 +1714,8 @@ def _normalize_canvas_shots(
                 middle = len(part) // 2
                 cut = min(range(4, len(part) - 4), key=lambda value: abs(value - middle))
                 parts[longest:longest + 1] = [
-                    value for value in (part[:cut].strip(), part[cut:].strip()) if value
+                    value for value in (part[:cut].strip(), part[cut:].strip())
+                    if value and _canvas_shot_content(value)
                 ]
                 continue
             part = parts[split_at]
@@ -1643,10 +1723,18 @@ def _normalize_canvas_shots(
             middle = len(part) // 2
             cut = min(commas, key=lambda value: abs(value - middle))
             parts[split_at:split_at + 1] = [
-                value for value in (part[:cut].strip(), part[cut + 1:].strip()) if value
+                value for value in (part[:cut].strip(), part[cut + 1:].strip())
+                if value and _canvas_shot_content(value)
             ]
         if len(parts) > target:
-            parts = [*parts[:target - 1], "".join(parts[target - 1:])]
+            base, extra = divmod(len(parts), target)
+            grouped: list[str] = []
+            cursor = 0
+            for index in range(target):
+                count = base + (1 if index < extra else 0)
+                grouped.append("".join(parts[cursor:cursor + count]))
+                cursor += count
+            parts = grouped
 
         lines = []
         for index, part in enumerate(parts, 1):
@@ -1888,8 +1976,13 @@ def _canvas_rebuild_dialogues(
                 known_characters,
             )
             if speaker not in known_characters:
-                problems.append((row_index, f"{quote_id} 缺少准确说话人"))
-                continue
+                nearby = str(source.get("context") or "")[-60:]
+                if any(name in nearby for name in known_characters):
+                    problems.append((row_index, f"{quote_id} 缺少准确说话人"))
+                    continue
+                # Keep dialogue from a speaker outside the selected asset cast,
+                # but never invent a voice link for that speaker.
+                speaker = ""
         else:
             speaker = "N/A"
         assigned.setdefault(row_index, []).append({"quote_id": quote_id, "speaker": speaker})
@@ -1954,6 +2047,10 @@ def canvas_plan(project_id: str, payload: dict[str, Any] = Body(...)) -> dict[st
         prompts["storyboard_base"]
         .replace("{{MODE_RULE}}", mode_rule)
         .replace("{{SOUND_RULE}}", sound_rule)
+        + "\n分别判断出镜角色和发声角色。原文明确写了具名角色的画外音或带台词的内心独白时，"
+        "按原句标记说话人，即使角色没有出镜。环境广播和无具名的声音不绑定角色音色。"
+        "\n每个 [镜头N] 必须完整写出可见主体、动作、空间变化或镜头落点；"
+        "禁止只写“切镜至”后接引号、标点或直接留空，也不得把对白截成半句。"
     )
     character_text = "\n".join(
         f"- {item['name']}：{str(item.get('description') or '')[:240]}"
@@ -2014,6 +2111,12 @@ def canvas_plan(project_id: str, payload: dict[str, Any] = Body(...)) -> dict[st
                 raise ValueError("剧情分段格式无效")
             partial_candidate = deepcopy(candidate)
             _canvas_rebuild_dialogues(typed_rows, dialogue_candidates, known_characters)
+            integrity_issues = []
+            for index, row in enumerate(typed_rows, 1):
+                for issue in _canvas_shot_integrity_issues(str(row.get("description") or "")):
+                    integrity_issues.append(f"第{index}段{issue}")
+            if integrity_issues:
+                raise ValueError("；".join(integrity_issues))
             counts = [
                 len(_CANVAS_SHOT_MARKER.findall(str(row.get("description") or "")))
                 for row in typed_rows
@@ -2104,6 +2207,7 @@ def canvas_plan(project_id: str, payload: dict[str, Any] = Body(...)) -> dict[st
         elif marker_count < target_count:
             row_errors.append(f"至少需要{target_count}镜，实际{marker_count}镜")
         row_errors.extend(_canvas_camera_issues(description, source_mode))
+        row_errors.extend(_canvas_shot_integrity_issues(description))
         row_errors = list(dict.fromkeys(row_errors))
         dialogue_rows = [
             dialogue for dialogue in item.get("dialogue") or []
@@ -2113,7 +2217,7 @@ def canvas_plan(project_id: str, payload: dict[str, Any] = Body(...)) -> dict[st
         for dialogue in dialogue_rows:
             source = dialogue_by_id.get(str(dialogue.get("quote_id") or ""))
             speaker = str(dialogue.get("speaker") or "")
-            if source and source["speaker_required"] and speaker in present:
+            if source and source["speaker_required"] and speaker in valid_characters:
                 speaking.append(speaker)
         result.append({
             "index": index,

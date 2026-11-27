@@ -8,7 +8,7 @@ import subprocess
 def concat_native(parts, output, ffmpeg, *, audio_contexts=None):
     from .story_audio_overlap import compose_audio
     probe = Path(ffmpeg).with_name('ffprobe.exe' if str(ffmpeg).endswith('.exe') else 'ffprobe')
-    inputs, filters, labels, timeline = [], [], [], []
+    inputs, videos, filters, labels, timeline = [], [], [], [], []
     for index, part in enumerate(parts):
         result = subprocess.run([str(probe), '-v', 'error', '-show_streams', '-of', 'json', str(part)],
             capture_output=True, check=True, timeout=30,
@@ -18,11 +18,34 @@ def concat_native(parts, output, ffmpeg, *, audio_contexts=None):
         fps = Fraction(video['r_frame_rate'])
         frames = int(video['nb_frames'])
         inputs += ['-i', str(part)]
-        filters.append(f'[{index}:v]setpts=N/({fps}*TB),setsar=1[v{index}]')
-        labels.append(f'[v{index}]')
+        videos.append({'width': int(video['width']), 'height': int(video['height']),
+                       'fps': fps, 'frames': frames})
         timeline.append({'source': str(part), 'frames': frames, 'fps': str(fps),
                          'duration': float(frames/fps), 'audio_samples_48000': round(frames/fps*48000),
                          'has_audio': any(s['codec_type'] == 'audio' for s in streams)})
+
+    # Mixed output sizes can happen after changing the project resolution or
+    # rerunning only some segments. Keep the highest-detail canvas, fit each
+    # clip without stretching it, and pad the remainder instead of failing.
+    target = max(videos, key=lambda item: item['width'] * item['height'])
+    target_width = max(2, target['width'] // 2 * 2)
+    target_height = max(2, target['height'] // 2 * 2)
+    mixed_sizes = any(
+        item['width'] != target_width or item['height'] != target_height
+        for item in videos
+    )
+    for index, item in enumerate(videos):
+        if mixed_sizes:
+            video_filter = (
+                f'[{index}:v]scale={target_width}:{target_height}:'
+                'force_original_aspect_ratio=decrease:force_divisible_by=2,'
+                f'pad={target_width}:{target_height}:(ow-iw)/2:(oh-ih)/2:color=black,'
+                f'setsar=1,setpts=N/({item["fps"]}*TB)[v{index}]'
+            )
+        else:
+            video_filter = f'[{index}:v]setpts=N/({item["fps"]}*TB),setsar=1[v{index}]'
+        filters.append(video_filter)
+        labels.append(f'[v{index}]')
     filters.append(''.join(labels) + f'concat=n={len(parts)}:v=1:a=0[v]')
     temporary = Path(output).with_suffix('.joining.mp4')
     audio_file = Path(output).with_suffix('.joining.f32')

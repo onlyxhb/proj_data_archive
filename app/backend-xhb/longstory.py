@@ -1008,6 +1008,10 @@ def _inject_segment(project: dict[str, Any], *, segment: dict[str, Any] | None =
                 and is_acceleration_lora(slot.get("lora"))):
             slot["strength"] = _lora_strength(project)
     workflow = adapt_h3_graph(workflow, project_h3(project), relay=True)
+    if mode == "chain" and workflow["125"]["class_type"] == "SelfLiftH3Sampler":
+        # Keep first-pass motion on the native grid. Only the second pass
+        # follows the previous final-resolution frames.
+        workflow["125"]["inputs"]["relay_native_low"] = True
     return apply_model_unload_policy(workflow, _unload_after_shot())
 
 

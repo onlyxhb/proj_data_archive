@@ -377,7 +377,9 @@ def restore_bundle(source: Path) -> dict:
                 created_at=item.get("created_at") or time.time(),
             )
         for old, mid in mapping.items():
-            if metadata[old].get("audio_id"): items[mid]["audio_id"] = mapping[metadata[old]["audio_id"]]
+            audio_id = mapping.get(metadata[old].get("audio_id"))
+            if audio_id:
+                items[mid]["audio_id"] = audio_id
         for raw in manifest.get("canvases", []):
             canvas = copy.deepcopy(raw)
             for node in canvas["nodes"]:

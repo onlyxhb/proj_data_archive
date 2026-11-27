@@ -116,6 +116,7 @@ class JobManager:
         self._stop_flags: dict[str, threading.Event] = {}
         self._queued: dict[str, list[tuple[str, Callable[[str], Any]]]] = {}
         self._scheduled: set[str] = set()
+        self._start_waits: dict[str, Callable[[], str | None]] = {}
         # 用户点"取消"时要立刻跑的收尾动作（见 on_cancel / stop）。
         self._cancel_cleanups: dict[str, Callable[[], None]] = {}
 
@@ -148,7 +149,21 @@ class JobManager:
         self._scheduled.add(job_id)
         self._executor.submit(self._run, job_id, work)
 
-    def submit(self, project_id: str, kind: str, work: Callable[[str], Any], tag: str | None = None) -> dict[str, Any]:
+    def _waiting_locked(self, job_id: str) -> bool:
+        wait_for = self._start_waits.get(job_id)
+        if wait_for is None:
+            return False
+        # Readiness checks run under the queue lock and must use a read-only
+        # snapshot without acquiring a project or canvas lock.
+        message = wait_for()
+        job = self._jobs[job_id]
+        label = message or "任务排队中"
+        if job["message"] != label:
+            job.update(message=label, updated_at=time.time())
+        return message is not None
+
+    def submit(self, project_id: str, kind: str, work: Callable[[str], Any], tag: str | None = None,
+               *, wait_for: Callable[[], str | None] | None = None) -> dict[str, Any]:
         with self._lock:
             active = [
                 job for job in self._jobs.values()
@@ -228,13 +243,17 @@ class JobManager:
             }
             self._jobs[job_id] = job
             self._stop_flags[job_id] = threading.Event()
+            if wait_for is not None:
+                self._start_waits[job_id] = wait_for
             # 本地视频需要全局互斥：即使同项目 active 为空，只要全局有视频在跑就必须排队
             # （否则不同项目视频会同时 dispatch、都显示"运行中"）。
             must_queue = kind in self.LOCAL_GPU_KINDS
-            if (active or must_queue) and not concurrent_ok:
+            if wait_for is not None or ((active or must_queue) and not concurrent_ok):
                 job["status"] = "queued"
                 job["message"] = "任务排队中"
                 self._queued.setdefault(project_id, []).append((job_id, work))
+                if wait_for is not None or (must_queue and self._start_waits):
+                    self._dequeue(project_id)
             else:
                 self._dispatch_locked(job_id, work)
             return deepcopy(job)
@@ -247,6 +266,10 @@ class JobManager:
                 self._scheduled.discard(job_id)
                 if self._stop_flags[job_id].is_set():
                     return
+                if self._waiting_locked(job_id):
+                    self._queued.setdefault(project_id, []).insert(0, (job_id, work))
+                    return
+                self._start_waits.pop(job_id, None)
                 self._jobs[job_id].update({
                     "status": "running",
                     "message": "任务开始",
@@ -298,6 +321,9 @@ class JobManager:
                 if self._stop_flags[next_job_id].is_set():
                     job.update({"status": "cancelled", "message": "任务已停止", "error": ""})
                     queue.pop(index)
+                    continue
+                if self._waiting_locked(next_job_id):
+                    index += 1
                     continue
                 active = [
                     other for other in self._jobs.values()
@@ -352,6 +378,11 @@ class JobManager:
                 self._dispatch_locked(next_job_id, next_work)
                 return
 
+    def recheck_waiting(self, project_id: str) -> None:
+        with self._lock:
+            if any(job_id in self._start_waits for job_id, _ in self._queued.get(project_id, ())):
+                self._dequeue(project_id)
+
     def update(self, job_id: str, **changes: Any) -> None:
         with self._lock:
             job = self._jobs[job_id]
@@ -381,6 +412,9 @@ class JobManager:
                     "updated_at": time.time(),
                 })
             snapshot = deepcopy(self._jobs[job_id])
+            if self._start_waits.pop(job_id, None) is not None:
+                project_id = snapshot['project_id']
+                self._queued[project_id] = [item for item in self._queued.get(project_id, ()) if item[0] != job_id]
             cleanup = self._cancel_cleanups.pop(job_id, None)
         # 收尾回调放在锁外跑：它会读写项目文件，不能占着任务锁。
         if cleanup is not None:

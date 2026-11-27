@@ -16,12 +16,21 @@ from typing import Any, Callable
 
 import requests
 
-from .rh_api import active_key, active_region, image_region
+from .rh_api import active_key, active_region
 from .rh_image import rh_image_client
 
 
 CHECKED_AT = "2026-11-08"
+_MAGI_2 = {
+    "family": "MAGI", "resolutions": ["1080p"], "checked_at": "2026-11-25",
+    "price": "$0.096 / 秒", "price_cn": "¥0.66 / 秒",
+}
 CATALOG: tuple[dict[str, Any], ...] = (
+    {**_MAGI_2, "id": "2134110200000200038", "name": "MAGI-2 · 文生视频", "mode": "text"},
+    {**_MAGI_2, "id": "2134110200000200039", "name": "MAGI-2 · 图生视频", "mode": "image",
+     "modes": ["image", "frames"], "prompt_optional": True},
+    {**_MAGI_2, "id": "2134110200000200040", "name": "MAGI-2 · 多模态参考", "mode": "reference",
+     "reference_limits": {"image": 10, "video": 5, "audio": 5}},
     {"id": "2133100000000700023", "name": "Seedance 2.5 · 文生视频", "family": "Seedance", "mode": "text", "price": "$13.38 / 1M Tokens 起"},
     {"id": "2133100000000700024", "name": "Seedance 2.5 · 图生视频", "family": "Seedance", "mode": "image", "modes": ["image", "frames"], "price": "$13.38 / 1M Tokens 起"},
     {"id": "2133100000000700025", "name": "Seedance 2.5 · 多模态参考", "family": "Seedance", "mode": "reference", "price": "$13.38 / 1M Tokens 起"},
@@ -55,18 +64,39 @@ CATALOG: tuple[dict[str, Any], ...] = (
 _DETAIL_CACHE: dict[tuple[str, str], tuple[float, dict[str, Any]]] = {}
 _PRICE_CACHE: dict[tuple[str, str], tuple[float, dict[str, Any]]] = {}
 
+# Keep the canvas model IDs stable for saved and imported nodes.
+# The Global SKUs are served by the international site. Use the equivalent
+# standard Seedance 2.0 SKUs for mainland accounts.
+_CN_SEEDANCE_20_SKUS = {
+    "2042415417236176905": "2034917373414539273",
+    "2042415417236176906": "2034917373414539275",
+    "2132764885651525684": "2034917373414539277",
+}
 
-def catalog() -> list[dict[str, Any]]:
-    return [dict(item, provider="runninghub", checked_at=CHECKED_AT) for item in CATALOG]
+
+def _sku_id(model_id: str, region: str) -> str:
+    return _CN_SEEDANCE_20_SKUS.get(model_id, model_id) if region == "cn" else model_id
+
+
+def catalog(region: str) -> list[dict[str, Any]]:
+    return [
+        dict(item, provider="runninghub", checked_at=item.get("checked_at", CHECKED_AT),
+             price=price_text(item["id"], region))
+        for item in CATALOG
+    ]
 
 
 def model(model_id: str) -> dict[str, Any]:
     return next((item for item in CATALOG if item["id"] == model_id), {})
 
 
-def price_text(model_id: str) -> str:
+def price_text(model_id: str, region: str) -> str:
+    if region == "cn" and model_id in _CN_SEEDANCE_20_SKUS:
+        return "¥0.60 / 秒起"
     item = model(model_id)
-    return str(item.get("price") or "按参数计费") if item else "价格待核对"
+    if not item:
+        return "价格待核对"
+    return str((item.get("price_cn") if region == "cn" else None) or item.get("price") or "按参数计费")
 
 
 def price_table(settings: dict[str, Any], model_id: str) -> dict[str, Any]:
@@ -79,13 +109,14 @@ def price_table(settings: dict[str, Any], model_id: str) -> dict[str, Any]:
     if cached and time.monotonic() - cached[0] < 600:
         return cached[1]
     host = _base(region)
+    sku_id = _sku_id(model_id, region)
     response = requests.post(
         host + "/api/area/price/table",
-        json={"skuId": model_id},
+        json={"skuId": sku_id},
         headers={
             "User-Agent": "Mozilla/5.0",
             "Origin": host,
-            "Referer": host + "/call-api/api-detail/" + model_id,
+            "Referer": host + "/call-api/api-detail/" + sku_id,
             "Accept-Language": "en-US,en;q=0.9" if region == "ai" else "zh-CN,zh;q=0.9",
         },
         timeout=30,
@@ -105,8 +136,16 @@ def price_table(settings: dict[str, Any], model_id: str) -> dict[str, Any]:
             for row in data.get("rows") or []
             if isinstance(row, dict)
         ],
-        "checked_at": CHECKED_AT,
+        "checked_at": item.get("checked_at", CHECKED_AT),
     }
+    unit = data.get("simplePrice") or {}
+    symbol = {"CNY": "¥", "USD": "$"}.get(unit.get("currency"))
+    price = unit.get("price")
+    if (result["price_type"] == "SIMPLE" and item.get("resolutions") and symbol
+            and unit.get("unitKey") == "SECONDS" and isinstance(price, (int, float))):
+        result.update(columns=["分辨率", "价格"],
+                      rows=[[resolution, f"{symbol}{price:g} / 秒"] for resolution in item["resolutions"]],
+                      price_column=1)
     _PRICE_CACHE[key] = (time.monotonic(), result)
     return result
 
@@ -117,17 +156,18 @@ def _base(region: str) -> str:
 
 def _detail(settings: dict[str, Any], model_id: str) -> dict[str, Any]:
     region = active_region(settings)
-    key = (region, model_id)
+    sku_id = _sku_id(model_id, region)
+    key = (region, sku_id)
     cached = _DETAIL_CACHE.get(key)
     if cached and time.monotonic() - cached[0] < 3600:
         return cached[1]
     response = requests.post(
         _base(region) + "/api/sku/detail",
-        json={"id": model_id},
+        json={"id": sku_id},
         headers={
             "User-Agent": "Mozilla/5.0",
             "Origin": _base(region),
-            "Referer": _base(region) + "/call-api/api-detail/" + model_id,
+            "Referer": _base(region) + "/call-api/api-detail/" + sku_id,
         },
         timeout=30,
     )
@@ -159,34 +199,41 @@ def _request_body(
     headers: dict[str, str],
     runtime_mode: str = "",
 ) -> dict[str, Any]:
-    uploads: dict[str, list[str]] = {"IMAGE": [], "VIDEO": [], "AUDIO": []}
+    media: dict[str, list[str]] = {"IMAGE": [], "VIDEO": [], "AUDIO": []}
     for ref in refs:
         kind = {"image": "IMAGE", "video": "VIDEO", "audio": "AUDIO"}.get(ref["kind"])
         if kind:
-            uploads[kind].append(_upload(media_path(ref["id"]), base, headers))
+            media[kind].append(ref["id"])
+    uploads: dict[str, str] = {}
     body: dict[str, Any] = {}
+
+    def normalize_choice(options: list[str], value: Any) -> Any:
+        if not options:
+            return value
+        text = str(value)
+        exact = next((item for item in options if item == text), None)
+        if exact is not None:
+            return exact
+        insensitive = next((item for item in options if item.lower() == text.lower()), None)
+        if insensitive is not None:
+            return insensitive
+        try:
+            number = float(text)
+            numeric = [(abs(float(item) - number), item) for item in options if re.fullmatch(r"-?\d+(?:\.\d+)?", item)]
+            if numeric:
+                return min(numeric)[1]
+        except (TypeError, ValueError):
+            pass
+        return options[0]
 
     def normalize_value(schema: dict[str, Any], value: Any) -> Any:
         field_type = str(schema.get("type") or "")
         if field_type == "LIST":
             options = [str(item.get("value")) for item in schema.get("options") or [] if isinstance(item, dict)]
-            if not options:
-                return value
-            text = str(value)
-            exact = next((item for item in options if item == text), None)
-            if exact is not None:
-                return exact
-            insensitive = next((item for item in options if item.lower() == text.lower()), None)
-            if insensitive is not None:
-                return insensitive
-            try:
-                number = float(text)
-                numeric = [(abs(float(item) - number), item) for item in options if re.fullmatch(r"-?\d+(?:\.\d+)?", item)]
-                if numeric:
-                    return min(numeric)[1]
-            except (TypeError, ValueError):
-                pass
-            return options[0]
+            if schema.get("multiple") or schema.get("multipleInputs"):
+                selections = value if isinstance(value, list) else [value]
+                return [normalize_choice(options, selection) for selection in selections]
+            return normalize_choice(options, value)
         if field_type == "INT":
             number = int(float(value))
             if schema.get("min") is not None:
@@ -210,38 +257,73 @@ def _request_body(
         if not field_key:
             continue
         if field_key == "prompt":
-            body[field_key] = prompt
+            if prompt.strip() or schema.get("required"):
+                body[field_key] = prompt
             continue
-        if field_type in uploads:
-            values = uploads[field_type]
+        if field_type in media:
+            ref_ids = media[field_type]
             multiple = bool(schema.get("multiple") or schema.get("multipleInputs"))
-            if values:
-                is_last_frame = bool(re.search(
-                    r"(?:last|end)(?:frame|image)",
-                    field_key,
-                    re.I,
-                ))
-                if is_last_frame:
-                    if runtime_mode == "first_last" and len(values) >= 2:
-                        body[field_key] = values[1]
-                    elif schema.get("required"):
-                        body[field_key] = values[-1]
-                else:
-                    body[field_key] = values if multiple else values[0]
-            elif schema.get("required"):
+            if not ref_ids:
+                if not schema.get("required"):
+                    continue
                 label = {"IMAGE": "图片", "VIDEO": "视频", "AUDIO": "音频"}[field_type]
                 raise ValueError(f"当前视频模型需要连接{label}")
+            if re.search(r"(?:last|end)(?:frame|image)", field_key, re.I):
+                if runtime_mode == "first_last" and len(ref_ids) >= 2:
+                    ref_ids = ref_ids[1:2]
+                elif schema.get("required"):
+                    ref_ids = ref_ids[-1:]
+                else:
+                    continue
+            elif not multiple:
+                ref_ids = ref_ids[:1]
+            for ref_id in ref_ids:
+                if ref_id not in uploads:
+                    uploads[ref_id] = _upload(media_path(ref_id), base, headers)
+            body[field_key] = [uploads[ref_id] for ref_id in ref_ids] if multiple else uploads[ref_ids[0]]
             continue
-        if field_key in params and params[field_key] not in {None, ""}:
-            body[field_key] = normalize_value(schema, params[field_key])
+        value = params.get(field_key)
+        if value is not None and value != "":
+            body[field_key] = normalize_value(schema, value)
             continue
         default = schema.get("defaultValue")
-        if schema.get("required") and default in {None, ""}:
+        if schema.get("required") and (default is None or default == ""):
             raise ValueError(f"缺少视频参数：{schema.get('title') or field_key}")
-        if field_type == "COMPLEX" or default is None:
+        if field_type == "COMPLEX" or default is None or default == "":
             continue
         body[field_key] = normalize_value(schema, default)
     return body
+
+
+def _submitted_task_id(response: requests.Response, region: str) -> str:
+    site = "国内站" if region == "cn" else "海外站"
+    label = f"RunningHub {site}视频提交失败"
+    if not response.ok:
+        label += f"（HTTP {response.status_code}）"
+    try:
+        payload = response.json()
+    except ValueError as exc:
+        raise ValueError(f"{label}：服务返回了非 JSON 响应") from exc
+    if not isinstance(payload, dict):
+        raise ValueError(f"{label}：服务响应格式异常")
+
+    nested = payload.get("data")
+    result = nested if isinstance(nested, dict) else {}
+    task_id = payload.get("taskId") or result.get("taskId")
+    if response.ok and type(task_id) in (str, int) and str(task_id).strip():
+        return str(task_id).strip()
+
+    messages = (result.get("errorMessage"), payload.get("errorMessage"), result.get("msg"),
+                payload.get("msg"), result.get("message"), payload.get("message"))
+    reason = next((message.strip() for message in messages
+                   if isinstance(message, str) and message.strip().lower() not in {"", "ok", "success", "成功"}), "")
+    codes = (result.get("errorCode"), payload.get("errorCode"), result.get("code"), payload.get("code"))
+    code = next((str(value) for value in codes if value not in (None, "", 0, "0")), "")
+    if code:
+        label += f" · 错误码 {code}"
+    if not reason:
+        reason = "服务没有返回任务编号，请先在 RunningHub 的任务与账单里确认提交状态"
+    raise ValueError(f"{label}：{reason[:350]}")
 
 
 def generate(
@@ -271,49 +353,45 @@ def generate(
         raise ValueError("首帧模式需要连接一张首帧图片")
     if runtime_mode == "first_last" and image_count < 2:
         raise ValueError("首尾帧模式需要连接首帧和尾帧两张图片")
+    if selected_model.get("reference_limits") and not any(
+        ref.get("kind") in selected_model["reference_limits"] for ref in refs
+    ):
+        raise ValueError("多参模式至少需要连接一张图片、一段视频或一段音频")
     region = active_region(settings)
     key = active_key(settings)
     if not key:
         raise ValueError("请在设置中配置 RunningHub API Key")
     base = _base(region)
     headers = {"Authorization": "Bearer " + key}
-    detail = _detail(settings, model_id)
-    schema = detail.get("_fields") or []
-    params = dict(payload.get("params") or {})
-    params.setdefault("duration", payload.get("duration", 8))
-    params.setdefault("resolution", payload.get("resolution", "720p"))
-    params.setdefault("aspectRatio", payload.get("aspect", "16:9"))
-    params.setdefault("ratio", payload.get("aspect", "16:9"))
-    body = _request_body(
-        schema,
-        prompt=str(payload.get("prompt") or ""),
-        params=params,
-        refs=refs,
-        media_path=media_path,
-        base=base,
-        headers=headers,
-        runtime_mode=runtime_mode,
-    )
-    endpoint = str(detail.get("rhEndpoint") or "")
-    if not endpoint:
-        raise ValueError("RunningHub 视频模型缺少接口地址")
     task_id = str(payload.get("remote_task_id") or "")
     if not task_id:
+        detail = _detail(settings, model_id)
+        endpoint = str(detail.get("rhEndpoint") or "")
+        if not endpoint:
+            raise ValueError("RunningHub 视频模型缺少接口地址")
+        params = dict(payload.get("params") or {})
+        params.setdefault("duration", payload.get("duration", 8))
+        params.setdefault("resolution", payload.get("resolution", "720p"))
+        params.setdefault("aspectRatio", payload.get("aspect", "16:9"))
+        params.setdefault("ratio", payload.get("aspect", "16:9"))
+        body = _request_body(
+            detail.get("_fields") or [],
+            prompt=str(payload.get("prompt") or ""),
+            params=params,
+            refs=refs,
+            media_path=media_path,
+            base=base,
+            headers=headers,
+            runtime_mode=runtime_mode,
+        )
         response = requests.post(
             base + "/openapi/v2" + endpoint,
             headers=headers,
             json=body,
             timeout=180,
         )
-        if not response.ok:
-            raise ValueError(f"RunningHub 视频提交失败（{response.status_code}）：{response.text[:500]}")
-        data = response.json()
-        task_id = str(data.get("taskId") or (data.get("data") or {}).get("taskId") or "")
-        if not task_id:
-            raise ValueError("RunningHub 视频接口没有返回任务编号")
-        on_task(task_id)
-    else:
-        on_task(task_id)
+        task_id = _submitted_task_id(response, region)
+    on_task(task_id)
     deadline = time.monotonic() + max(900, int(settings.get("rh_image_task_timeout") or 900))
     last_error = ""
     while time.monotonic() < deadline:

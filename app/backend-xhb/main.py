@@ -76,7 +76,7 @@ from .h3_pipeline import normalize_h3, project_h3
 # 发行标识：缺失说明整合包被动过。客户删不掉也伪造不了（密文只有编译产物能解），
 # 缺了就直接拒绝启动，避免出现"没有编号、查不到来源"的成片。
 RELEASE_ID = require_release_id()
-APP_VERSION = "2.26"
+APP_VERSION = "2.27"
 license_manager.set_client_version(APP_VERSION)
 
 

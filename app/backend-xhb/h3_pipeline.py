@@ -25,6 +25,7 @@ MIN_FIRST_MP = .4
 RESOLUTION_PRESETS = (.2, .3, .4, .5, .6, .7, .8, .9, .98, 1.2, 1.5, 1.8, 2.)
 DEFAULTS = {
     "two_pass": True, "first_steps": 6, "second_steps": 4,
+    "global_stream": False,
     "final_mp": .9, "first_mp": None,
     "drama": True, "drama_strength": .35, "action": False,
     "action_loras": {key: {"enabled": True, "strength": strength}
@@ -50,7 +51,7 @@ def normalize_h3(value: dict | None) -> dict:
     if set(value) - set(DEFAULTS):
         raise ValueError("H3 含未知参数")
     result = deepcopy(DEFAULTS)
-    for key in ("two_pass", "drama", "action"):
+    for key in ("two_pass", "global_stream", "drama", "action"):
         if key in value:
             if not isinstance(value[key], bool):
                 raise ValueError(f"{key} 必须是开关")
@@ -172,6 +173,10 @@ def adapt_h3_graph(
                 "extra_tokens": 256, "sink_conditioning": "exact_kv_and_rows", "verbose": False})
     model = add("MiniMaxH3SigmaShift", model=model, shift_video=12., shift_audio=3.)
     model = add("MiniMaxChunkFeedForward", model=model, chunks=2, seq_threshold=4096)
+    hires_model = None
+    if config["two_pass"] and config["global_stream"]:
+        hires_model = add("MiniMaxChunkFeedForward", model=model, chunks=8, seq_threshold=4096)
+        hires_model = add("MiniMaxLowVRAMAttention", model=hires_model, head_chunks=4)
     steps = config["first_steps"] + (config["second_steps"] if config["two_pass"] else 0)
     sigmas = add("BasicScheduler", model=model, scheduler="beta", steps=steps, denoise=1.)
     sampler = add("KSamplerSelect", sampler_name="euler")
@@ -198,6 +203,8 @@ def adapt_h3_graph(
                           lowres_height=sizes["first"][1],
                           rho=0., w_min=.5, w_max=1., upscaler_model=UPSCALER,
                           highres_tiling=False, upscaler_unload=True)
+            if hires_model is not None:
+                inputs["model_hires"] = hires_model
             if relay:
                 inputs["relay_context"] = True
             graph[nid] = {"class_type": "SelfLiftH3Sampler", "inputs": inputs,

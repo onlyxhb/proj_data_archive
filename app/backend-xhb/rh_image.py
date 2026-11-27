@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import math
 import mimetypes
 import threading
 import time
@@ -35,7 +37,8 @@ ENDPOINTS: dict[tuple[str, str, str], dict[str, Any]] = {
 ASPECTS = {"1:1", "3:2", "2:3", "5:4", "4:5", "16:9", "9:16", "21:9", "9:21", "4:3", "3:4", "2:1", "1:2", "3:1", "1:3"}
 
 # RunningHub public model registry; economy variants never fall back to token billing.
-ADDED_MODELS = {"g25_sunburst", "g25_flare", "mj_v7", "mj_niji7", "qwen2"}
+OFFICIAL_MODELS = {"g26_sunburst", "g26_flare", "seedream55"}
+ADDED_MODELS = {"g25_sunburst", "g25_flare", "mj_v7", "mj_niji7", "qwen2"} | OFFICIAL_MODELS
 QWEN_SIZES = {
     "1:1": ("1024*1024", "1536*1536"), "2:3": ("768*1152", "1024*1536"),
     "3:2": ("1152*768", "1536*1024"), "3:4": ("960*1280", "1080*1440"),
@@ -44,10 +47,20 @@ QWEN_SIZES = {
 }
 for _model in ADDED_MODELS:
     for _task in ("t2i", "i2i"):
+        _edit = _task == "i2i"
         if _model.startswith("g25_"):
             _variant = _model.removeprefix("g25_")
-            _config = {"submit": f"/openapi/v2/rhart-image-g-2.5/{_variant}/{'image-to-image' if _task == 'i2i' else 'text-to-image'}",
-                       "image_field": "imageUrls" if _task == "i2i" else None, "quality": False, "max_refs": 10}
+            _config = {"submit": f"/openapi/v2/rhart-image-g-2.5/{_variant}/{'image-to-image' if _edit else 'text-to-image'}",
+                       "image_field": "imageUrls" if _edit else None, "quality": False, "max_refs": 10}
+        elif _model.startswith("g26_"):
+            _variant = _model.removeprefix("g26_")
+            _config = {"submit": f"/openapi/v2/rhart-image-g-2.6-official-token/{_variant}/{'edit' if _edit else 'text-to-image'}",
+                       "image_field": "imageUrls" if _edit else None, "quality": False, "max_refs": 10, "family": "g26"}
+        elif _model == "seedream55":
+            _operation = "image-to-image" if _edit else "text-to-image"
+            _config = {"submit": f"/openapi/v2/seedream-v5.5/{_operation}",
+                       "overseas_submit": f"/openapi/v2/dola-Seedream-5.5/{_operation}",
+                       "image_field": "imageUrls" if _edit else None, "quality": False, "max_refs": 10, "family": "seedream55"}
         elif _model.startswith("mj_"):
             _config = {"submit": f"/openapi/v2/youchuan/text-to-image-{_model.removeprefix('mj_')}",
                        "image_field": "imageUrl" if _task == "i2i" else None, "quality": False, "max_refs": 1, "family": "mj",
@@ -56,7 +69,7 @@ for _model in ADDED_MODELS:
             _config = {"submit": f"/openapi/v2/alibaba/qwen-image-2.0/{'image-edit' if _task == 'i2i' else 'text-to-image'}",
                        "image_field": "imageUrls" if _task == "i2i" else None, "quality": False, "max_refs": 3,
                        "family": "qwen", "aspects": set(QWEN_SIZES)}
-        ENDPOINTS[(_model, "low", _task)] = _config
+        ENDPOINTS[(_model, "official" if _model in OFFICIAL_MODELS else "low", _task)] = _config
 
 
 DEFAULT_TASK_TIMEOUT = 900  # 单张图的轮询上限（15 分钟）；见下面函数的说明
@@ -83,7 +96,9 @@ def task_deadline_seconds(settings: dict[str, Any]) -> int:
 def endpoint_for(model: str, channel: str, task: str) -> dict[str, Any]:
     if model == "local_moss":
         return {"local": True, "max_refs": 0}
-    if model in ADDED_MODELS:
+    if model in OFFICIAL_MODELS:
+        channel = "official"
+    elif model in ADDED_MODELS:
         channel = "low"
     key = (model, channel, task)
     if key not in ENDPOINTS:
@@ -136,12 +151,33 @@ def build_payload(
         payload.pop("resolution", None)
         payload.pop("aspectRatio", None)
         payload.update(size=QWEN_SIZES[aspect_ratio][0 if resolution == "1k" else 1], imageNum=1)
+    elif endpoint.get("family") in {"g26", "seedream55"}:
+        w, h = map(int, aspect_ratio.split(":"))
+        ratio = w / h
+        tier = (resolution or "2k").lower()
+        payload.pop("aspectRatio", None)
+        if endpoint["family"] == "g26":
+            pixels = {"1k": 1024 ** 2, "2k": 2048 ** 2, "4k": 8_294_400}.get(tier, 2048 ** 2)
+            width = min(3840, math.floor(math.sqrt(pixels * ratio) / 16) * 16)
+            height = min(3840, math.floor(math.sqrt(pixels / ratio) / 16) * 16)
+            # A capped long edge also caps its matching short edge.
+            width = min(width, math.floor(height * ratio / 16) * 16)
+            height = min(height, math.floor(width / ratio / 16) * 16)
+            payload.pop("resolution", None)
+            payload["size"] = f"{width}x{height}"
+        elif tier in {"3k", "4k"}:
+            # The 3K preset ignores custom width and height on both sites.
+            payload.update(resolution="3K", prompt=f"{prompt}\n画幅比例 {aspect_ratio}。")
+        else:
+            size = {"1k": 1024, "1.5k": 1536, "2k": 2048}.get(tier, 2048)
+            payload.pop("resolution", None)
+            payload.update(width=round(size * math.sqrt(ratio)), height=round(size / math.sqrt(ratio)))
     return payload
 
 
 class RunningHubImageClient:
     def __init__(self) -> None:
-        self._upload_cache: dict[tuple[str, str, int, int], str] = {}
+        self._upload_cache: dict[tuple[str, bytes, str, int, int], tuple[float, str]] = {}
         self._upload_cache_lock = threading.RLock()
 
     @staticmethod
@@ -207,24 +243,33 @@ class RunningHubImageClient:
                 )
 
         with upload_gate.slot():
-            response = self._retry_request(upload, "图片上传", gate=upload_gate)
-        data = self._json(response, "图片上传")
-        url = str((data.get("data") or {}).get("download_url") or "")
-        if data.get("code") != 0 or not url:
-            raise RuntimeError(f"RunningHub 图片上传失败：{data.get('message') or data.get('errorMessage') or data}")
+            response = self._retry_request(upload, "素材上传", gate=upload_gate)
+        data = self._json(response, "素材上传")
+        result = data.get("data")
+        url = result.get("download_url") if isinstance(result, dict) else None
+        if data.get("code") not in (0, "0") or not isinstance(url, str) or not url.strip():
+            reason = data.get("errorMessage") or data.get("message") or data.get("msg")
+            if not reason or str(reason).strip().lower() in {"ok", "success", "成功"}:
+                reason = "服务没有返回素材链接"
+            code = data.get("code")
+            suffix = f"（错误码 {code}）" if code not in (None, "", 0, "0") else ""
+            raise RuntimeError(f"RunningHub 素材上传失败{suffix}：{str(reason)[:350]}")
         upload_gate.reward()
-        return url
+        return url.strip()
 
     def _cached_upload(self, path: Path, base: str, headers: dict[str, str], timeout: int) -> str:
         stat = path.stat()
-        cache_key = (base, str(path.resolve()), int(stat.st_size), int(stat.st_mtime_ns))
+        account = hashlib.sha256(headers.get("Authorization", "").encode("utf-8")).digest()
+        cache_key = (base, account, str(path.resolve()), int(stat.st_size), int(stat.st_mtime_ns))
+        started = time.monotonic()
         with self._upload_cache_lock:
             cached = self._upload_cache.get(cache_key)
-        if cached:
-            return cached
+            # RunningHub's signed upload URLs expire in 24 hours. Leave time for queued tasks.
+            if cached and started - cached[0] < 23 * 3600:
+                return cached[1]
         url = self._upload(path, base, headers, timeout)
         with self._upload_cache_lock:
-            self._upload_cache[cache_key] = url
+            self._upload_cache[cache_key] = (started, url)
             if len(self._upload_cache) > 256:
                 oldest = next(iter(self._upload_cache))
                 self._upload_cache.pop(oldest, None)
@@ -301,9 +346,10 @@ class RunningHubImageClient:
             str(settings.get("rh_image_quality") or "medium"),
             image_urls,
         )
+        submit_path = endpoint.get("overseas_submit", endpoint["submit"]) if selected_image_region == "ai" else endpoint["submit"]
         response = self._retry_request(
             lambda: requests.post(
-                f"{base}{endpoint['submit']}",
+                f"{base}{submit_path}",
                 headers={**headers, "Content-Type": "application/json"},
                 json=payload,
                 timeout=min(request_timeout, 120),

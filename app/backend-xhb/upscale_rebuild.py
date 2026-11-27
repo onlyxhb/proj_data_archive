@@ -192,6 +192,31 @@ def _settings() -> dict[str, Any]:
     return comfy_client.settings()
 
 
+def _rate_float(value: Any) -> float:
+    """Parse ffprobe's `30000/1001` style rates; invalid/zero becomes 0."""
+    numerator, _, denominator = str(value or "0/1").partition("/")
+    try:
+        result = float(numerator) / float(denominator or 1)
+    except (TypeError, ValueError, ZeroDivisionError):
+        return 0.0
+    return result if math.isfinite(result) and result > 0 else 0.0
+
+
+def _effective_fps(r_frame_rate: Any, avg_frame_rate: Any,
+                   frames: int, duration: float) -> float:
+    """Keep the source timeline when containers disagree about frame rate.
+
+    VFR files can report a 60fps nominal rate while 721 frames actually span
+    30 seconds (~24fps). Frames / real duration is the value VideoCombine must
+    write, otherwise the same frames play back in 12 seconds.
+    """
+    observed = frames / duration if frames > 0 and duration > 0 else 0.0
+    return (observed
+            or _rate_float(avg_frame_rate)
+            or _rate_float(r_frame_rate)
+            or 24.0)
+
+
 def _comfy_url() -> str:
     return str(_settings().get("comfy_url") or "http://127.0.0.1:8188").rstrip("/")
 
@@ -200,7 +225,7 @@ def _ffprobe_json(video: Path) -> dict[str, Any]:
     """读时长 / 帧率 / 宽高 / 总帧数 / 有没有音轨，全部走包内 ffprobe。"""
     result = subprocess.run(
         [str(FFPROBE), "-v", "error", "-select_streams", "v:0", "-show_entries",
-         "stream=width,height,r_frame_rate,nb_frames,duration",
+         "stream=width,height,r_frame_rate,avg_frame_rate,nb_frames,duration",
          "-show_entries", "format=duration", "-of", "json", str(video)],
         capture_output=True, text=True, encoding="utf-8", errors="replace",
         timeout=60, creationflags=_NO_WINDOW,
@@ -209,16 +234,15 @@ def _ffprobe_json(video: Path) -> dict[str, Any]:
         raise RuntimeError(f"ffprobe 读取失败：{(result.stderr or '')[:200]}")
     payload = json.loads(result.stdout or "{}")
     stream = (payload.get("streams") or [{}])[0]
-    fps = 0.0
-    num, _, den = str(stream.get("r_frame_rate") or "0/1").partition("/")
-    try:
-        fps = float(num) / float(den or 1)
-    except (TypeError, ValueError, ZeroDivisionError):
-        fps = 0.0
     duration = float(stream.get("duration") or (payload.get("format") or {}).get("duration") or 0)
     frames = int(stream.get("nb_frames") or 0)
-    if frames <= 0 and duration > 0 and fps > 0:
-        frames = int(round(duration * fps))
+    fallback_fps = (_rate_float(stream.get("avg_frame_rate"))
+                    or _rate_float(stream.get("r_frame_rate")))
+    if frames <= 0 and duration > 0 and fallback_fps > 0:
+        frames = int(round(duration * fallback_fps))
+    fps = _effective_fps(
+        stream.get("r_frame_rate"), stream.get("avg_frame_rate"), frames, duration
+    )
     try:
         audio = subprocess.run(
             [str(FFPROBE), "-v", "error", "-select_streams", "a:0", "-show_entries",
@@ -813,6 +837,7 @@ def _run_job(job_id: str) -> None:
                 workflow["152"]["inputs"].update({
                     "filename_prefix": prefix, "frame_rate": float(fps),
                 })
+                workflow["151"]["inputs"]["images_fps"] = float(fps)
                 # 段首那几帧是给 DLSS 时域历史热身用的，在 ComfyUI 里裁掉再编码 ——
                 # 这样每段长度精确，拼接就是纯无损 concat，不会出现"流拷贝裁尾每刀多丢一帧"
                 # （实测过：缝合处丢帧会让长片逐渐音画偏移）。
@@ -914,7 +939,9 @@ def _run_job(job_id: str) -> None:
             else:
                 _concat_parts(parts, out_path, source, has_audio)
             actual = _ffprobe_json(out_path)
-            expected = frames / (fps or 24.0)
+            # Compare with the source duration. Re-deriving it from the same
+            # frame-rate field hid VFR files that were silently sped up.
+            expected = float(job.get("duration") or (frames / (fps or 24.0)))
             drift = abs(float(actual["duration"]) - expected)
             job["output_path"] = str(out_path)
             job["output_name"] = out_name
@@ -1424,6 +1451,11 @@ def job_source(job_id: str) -> FileResponse:
 
 def _selfcheck() -> None:
     """最小自检：尺寸换算与分段规划（改坏这两处会立刻发现）。"""
+    vfr_fps = _effective_fps("60/1", "43260/1801", 721, 30.016667)
+    assert abs(vfr_fps - (721 / 30.016667)) < 0.001, vfr_fps
+    assert _rate_float("30000/1001") > 29.97, "ffprobe 帧率解析失败"
+    assert _effective_fps("60/1", "43260/1801", 0, 30.0) > 24.0
+    assert _effective_fps("30000/1001", "30000/1001", 1800, 60.0) == 30.0
     shape = _shape(864, 480, 2)
     assert shape["vosr2_out_w"] == 864 and shape["final_w"] == 1728, shape
     shape4 = _shape(864, 480, 4)

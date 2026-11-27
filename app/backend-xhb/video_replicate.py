@@ -17,6 +17,7 @@ import threading
 import time
 import uuid
 import zipfile
+from collections import deque
 from itertools import accumulate
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable
@@ -55,7 +56,8 @@ ROOT = DATA_DIR / "video_replicate"
 PROJECTS = ROOT / "projects"
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".webm", ".mkv", ".m4v"}
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
-MODES = {"character_swap", "scene_swap"}
+CHARACTER_MODES = {"character_swap", "dual_character_swap"}
+MODES = CHARACTER_MODES | {"scene_swap"}
 ARCHIVE_ROOT = "shuziren-video-replicate"
 ARCHIVE_MEDIA_EXTENSIONS = VIDEO_EXTENSIONS | IMAGE_EXTENSIONS
 MAX_ARCHIVE_BYTES = 100 * 1024 ** 3
@@ -426,12 +428,15 @@ def _public(project: dict[str, Any]) -> dict[str, Any]:
     result.pop("quality_warning", None)
     source = Path(str(project.get("source_path") or ""))
     character = Path(str(project.get("character_path") or ""))
+    character_2 = Path(str(project.get("character_2_path") or ""))
     scene = Path(str(project.get("scene_path") or ""))
     final_path = Path(str(project.get("result_path") or ""))
     result["source_url"] = (f"/api/video-replicate/projects/{project['id']}/file/source"
                             f"?v={_file_version(source)}") if source.is_file() else None
     result["character_url"] = (f"/api/video-replicate/projects/{project['id']}/file/character"
                                f"?v={_file_version(character)}") if character.is_file() else None
+    result["character_2_url"] = (f"/api/video-replicate/projects/{project['id']}/file/character_2"
+                                 f"?v={_file_version(character_2)}") if character_2.is_file() else None
     result["scene_url"] = (f"/api/video-replicate/projects/{project['id']}/file/scene"
                            f"?v={_file_version(scene)}") if scene.is_file() else None
     result["result_url"] = (f"/api/video-replicate/projects/{project['id']}/file/result"
@@ -458,7 +463,7 @@ def _public(project: dict[str, Any]) -> dict[str, Any]:
         result["sampling_final_mp"] = config["final_mp"]
         sizes = sampling_sizes(config, str(project.get("aspect") or "16:9"))
         final_size = sizes["final"]
-        if str(project.get("mode") or "") == "character_swap":
+        if project.get("mode") in CHARACTER_MODES:
             first_scale = 1.5
             first_size = [
                 max(32, round((int(final_size[0]) / first_scale) / 32) * 32),
@@ -636,11 +641,17 @@ def _split_source(project: dict[str, Any]) -> None:
 
 def _reference_inputs(project: dict[str, Any]) -> tuple[list[Path], str]:
     mode = str(project.get("mode") or "character_swap")
-    if mode == "character_swap":
+    if mode in CHARACTER_MODES:
         image = Path(str(project.get("character_path") or ""))
         if not image.is_file():
             raise RuntimeError("人物替换模式需要先上传替换人物图")
-        return [image], read_resource_text(FEIHOU_REMAKE_FALLBACK_PATH)
+        images = [image]
+        if mode == "dual_character_swap":
+            second = Path(str(project.get("character_2_path") or ""))
+            if not second.is_file():
+                raise RuntimeError("请先上传人物 B 的目标参考图")
+            images.append(second)
+        return images, read_resource_text(FEIHOU_REMAKE_FALLBACK_PATH)
     if mode == "scene_swap":
         image = Path(str(project.get("scene_path") or ""))
         if not image.is_file():
@@ -680,10 +691,150 @@ def _overlap_cut_offset(
         after.release()
 
 
+def _overlap_color_shift(
+    previous: Path, previous_start: int, following: Path, following_start: int, count: int,
+) -> tuple[float, float, float] | None:
+    """Estimate a small YCrCb shift from matching background at the same source times."""
+    import cv2
+    import numpy as np
+
+    before, after = cv2.VideoCapture(str(previous)), cv2.VideoCapture(str(following))
+    shifts = []
+    try:
+        before.set(cv2.CAP_PROP_POS_FRAMES, previous_start)
+        after.set(cv2.CAP_PROP_POS_FRAMES, following_start)
+        for index in range(count):
+            ok_a, a = before.read()
+            ok_b, b = after.read()
+            if not (ok_a and ok_b):
+                break
+            if index % 3:
+                continue
+            a, b = (cv2.cvtColor(cv2.resize(frame, (96, 96), interpolation=cv2.INTER_AREA),
+                                 cv2.COLOR_BGR2YCrCb).astype(np.float32) for frame in (a, b))
+            # Exclude the subject area and estimate agreement across independent edge patches.
+            delta = (a - b).reshape(6, 16, 6, 16, 3).transpose(0, 2, 1, 3, 4)
+            mask = np.ones((6, 6), dtype=bool)
+            mask[1:-1, 1:-1] = False
+            border = delta[mask]
+            means = np.median(border, axis=(1, 2))
+            variation = np.median(np.abs(border - means[:, None, None, :]), axis=(1, 2))
+            usable = means[(variation[:, 0] < 3.) & (variation[:, 1:].max(axis=1) < 2.)]
+            if len(usable) < len(means) // 2:
+                continue
+            shift = np.median(usable, axis=0)
+            agrees = (np.abs(usable - shift) <= [4., 2., 2.]).all(axis=1)
+            if int(agrees.sum()) * 3 >= 2 * len(means):
+                shifts.append(shift)
+        if len(shifts) < 3:
+            return None
+        shift = np.median(shifts, axis=0)
+        if (np.median(np.abs(shifts - shift), axis=0) > [3., 1.5, 1.5]).any():
+            return None
+        if (np.abs(shift) > [16., 8., 8.]).any():
+            return None
+        return tuple(float(component) for component in shift)
+    finally:
+        before.release()
+        after.release()
+
+
+def _join_exposure_curve(
+    original: Path, cut: int, previous: Path, previous_end: int,
+    following: Path, following_start: int, remaining: int,
+    shift: tuple[float, float, float] | None,
+) -> list[tuple[int, int, int]] | None:
+    """Estimate excess dimming on the source clock. An empty curve protects a source transition."""
+    import cv2
+    import numpy as np
+
+    lead, sample = 4, 22
+    if min(cut, previous_end) < lead or remaining < sample or not original.is_file():
+        return None
+    size = 96
+    try:
+        probe = subprocess.run([
+            str(FFMPEG), "-v", "error", "-ss", f"{(cut - lead) / H3_FPS:.8f}",
+            "-i", str(original), "-map", "0:v:0", "-an",
+            "-vf", f"fps={H3_FPS},scale={size}:{size}:flags=area",
+            "-frames:v", str(lead + sample), "-c:v", "rawvideo", "-threads", "1",
+            "-pix_fmt", "bgr24", "-f", "rawvideo", "pipe:1",
+        ], capture_output=True, timeout=20, creationflags=NO_WINDOW)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if probe.returncode != 0 or len(probe.stdout) != (lead + sample) * size * size * 3:
+        return None
+    reference = np.frombuffer(probe.stdout, dtype=np.uint8).reshape(-1, size, size, 3)
+    # Preserve original cuts, flashes and strong intentional exposure changes.
+    if np.abs(np.diff(reference.astype(np.float32), axis=0)).mean(axis=(1, 2, 3)).max() > 18.0:
+        return []
+    def tiles(frames: Any) -> Any:
+        gray = cv2.cvtColor(frames.reshape(-1, size, 3), cv2.COLOR_BGR2GRAY)
+        return gray.reshape(-1, 6, 16, 6, 16).mean(axis=(2, 4))
+
+    source_tiles = tiles(reference)
+    source_change = source_tiles[lead:] - source_tiles[:lead].mean(axis=0)
+    if np.abs(source_change.mean(axis=(1, 2))).max() > 10.0:
+        return []
+    if shift is None or abs(shift[0]) > 8.0 or max(abs(shift[1]), abs(shift[2])) > 3.0:
+        return None
+    generated = []
+    for path, start, count in ((previous, previous_end - lead, lead), (following, following_start, sample)):
+        capture = cv2.VideoCapture(str(path))
+        try:
+            if not capture.set(cv2.CAP_PROP_POS_FRAMES, start):
+                return None
+            for _ in range(count):
+                ok, frame = capture.read()
+                if not ok:
+                    return None
+                generated.append(cv2.resize(frame, (size, size), interpolation=cv2.INTER_AREA))
+        finally:
+            capture.release()
+
+    output_tiles = tiles(np.asarray(generated))
+    residual = source_change - (output_tiles[lead:] - output_tiles[:lead].mean(axis=0))
+    levels = []
+    for interval in (residual[:3], residual[3:10], residual[12:]):
+        patches = np.median(interval, axis=0)
+        coherent = np.count_nonzero(patches > .4) >= patches.size / 2
+        levels.append(max(0., float(np.clip(patches, -6., 6.).mean())) if coherent else 0.)
+    if max(levels) < .65:
+        # A matched overlap with the same exposure change as the source needs no grading.
+        source_step = source_tiles[lead] - source_tiles[lead - 1]
+        output_step = output_tiles[lead] - output_tiles[lead - 1]
+        if max(map(abs, shift)) <= 1.0 and abs((output_step - source_step).mean()) < 1.0:
+            return []
+        return None
+    # Keep the measured drift over the head, then ease it away within two seconds.
+    end = min(2 * H3_FPS, remaining - 1)
+    offsets = np.arange(end + 1)
+    luma = np.interp(offsets, [0, 6, 18, end], [*levels, 0.]) * (219 / 255)
+    chroma_weight = np.maximum(0., 1. - offsets / H3_CHAIN_CONTEXT_FRAMES) * (224 / 255)
+    _, cr, cb = shift
+    return [(round(y), round(cb * weight), round(cr * weight)) for y, weight in zip(luma, chroma_weight)]
+
+
+def _join_exposure_filter(curve: list[tuple[int, int, int]], index: int) -> str:
+    target = f"lutyuv@replicate_{index}"
+    previous = (0, 0, 0)
+    commands = []
+    for frame, offsets in enumerate(curve):
+        # Schedule halfway between frames to avoid rounding at a PTS boundary.
+        seconds = max(0., (frame - .5) / H3_FPS)
+        for channel, old, offset in zip("yuv", previous, offsets):
+            if offset != old:
+                commands.append(f"{seconds:.6f} {target} {channel} val{offset:+d}")
+        previous = offsets
+    return f",sendcmd=c='{';'.join(commands)}',{target}=y=val:u=val:v=val" if commands else ""
+
+
 def _concat_overlapping_results(
     project: dict[str, Any], rows: list[dict[str, Any]], paths: list[Path], destination: Path,
     *, windows: list[tuple[Path, int, int]] | None = None,
     output_boundaries: list[int] | None = None,
+    overlap_shifts: dict[int, tuple[float, float, float]] | None = None,
+    handled_joins: set[int] | None = None,
 ) -> Path:
     from .comfy import _release_metadata
 
@@ -696,6 +847,8 @@ def _concat_overlapping_results(
     cursor = 0
     if output_boundaries is not None:
         output_boundaries.clear()
+    if handled_joins is not None:
+        handled_joins.clear()
     clock = f"settb=1/{H3_FPS},setpts=N"
     if windows is None:
         windows = []
@@ -705,19 +858,36 @@ def _concat_overlapping_results(
             head = _source_head_frames(item) if path == sampled else 0
             windows.append((path, head, _segment_visible_frames(item)))
     cuts = [0]
+    shifts = [None]
+    overlaps = [0]
     for (prev_path, prev_head, prev_frames), (path, head, _) in zip(windows, windows[1:]):
         overlap = min(head, H3_CHAIN_CONTEXT_FRAMES, prev_frames - 1)
+        overlaps.append(overlap)
         cuts.append(_overlap_cut_offset(prev_path, prev_head + prev_frames, path, head, overlap) if overlap else 0)
+        shifts.append(
+            _overlap_color_shift(prev_path, prev_head + prev_frames - overlap, path, head - overlap, overlap)
+            if (overlap_shifts is not None or handled_joins is not None) and overlap >= 9 else None
+        )
     cuts.append(0)
     for index, (path, head, visible) in enumerate(windows):
         start = head - cuts[index]
         end = head + visible - cuts[index + 1]
         frames = end - start
+        exposure_filter = ""
+        if handled_joins is not None and overlaps[index] >= 9:
+            prev_path, prev_head, prev_frames = windows[index - 1]
+            curve = _join_exposure_curve(
+                original, cursor, prev_path, prev_head + prev_frames - cuts[index],
+                path, start, frames, shifts[index],
+            )
+            if curve is not None:
+                exposure_filter = _join_exposure_filter(curve, index)
+                handled_joins.add(cursor)
         command.extend(["-i", str(path)])
         next_video = f"[v{index}]"
         filters.append(
             f"[{index}:v]trim=start_frame={start}:end_frame={end},"
-            f"{clock},setsar=1{next_video}"
+            f"{clock},setsar=1{exposure_filter}{next_video}"
         )
         video.append(next_video)
         if not source_audio:
@@ -731,6 +901,8 @@ def _concat_overlapping_results(
             else:
                 filters.append(f"anullsrc=r=48000:cl=stereo:d={length}{label}")
             audio.append(label)
+        if overlap_shifts is not None and shifts[index] is not None:
+            overlap_shifts[cursor] = shifts[index]
         cursor += frames
         if output_boundaries is not None:
             output_boundaries.append(cursor)
@@ -741,12 +913,15 @@ def _concat_overlapping_results(
     else:
         audio_map = "[sound]"
         filters.append("".join(audio) + f"concat=n={len(audio)}:v=0:a=1{audio_map}")
-    result = _run([
-        *command, "-filter_complex", ";".join(filters), "-map", "[picture]", "-map", audio_map,
-        "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "192k", "-t", f"{cursor / H3_FPS:.6f}",
-        "-movflags", "+faststart", *_release_metadata(), str(destination),
-    ])
+    with tempfile.TemporaryDirectory(prefix="replicate-join-") as folder:
+        graph = Path(folder) / "filters.txt"
+        graph.write_text(";".join(filters), encoding="utf-8")
+        result = _run([
+            *command, "-/filter_complex", str(graph), "-map", "[picture]", "-map", audio_map,
+            "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k", "-t", f"{cursor / H3_FPS:.6f}",
+            "-movflags", "+faststart", *_release_metadata(), str(destination),
+        ])
     if result.returncode != 0 or not destination.is_file():
         raise RuntimeError(f"复刻成片拼接失败：{(result.stderr or '')[-300:]}")
     actual = _video_frame_count(destination)
@@ -789,11 +964,14 @@ def _concat_results(project: dict[str, Any]) -> Path | None:
             _mux_source_audio(project, destination, frames)
             return destination
         output_boundaries: list[int] = []
+        overlap_shifts = {} if project.get("mode") in CHARACTER_MODES else None
+        handled_joins: set[int] = set()
         result = _concat_overlapping_results(
             project, rows, paths, destination, windows=windows,
-            output_boundaries=output_boundaries,
+            output_boundaries=output_boundaries, overlap_shifts=overlap_shifts, handled_joins=handled_joins,
         )
-        _stabilize_result_colors(result, output_boundaries)
+        remaining = [boundary for boundary in output_boundaries if boundary not in handled_joins]
+        _stabilize_result_colors(result, remaining, overlap_shifts=overlap_shifts)
         return result
     if project.get("mode") == "scene_swap" and any(
         path.with_suffix(".overlap.mp4").is_file() for path in paths
@@ -838,7 +1016,10 @@ def _mux_source_audio(project: dict[str, Any], destination: Path, frames: int) -
     mixed.replace(destination)
 
 
-def _stabilize_result_colors(destination: Path, boundaries: list[int]) -> None:
+def _stabilize_result_colors(
+    destination: Path, boundaries: list[int], *,
+    overlap_shifts: dict[int, tuple[float, float, float]] | None = None,
+) -> None:
     if len(boundaries) <= 1:
         return
     stable = destination.with_name(destination.stem + ".seam-stable.mp4")
@@ -850,7 +1031,7 @@ def _stabilize_result_colors(destination: Path, boundaries: list[int]) -> None:
             LOGGER.info("Replicate join colour correction skipped: no visible seam")
             return
         _stabilize_join_colors(destination, stable, boundaries=boundaries,
-                               expected_frames=boundaries[-1], crf=12)
+                               expected_frames=boundaries[-1], crf=12, overlap_shifts=overlap_shifts)
         stable_deltas = _join_color_deltas(stable, boundaries)
         if set(raw_deltas) != set(stable_deltas):
             LOGGER.info("Replicate join colour correction skipped: metric mismatch")
@@ -994,6 +1175,13 @@ def _valid_h3_prompt(text: str) -> bool:
     return all(position >= 0 for position in positions) and positions == sorted(positions)
 
 
+def _dual_prompt_has_bindings(text: str) -> bool:
+    definitions = text.split("summary:", 1)[0]
+    parts = re.split(r"<Subject\s+(\d+)>", definitions, flags=re.I)
+    subjects = zip(parts[1::2], parts[2::2])
+    return {number for number, body in subjects if re.search(rf"<Picture\s+{number}>", body, re.I)} == {"1", "2"}
+
+
 def _clean_h3_prompt(text: str) -> str:
     value = str(text or "").strip()
     if value.startswith("```"):
@@ -1022,11 +1210,13 @@ def _skill_prompt(
     _fallback: str,
 ) -> str:
     mode = str(project.get("mode") or "")
+    dual = mode == "dual_character_swap"
     revision = SCENE_PROMPT_REVISION if mode == "scene_swap" else FEIHOU_PROMPT_REVISION
     cached = str(segment.get("feihou_prompt") or "").strip()
     if (
         _valid_h3_prompt(cached)
         and int(segment.get("feihou_prompt_revision") or 0) >= revision
+        and (not dual or _dual_prompt_has_bindings(cached))
     ):
         if mode == "scene_swap":
             sanitized = _sanitize_scene_source_ui_prompt(cached)
@@ -1035,7 +1225,7 @@ def _skill_prompt(
                 segment["feihou_prompt_revision"] = revision
                 cached = sanitized
         return cached
-    if mode == "character_swap":
+    if mode in CHARACTER_MODES:
         image = Path(str(project.get("character_path") or ""))
         skill_path = FEIHOU_REMAKE_SKILL_PATH
         image_label = "目标人物参考图"
@@ -1069,6 +1259,27 @@ def _skill_prompt(
         )
         if extra:
             user += f"\n用户补充要求：{extra[:4000]}"
+        vision_images = [image, sheet]
+        if dual:
+            second = Path(str(project.get("character_2_path") or ""))
+            vision_images = [image, second, sheet]
+            target_a = project.get("character_1_description") or ""
+            target_b = project.get("character_2_description") or ""
+            system += (
+                "\n本任务同时替换两个角色。允许并要求在 subject_definitions 中分别使用 "
+                "<Subject 1> 对应 <Picture 1>，<Subject 2> 对应 <Picture 2>。"
+                "这两张是两个不同人物的目标参考照。全段按原片身份连续绑定；"
+                "即使交叉或换位，人物的对应关系也保持不变。"
+            )
+            user = (
+                f"当前是双人替换第 {segment['index']} 段。前两张分别是人物 A、人物 B 的目标参考图，"
+                f"第三张是 <Video 1> 当前分段抽帧。原片人物 A 是「{target_a}」，替换为 <Picture 1>。"
+                f"原片人物 B 是「{target_b}」，替换为 <Picture 2>。"
+                "保持两人的原片动作、说话顺序、构图及场景，按同一身份跨镜头和换位。"
+                "请输出六段式提示词，并分别定义两个人物。"
+            )
+            if extra:
+                user += f"\n用户补充要求：{extra[:4000]}"
         retry_rule = (
             "\n\n上一次返回未通过六段式结构校验。严格只输出最终正文："
             "必须以 subject_definitions: 开始，随后依次且各出现一次 "
@@ -1090,13 +1301,13 @@ def _skill_prompt(
                     system,
                     user if attempt == 0 else user + retry_rule,
                     temperature=min(0.24, 0.12 + attempt * 0.03),
-                    images=[image, sheet],
+                    images=vision_images,
                     vision=True,
                     max_tokens=6000 + attempt * 2000,
                     no_thinking=True,
                 )
                 generated = _clean_h3_prompt(raw)
-                if generated:
+                if generated and (not dual or _dual_prompt_has_bindings(generated)):
                     if mode == "scene_swap":
                         sanitized = _sanitize_scene_source_ui_prompt(generated)
                         if sanitized != generated and _valid_h3_prompt(sanitized):
@@ -1107,7 +1318,10 @@ def _skill_prompt(
                     segment["feihou_prompt"] = generated
                     segment["feihou_prompt_revision"] = revision
                     return generated
-                last_error = ValueError("返回内容缺少六段式字段或顺序不正确")
+                last_error = ValueError(
+                    "提示词缺少双人图卡绑定或六段式字段"
+                    if dual else "返回内容缺少六段式字段或顺序不正确"
+                )
             except Exception as exc:
                 last_error = exc
         raise RuntimeError(
@@ -1134,6 +1348,7 @@ def _feihou_markdown(
     end = f"{int(minutes):02d}:{rest:06.3f}"
     aspect = str(project.get("aspect") or "16:9")
     scene_replace = str(project.get("mode") or "") == "scene_swap"
+    dual = project.get("mode") == "dual_character_swap"
     lines = [
         "# 视频复刻 · " + ("场景替换" if scene_replace else "人物替换"),
         "@fps 24",
@@ -1150,15 +1365,17 @@ def _feihou_markdown(
     if not scene_replace:
         lines.extend([
             "@characters",
-            "1 = 原视频中的主角 → 图卡 1",
+            "1 = 原片人物 A → 图卡 1" if dual else "1 = 原视频中的主角 → 图卡 1",
         ])
+    if dual:
+        lines.append("2 = 原片人物 B → 图卡 2")
     lines.extend([
         "",
         "===== FEIHOU_SHOT 01 =====",
         f"@range 00:00.000-{end}",
-        "@pictures 1",
+        "@pictures 1,2" if dual else "@pictures 1",
         "@sound source",
-        "@face_blur off" if scene_replace else "@face_blur auto",
+        "@face_blur off" if scene_replace or dual else "@face_blur auto",
     ])
     splits = _source_shot_splits(segment) if not context_frames else []
     if splits:
@@ -1366,6 +1583,7 @@ def _stabilize_join_colors(
     boundaries: list[int],
     expected_frames: int,
     crf: int = 16,
+    overlap_shifts: dict[int, tuple[float, float, float]] | None = None,
 ) -> Path:
     """Match each block's border color to the previous block before joining."""
     try:
@@ -1423,14 +1641,19 @@ def _stabilize_join_colors(
         frame: Any,
         transform: tuple[Any, Any, Any, Any] | None,
         weight: float,
+        shift: tuple[float, float, float] | None,
     ) -> Any:
-        if transform is None or weight <= 0:
+        if (transform is None and shift is None) or weight <= 0:
             return frame
+        if shift is not None:
+            y, cr, cb = shift
+            bgr = np.asarray([y + 1.773 * cb, y - .714 * cr - .344 * cb, y + 1.403 * cr], dtype=np.float32)
+            return np.clip(np.rint(frame.astype(np.float32) + bgr * weight), 0, 255).astype(np.uint8)
+        ycc = cv2.cvtColor(frame, cv2.COLOR_BGR2YCrCb).astype(np.float32)
         source_mean, source_std, target_mean, target_std = transform
         scale = np.clip(target_std / np.maximum(source_std, 1.0), 0.78, 1.25)
         scale = 1.0 + (scale - 1.0) * 0.82
         offset = target_mean - source_mean * scale
-        ycc = cv2.cvtColor(frame, cv2.COLOR_BGR2YCrCb).astype(np.float32)
         corrected = ycc * scale.reshape(1, 1, 3) + offset.reshape(1, 1, 3)
         blended = ycc + (corrected - ycc) * float(weight)
         return cv2.cvtColor(
@@ -1445,7 +1668,8 @@ def _stabilize_join_colors(
             count = int(boundary) - cursor
             if count <= 0:
                 continue
-            sample_count = min(12, count)
+            shift = (overlap_shifts or {}).get(cursor)
+            sample_count = min(24 if shift is not None else 12, count)
             head: list[Any] = []
             for _ in range(sample_count):
                 ok, frame = capture.read()
@@ -1454,24 +1678,38 @@ def _stabilize_join_colors(
                 head.append(frame)
             transform = None
             if previous_tail and head:
-                source_mean, source_std = sample_stats(head)
+                source_mean, source_std = sample_stats(head[:12])
                 target_mean, target_std = sample_stats(previous_tail)
                 transform = (source_mean, source_std, target_mean, target_std)
-            tail: list[Any] = []
+                if shift is not None:
+                    # Keep the established correction if the aligned estimate makes
+                    # a larger color step on the actual frames at this cut.
+                    previous_mean, _ = sample_stats(previous_tail[-1:])
+                    first_mean, _ = sample_stats(head[:1])
+                    expected = np.asarray(shift)
+                    # The low-resolution overlap estimate can round off a small
+                    # channel shift. Refine against the cut within that tolerance.
+                    shift = tuple(np.clip(previous_mean - first_mean, expected - .75, expected + .75))
+                    weights = [1., 2., 2.]
+                    aligned, _ = sample_stats([correct(head[0], None, 1., shift)])
+                    legacy, _ = sample_stats([correct(head[0], transform, 1., None)])
+                    if np.abs(aligned - previous_mean).dot(weights) >= np.abs(legacy - previous_mean).dot(weights):
+                        shift = None
+            tail = deque(maxlen=12)
+            fade_frames = min(24 if shift is not None else 12, len(head))
             for index, frame in enumerate(head):
-                ratio = min(1.0, index / max(1, len(head) - 1))
+                ratio = min(1.0, index / max(1, fade_frames - 1))
                 weight = 1.0 - ratio * ratio * (3.0 - 2.0 * ratio)
-                stable = correct(frame, transform, weight)
+                stable = correct(frame, transform, weight, shift)
                 process.stdin.write(stable.tobytes())
                 tail.append(stable)
             for _ in range(count - sample_count):
                 ok, frame = capture.read()
                 if not ok:
                     raise RuntimeError("内部排队成片帧数不足，无法做接缝颜色稳定")
-                stable = correct(frame, transform, 0.0)
-                process.stdin.write(stable.tobytes())
-                tail.append(stable)
-            previous_tail = tail[-12:]
+                process.stdin.write(frame.tobytes())
+                tail.append(frame)
+            previous_tail = list(tail)
             cursor = int(boundary)
         process.stdin.close()
         error = process.stderr.read() if process.stderr is not None else b""
@@ -1647,6 +1885,8 @@ def _run_character_windows(
             seed=int(time.time_ns() % 1125899906842624),
             owner_job_id=job_id, owner_project_id=project_id,
             dynamic_enhance=bool(project.get("dynamic_enhance")),
+            second_reference_image=images[1] if len(images) == 2 else None,
+            global_stream=bool(project.get("global_stream")),
             scene_replace=scene_context,
             continuation=continuation,
             first_steps=6 if scene_context else None,
@@ -1719,6 +1959,8 @@ def run_work(project_id: str, indexes: list[int] | None = None) -> Callable[[str
             for row in saved
         )
         feihou_ready = _feihou_available()
+        if project.get("mode") == "dual_character_swap" and not feihou_ready:
+            raise RuntimeError("双人替换需要视频复刻节点，请先连接本地生成引擎")
         legacy_scene = scene_swap and not any(item.get("context_video") for item in saved)
         if (not saved
                 or any(not Path(str(row.get("source_path") or "")).is_file() for row in saved)
@@ -1966,9 +2208,11 @@ def create_project(payload: dict[str, Any] = Body(default={})) -> dict[str, Any]
         "second_steps": 4,
         "context_epoch": 0,
         "dynamic_enhance": False,
+        "global_stream": False,
         "source_path": "",
         "source_info": {},
         "character_path": "",
+        "character_2_path": "",
         "scene_path": "",
         "segments": [],
         "result_path": "",
@@ -2010,6 +2254,16 @@ def patch_project(project_id: str, payload: dict[str, Any] = Body(...)) -> dict[
             raise HTTPException(status_code=400, detail="视频复刻模式无效")
         source_changed |= mode != project.get("mode")
         project["mode"] = mode
+    for key in ("character_1_description", "character_2_description"):
+        if key in payload:
+            value = " ".join(str(payload[key] or "").split())[:120]
+            source_changed |= value != (project.get(key) or "")
+            project[key] = value
+    if "global_stream" in payload:
+        value = payload["global_stream"]
+        if not isinstance(value, bool):
+            raise HTTPException(status_code=400, detail="省显存设置必须为开关")
+        project["global_stream"] = value
     if "segment_seconds" in payload:
         try:
             seconds = int(round(float(payload["segment_seconds"])))
@@ -2084,7 +2338,7 @@ async def upload(project_id: str, kind: str, file: UploadFile = File(...)) -> di
         await _store_upload(file, destination, VIDEO_EXTENSIONS)
         project["source_path"] = str(destination)
         project["source_info"] = _probe_video(destination)
-    elif kind in {"character", "scene"}:
+    elif kind in {"character", "character_2", "scene"}:
         suffix = Path(file.filename or "").suffix.lower()
         destination = folder / f"{kind}{suffix}"
         await _store_upload(file, destination, IMAGE_EXTENSIONS)
@@ -2113,8 +2367,16 @@ def run(project_id: str, payload: dict[str, Any] = Body(default={})) -> dict[str
         raise HTTPException(status_code=409, detail="视频复刻仍在运行或正在停止，请等待完全停止后再继续")
     if not Path(str(project.get("source_path") or "")).is_file():
         raise HTTPException(status_code=400, detail="请先上传源视频")
-    if project.get("mode") == "character_swap" and not Path(str(project.get("character_path") or "")).is_file():
+    if project.get("mode") in CHARACTER_MODES and not Path(str(project.get("character_path") or "")).is_file():
         raise HTTPException(status_code=400, detail="请先上传替换人物图")
+    if project.get("mode") == "dual_character_swap":
+        if not Path(str(project.get("character_2_path") or "")).is_file():
+            raise HTTPException(status_code=400, detail="请先上传人物 B 的目标参考图")
+        targets = [str(project.get(f"character_{number}_description") or "").strip() for number in (1, 2)]
+        if not all(targets) or targets[0] == targets[1]:
+            raise HTTPException(status_code=400, detail="请分别填写原片中人物 A 和 B 的不同特征")
+    if (project.get("mode") == "dual_character_swap" or project.get("global_stream")) and not _feihou_available():
+        raise HTTPException(status_code=400, detail="请连接本地生成引擎并确认视频复刻节点已加载")
     if project.get("mode") == "scene_swap" and not Path(str(project.get("scene_path") or "")).is_file():
         raise HTTPException(status_code=400, detail="请先上传目标场景图")
     if str(project.get("resolution") or "") not in RESOLUTION_MP:
@@ -2180,8 +2442,8 @@ def file_response(project_id: str, kind: str, index: int | None = None) -> FileR
     project = _load(project_id)
     if kind == "source":
         path = Path(str(project.get("source_path") or ""))
-    elif kind == "character":
-        path = Path(str(project.get("character_path") or ""))
+    elif kind in {"character", "character_2"}:
+        path = Path(str(project.get(f"{kind}_path") or ""))
     elif kind == "scene":
         path = Path(str(project.get("scene_path") or ""))
     elif kind == "result":
