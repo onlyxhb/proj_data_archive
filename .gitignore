@@ -70,3 +70,26 @@ app/models/**/*.bin
 # Sensitive config files (contain API keys/secrets)
 custom_llm/custom_llm.json
 *.json.local
+
+# Scripts containing secrets / license logic / env setup
+decrypt_resources.py
+encrypt_resources.py
+_rebuild_xhb_env.bat
+start-comfyui-h3-8188.bat
+start-comfyui-both.bat
+serve_frontend.mjs
+run_backend_xhb.py
+rebuild_xhb.py
+api-mock.js
+一键启动前后端.bat
+一键启动前端.bat
+启动前端服务.bat
+重建xhb环境.bat
+*.bat
+*.md
+**/*.lnk
+
+# Directories
+custom_llm/
+placeholder/
+bat/
