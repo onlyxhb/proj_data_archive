@@ -1,0 +1,32 @@
+{
+  "revision": 2,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second 2D Chinese ink-and-paper-cut character PV: rice-paper fibers, dry-brush strokes and layered cut-paper silhouettes in ivory, ink-black and vermilion. High contrast, not 3D game rendering. In ink mountains and a vermilion sun layered on ivory rice paper, an adult black-haired swordsman with a high ponytail, white wide-sleeved robes and a vermilion sash grips a slender straight sword in a black scabbard. Open on an extreme hand close-up: he sharply draws the blade an inch and a vermilion diagonal slash fills the frame.\n[Shot 2] At 00:01.500, Hard cut to an extreme eye close-up. His brow tightens; the red sun reflects in the pupil. Ink dots burst outward as a quick head turn drives the next cut.\n[Shot 3] At 00:03.000, Cut low to a foot planting on a floating cut-paper rock. The rock folds downward and the camera whips upward with his leap.\n[Shot 4] At 00:04.500, Cut to a lateral full-body track. A white sleeve and red sash sweep across the whole frame, wiping to three depth layers of ink mountains.\n[Shot 5] At 00:06.500, Cut to a rotating overhead view. He draws the full blade and turns in the air, its tip tracing a vermilion arc while paper mountains slide past in rapid parallax.\n[Shot 6] At 00:08.500, Cut to a frontal wide angle. He plants his foot and slashes forward; an ink wave splits left and right. The camera rushes through the ivory corridor between the waves as ink flecks skim the lens.\n[Shot 7] At 00:10.500, Hard cut to three horizontal panels: focused eyes, a hand sheathing the sword, and the red sash. The panels slide in at offset beats then close diagonally.\n[Shot 8] At 00:12.500, Cut to a firm full-body landing. The vermilion sun rises behind him and bold brush lettering \"破云\" writes itself to his right. Snap back to reveal the complete paper-cut poster, robes still fluttering, ending at 15 seconds. No dialogue or other text.\n\noverall_soundscape: Sword draw, papery footfalls, cloth snaps, ink-wave rushes and blade whooshes.\n\nnon_diegetic_music: Original Chinese percussion and plucked zither, rapid strong accents on wipes and slashes.",
+  "seed": 2026091602,
+  "prompt_id": "6bb57203-e21e-4ddb-9db1-81fc89e28a3d",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

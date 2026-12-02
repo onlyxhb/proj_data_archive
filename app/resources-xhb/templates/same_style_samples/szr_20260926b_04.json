@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in high-contrast fashion cinematography with flowing textile spaces. Main subject: an adult female model with short black hair wearing a sleeveless white top. Featured object: an indigo-and-coral silk scarf. Setting: a white archway studio with a gentle breeze. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The scarf sweeps left to right across the lens, revealing the model before an arch; track rapidly with its edge.\n[Shot 2] At 00:02.000, Macro silk weave: a diagonal highlight crosses the indigo-coral boundary as ripples travel through the fabric.\n[Shot 3] At 00:04.500, Shoulder-and-neck close-up: she ties the scarf into one loose, clearly visible knot with both hands.\n[Shot 4] At 00:07.000, Side medium shot: she turns and takes two steps; the scarf tails arc through the air as the camera orbits in the opposite direction.\n[Shot 5] At 00:09.500, Match the fabric arc to a corridor of hanging textile arches; fly through its center.\n[Shot 6] At 00:12.000, Return to a front half-body portrait; the scarf knot stands out on white clothing as she looks up and smiles, framed by the full arch.\n\noverall_soundscape: Soft silk movement, footsteps and a breeze; no dialogue.\n\nnon_diegetic_music: Airy electro-jazz rhythm without lyrics.",
+  "seed": 2026092604,
+  "prompt_id": "ff614e05-e74d-4df8-a743-ae5fef576404",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

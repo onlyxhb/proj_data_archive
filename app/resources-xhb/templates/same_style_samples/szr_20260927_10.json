@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in midnight-blue miniature cinema advertising. Main subject: an adult hand. Featured object: a small white projector with a round black lens. Setting: a deep blue tabletop with a folding white screen. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A hand unfolds the white screen; it straightens as the camera descends to the projector.\n[Shot 2] At 00:02.500, Macro black lens: a hand presses the button and blue-white reflections illuminate the glass.\n[Shot 3] At 00:05.500, Paper seats and spectators pop upright in sequence; a light beam crosses the central aisle.\n[Shot 4] At 00:08.500, A clear moon image appears on the screen; move sideways through the beam as moonlight reflects on the body.\n[Shot 5] At 00:12.000, Pull out to projector, paper audience and full screen, ending on the slowly rotating moon.\n\noverall_soundscape: Screen unfolding, a switch and a faint cooling fan.\n\nnon_diegetic_music: Soft space synths with a clear pulse.",
+  "seed": 2026092710,
+  "prompt_id": "6a18d47d-66bb-4e93-9072-c6dc253de6ac",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

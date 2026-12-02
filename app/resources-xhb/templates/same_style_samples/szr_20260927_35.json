@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in miniature space models mixed with real coffee texture. Main subject: a miniature astronaut in a white spacesuit. Featured object: a tiny white sugar-cube-shaped spacecraft. Setting: a brown foam planet inside a coffee cup. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The sugar-cube ship descends through steam clouds toward brown foam terrain in a following shot.\n[Shot 2] At 00:02.500, Landing feet touch foam ridges; bubbles quiver and a white hatch opens.\n[Shot 3] At 00:05.500, The astronaut hops down, leaving small round footprints in a low two-step tracking shot.\n[Shot 4] At 00:08.500, It parts the foam with a spoon-shaped probe, revealing a gold coffee reflection, then looks up in surprise.\n[Shot 5] At 00:12.000, Pull out rapidly to reveal the whole coffee cup and breakfast table; the tiny astronaut waves from within.\n\noverall_soundscape: Soft thrusters, landing clicks and tiny foam pops.\n\nnon_diegetic_music: Retro space synths and light bass.",
+  "seed": 2026092735,
+  "prompt_id": "1c0f4ac3-fca6-40d5-93ba-911d81f6b263",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

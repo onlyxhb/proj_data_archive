@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in origami animation with visible paper fibers. Main subject: a deep-blue origami whale with a white paper belly and creased tail fins. Featured object: an unlettered blue hardcover book. Setting: a night desk, a lamp and layered white book pages. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The book opens and pages rise into waves. The paper whale leaps from its spine as the camera pushes toward the pages.\n[Shot 2] At 00:02.000, Cut beside the whale as it glides along a wave crest, its creased tail moving while the camera tracks rapidly alongside.\n[Shot 3] At 00:04.500, Cut low in the trough as it leaps over a paper bridge. Warm lamplight shines through paper fibers and white splash shapes pop up in sequence.\n[Shot 4] At 00:07.000, Cut overhead as the waves curl into a circular tunnel. The whale passes through its center and the camera follows downward.\n[Shot 5] At 00:09.500, Cut wide to the desk. The whale lands on an open sheet, folds its tail, and the sheet folds around it into an envelope.\n[Shot 6] At 00:12.500, The envelope bulges once and a tiny whale tail peeks out. The pages stop turning; a short push settles at 15 seconds.\n\noverall_soundscape: Turning pages, paper rustles and delicate folding sounds.\n\nnon_diegetic_music: Original harp and light glockenspiel rising in pitch through the tunnel.",
+  "seed": 2026092510,
+  "prompt_id": "e48e39a3-4925-45a0-95bb-d57591c21179",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in 2D cel anime with black-white ink lines and cobalt accents. Main subject: an adult female drummer with short silver hair, cobalt jacket, black tank top and loose white trousers. Featured object: two black drumsticks and an unlettered white snare drum. Setting: a graphic stage of black-white checks and cobalt panels. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The drummer swings one stick toward the lens, its black round tip filling the frame in extreme foreshortening and real-time motion.\n[Shot 2] At 00:01.500, Hard cut to one eye in extreme close-up. The gaze snaps right and a cobalt diagonal wipes with it.\n[Shot 3] At 00:03.000, Cut to a low full-body shot. She crosses the sticks then opens her arms, her jacket hem sweeping a hard-edged arc.\n[Shot 4] At 00:05.000, Cut overhead to the snare. Two consecutive hits vibrate the skin while black-white rings expand on impact.\n[Shot 5] At 00:07.000, Cut into three panels: spinning fingers, a tapping toe and silver hair crossing an eye appear on offset beats, then collapse into a medium shot.\n[Shot 6] At 00:09.500, Cut sideways as she makes a short turning jump and lands. Orbit rapidly with the turn as a stick points forward.\n[Shot 7] At 00:12.000, Hard cut to a full-body hero pose with both sticks on her shoulders. The checkerboard stops sharply while hair and jacket keep moving until 15 seconds.\n\noverall_soundscape: Stick whooshes, two synchronized snare hits and shoe taps.\n\nnon_diegetic_music: Original fast electronic-rock bass leaving clear rhythmic space for the synchronized snare.",
+  "seed": 2026092513,
+  "prompt_id": "51f6ca53-f658-494e-8891-d5b55681aede",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

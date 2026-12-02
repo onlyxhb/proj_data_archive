@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in fountain-pen macro photography fused with two-dimensional ink. Main subject: a pair of adult hands. Featured object: a navy fountain pen with a silver nib. Setting: warm white paper on a walnut desk. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A hand uncaps the pen; its silver nib sweeps past the lens into a low paper-level view.\n[Shot 2] At 00:02.500, The nib draws a blue line; follow the ink blooming along paper fibers in macro.\n[Shot 3] At 00:05.500, The line becomes an ink river; fly low between two painted mountains.\n[Shot 4] At 00:08.500, Match a river bend to the curved clip; a hand rolls the barrel through a highlight.\n[Shot 5] At 00:12.000, Overhead, the pen rests beside the landscape paper; its cap settles nearby as the complete painting appears.\n\noverall_soundscape: Cap clicks, nib scratches and a gentle water transition.\n\nnon_diegetic_music: Plucked guqin and crisp small drums.",
+  "seed": 2026092703,
+  "prompt_id": "dd524fd0-f1e6-4730-89e0-3916a2bb354a",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

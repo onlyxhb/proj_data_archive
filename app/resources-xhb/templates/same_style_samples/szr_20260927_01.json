@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in blue-and-white miniature mechanical advertising. Main subject: a pair of adult hands. Featured object: a white electric toothbrush with a pale blue grip and round brush head. Setting: blue circular tracks on a white bathroom counter. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. Hands stand the brush on a plinth; track lights ignite in sequence during a low push-in.\n[Shot 2] At 00:02.500, Macro bristles: droplets tremble on the tips as the camera arcs a quarter turn.\n[Shot 3] At 00:05.500, Match-cut the circular head to a blue stage gear that rolls a clear droplet around the plinth.\n[Shot 4] At 00:08.500, Cut to the grip; a thumb presses the button, the head vibrates briefly and background rings expand.\n[Shot 5] At 00:12.000, Pull out to the complete brush and base; blue tracks converge into a circle for a clean silhouette.\n\noverall_soundscape: Button clicks, a light buzz, droplets and tiny mechanical ticks.\n\nnon_diegetic_music: Bright electronic marimba beats.",
+  "seed": 2026092701,
+  "prompt_id": "71f20e06-2d05-4087-8fdb-57e60d45ad81",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

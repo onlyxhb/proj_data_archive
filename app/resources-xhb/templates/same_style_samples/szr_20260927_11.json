@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in bright stop-motion with circular compositions. Main subject: an adult hand. Featured object: an orange twin-bell alarm clock with a white dial with twelve clear black tick marks and two prominent black hour and minute hands pointing to 10:10, no printed numerals. Setting: a blue bedside surface and colorful wooden tiles. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The twin bells vibrate and nudge the first wooden tile down; track sideways at surface level.\n[Shot 2] At 00:02.500, Close on the hammer striking twice between the bells, with a silver highlight.\n[Shot 3] At 00:05.500, Dominoes fall in a semicircle around the clock; the last raises an orange paper sun.\n[Shot 4] At 00:08.500, A hand taps the stop button; the clock quiets as the paper sun rises into the backdrop.\n[Shot 5] At 00:12.000, Finish with the complete clock and colorful sunrise tiles in a short push-in; both black clock hands and all twelve tick marks remain clearly visible.\n\noverall_soundscape: Alarm bells, wooden tile clicks and a stop-button tap.\n\nnon_diegetic_music: Light jazz drums and piano.",
+  "seed": 2026092711,
+  "prompt_id": "6583dd40-5be9-447e-a656-29d74075dc84",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

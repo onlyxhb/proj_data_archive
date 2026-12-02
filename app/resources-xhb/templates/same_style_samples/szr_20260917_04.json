@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second food-texture ad in warm brown and burgundy, crisp macro and shallow depth of field. On a warm brown studio with a cocoa-colored stone plinth, only a pair of clean adult hands briskly unfolds the wrapper around a segmented dark-chocolate bar in solid burgundy paper, decorated only with one gold square pictogram, entirely free of letters or words. Paper fans into the foreground, revealing the full chocolate bar. No text or dialogue.\n[Shot 2] At 00:02.500, Cut to a hand close-up. Break one square along the groove; show the clean fracture and tiny crumbs. Lift the camera with the piece.\n[Shot 3] At 00:05.000, Cut to an extreme fracture macro. Cocoa crumbs flick forward; pass through a few crumbs for an occlusion transition, keeping their scale credible.\n[Shot 4] At 00:07.500, Cut to a liquid chocolate ribbon pouring into a shallow dish. It folds into three glossy arcs while the camera slides with the flow and warm highlights travel across the surface.\n[Shot 5] At 00:10.000, Match the curve back into solid chocolate squares. A hand places the broken piece in front of the main bar; the burgundy wrapper edge sweeps diagonally past.\n[Shot 6] At 00:12.500, Cut to a hero composition of the chocolate resting on its opened flat solid-burgundy wrapping sheet, with a single gold square pictogram and no other markings, no box and no printed lettering. Push briskly then settle with the fracture facing the viewer. A few cocoa grains fall naturally; end at 15 seconds.\n\noverall_soundscape: Wrapper rustles, a crisp snap, tiny crumb taps and soft pouring.\n\nnon_diegetic_music: Original warm jazz-funk instrumental with light drums and bass accents at cuts.",
+  "seed": 2026091704,
+  "prompt_id": "a6401634-0778-48f9-b888-c6d131171ac0",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

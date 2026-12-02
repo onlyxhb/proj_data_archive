@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in miniature transit scenery and photoreal product cinematography. Main subject: one adult hand. Featured object: a lemon-yellow hard-shell four-wheel suitcase with a black telescopic handle. Setting: a dark blue tabletop airport model with white geometric terminals. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. Suitcase wheels roll past the lens; track low beside them as white miniature terminal buildings sweep backward.\n[Shot 2] At 00:02.000, Close-up of the handle button: a hand presses it and extends the black handle, both metal rails rising together.\n[Shot 3] At 00:04.500, Overhead: the yellow case turns around a circular junction on its four wheels, with miniature runways passing on both sides.\n[Shot 4] At 00:07.000, Angled close-up: the zipper opens along the rim and the lid unfolds to reveal a simple organized interior.\n[Shot 5] At 00:09.500, The lid closes across the lens; match cut to the suitcase upright within a ring of tiny city buildings as the camera rises.\n[Shot 6] At 00:12.000, The complete yellow suitcase stands centrally with its black handle extended and long building shadows behind; finish with a short orbit to the front.\n\noverall_soundscape: Rolling wheels, a handle click, zipper movement and a soft lid tap; no announcements.\n\nnon_diegetic_music: Upbeat travel groove with bass and crisp percussion.",
+  "seed": 2026092606,
+  "prompt_id": "842f7ee4-1343-498e-b461-db4b4b97ff41",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

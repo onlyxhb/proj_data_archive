@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in retro pixel animation with a consistent pixel grid. Main subject: a small cyan robot courier with a yellow helmet, square eye screen and short legs. Featured object: a red cube parcel with a white dot. Setting: cyan-purple pixel streets, orange portals and floating platforms. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The robot runs down the street holding the parcel while a side-scrolling camera follows and an orange portal lights up ahead.\n[Shot 2] At 00:02.000, Cut low as it jumps a one-tile gap onto a spring block. The spring compresses and launches it toward the portal.\n[Shot 3] At 00:04.500, Cut inside the portal as cyan-purple pixel streaks pass quickly. Keep robot and parcel intact; the exit reveals sky platforms.\n[Shot 4] At 00:07.000, Cut beside the platforms as it makes two short jumps, holding the parcel firmly throughout.\n[Shot 5] At 00:09.500, Cut frontally at the destination. A small door opens and the robot slides the parcel into a square slot, white dot facing out.\n[Shot 6] At 00:12.500, The robot raises both hands and hops once as pixel stars pop out behind it. Pull back to the full level until 15 seconds.\n\noverall_soundscape: Pixel footsteps, a spring twang, portal tones and a delivery ding.\n\nnon_diegetic_music: Original fast 8-bit chiptune ending with three ascending notes.",
+  "seed": 2026092512,
+  "prompt_id": "ae83a310-c1e9-4fb1-b7fc-e4ee64b4df5d",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

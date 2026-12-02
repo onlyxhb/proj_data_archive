@@ -1,0 +1,31 @@
+{
+  "revision": 2,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A vivid15-second premium motion-design poster in a vertical poster with a white gallery border and a black inner frame. A white gallery border frames a red-white-black editorial composition, a sculptural a red-and-white geometric pedestal beneath the figurine on a circular white podium at lower center, bold type and narrow side captions. Start with a quick snap zoom from the whole poster into the inner layout. Show a large black \"NEW WAVE\" headline across the top and a tiny red \"DESIGN IN MOTION\" line down the left margin.\n[Shot 2] At 00:02.500, horizontal red and white panels slide in opposing directions behind the product while the camera arcs20 degrees around the podium. The headline breaks into staggered letters and reforms as \"PLAY / FORM / FUTURE\" in three offset lines; product stays recognizable.\n[Shot 3] At 00:05.000, cut to a tilted close-up of the product's upper half. \"灵感登场\" enters one character at a time with elastic overshoot, then locks onto the upper-right corner. Small \"LIMITLESS IDEAS\" text repeats down a narrow column. Black circular shapes expand behind the product in alternating sizes.\n[Shot 4] At 00:07.500, pull rapidly out to a split editorial composition: one oversized product close-up on the left, the full product on its rotating podium on the right. Bold \"MOVE\" slides upward across the seam, then \"CREATE\" wipes horizontally across it. Red bars and white space keep the layout crisp.\n[Shot 5] At 00:10.000, cut to a front view; the inner frame rotates slightly then straightens. Typography ripples outward in successive rows, red-white panels swap positions and the podium makes a smooth quarter turn. Keep each composition strongly different from the previous one.\n[Shot 6] At 00:12.500, resolve into a complete polished end poster: centered product, large \"灵感登场\" above, \"NEW WAVE\" below, small \"DESIGN IN MOTION\" and \"LIMITLESS IDEAS\" captions in the margins. Hold the balanced final layout to15 seconds. Crisp letterforms, dynamic editorial spacing, no dialogue.\n\noverall_soundscape: Springy letter pops, quick paper swipes and clean percussive ticks synchronized to panel changes; no dialogue.\n\nnon_diegetic_music: Playful upbeat electronic funk, bouncy bass and crisp syncopated drums, with a final resolving accent at12.5 seconds.",
+  "seed": 2026090805,
+  "notes": "本地H3生成，已检查多时点画面；文字与结构细节仍以实际视频为准。"
+}

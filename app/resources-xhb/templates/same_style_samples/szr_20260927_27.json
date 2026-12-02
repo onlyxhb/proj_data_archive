@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in needle-felt stop-motion with fluffy water. Main subject: a brown felt otter with a cream muzzle. Featured object: a large purple shell and a round stone. Setting: a blue felt river with fluffy reeds. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The otter floats on its back with the purple shell on its belly in a low tracking shot.\n[Shot 2] At 00:02.500, Its paws tap the shell twice with the stone, making the fibers tremble.\n[Shot 3] At 00:05.500, The shell pops open to reveal a gold felt star, which jumps onto the water.\n[Shot 4] At 00:08.500, The otter turns and paddles after the star, then rolls onto its back to catch it on its belly.\n[Shot 5] At 00:12.000, It hugs the star as reeds nod; pull out to reveal the curved fluffy river.\n\noverall_soundscape: Soft felt splashes, shell taps and a tiny star chime.\n\nnon_diegetic_music: Playful ukulele and marimba.",
+  "seed": 2026092727,
+  "prompt_id": "3040d35d-82b7-4879-908e-72b81cc6bd2f",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

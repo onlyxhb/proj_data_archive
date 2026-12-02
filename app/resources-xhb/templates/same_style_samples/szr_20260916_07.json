@@ -1,0 +1,32 @@
+{
+  "revision": 2,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second 2D Chinese action-anime opening: sharp ink outlines, hard cel shadows and comic halftones, dark green, black and ivory with vermilion accents, not photorealistic 3D. In a dark-green bamboo grove on a moonlit snowy night, an adult black-haired female martial artist with a high ponytail, dark-green short cape, black fitted robes and red wrist wraps snaps an ivory sealed letter with a round vermilion seal into her palm. An extreme close-up shows its red seal toward the lens; her cape wipes the screen.\n[Shot 2] At 00:01.500, Hard cut to an eye close-up. A sharp sound behind makes her glance sideways. A diagonal split reveals a second panel showing a snapped bamboo twig.\n[Shot 3] At 00:03.000, Cut to low full-body lateral tracking. She secures the letter and sprints between bamboo; three foreground stalks sweep past in rhythm, her cape tracing a clear arc.\n[Shot 4] At 00:04.500, Hard cut to a frontal wide angle. A dart skims the lens and sticks into bamboo; she sidesteps, red speed lines briefly filling the background. No injury.\n[Shot 5] At 00:06.500, Cut to her foot planting on leaning bamboo and springing off. Whip upward with the vault; hands remain anatomically intact. Her short cape masks the next cut.\n[Shot 6] At 00:08.500, Cut to an overhead full-body shot. She clears a snowy trench and lands crouched, powder bursting outward. A half orbit makes her red wrist wrap a transition streak.\n[Shot 7] At 00:10.500, Cut to three comic panels: the gripped letter, her breathing profile, and a moving silhouette deep in the grove. Panels close together on successive beats.\n[Shot 8] At 00:12.500, Cut medium. She leans against bamboo and raises her eyes. The red letter seal in the foreground and a silhouette behind create suspense. Finish with a quick push to her determined eyes at 15 seconds. No dialogue, subtitles or other text.\n\noverall_soundscape: Letter slap, snapping bamboo, rapid footfalls, dart swish, falling snow and cape snaps.\n\nnon_diegetic_music: Original tight drums and short erhu phrases with strong accents on dodges and cuts.",
+  "seed": 2026091604,
+  "prompt_id": "7497170a-9931-4068-beb3-db0d1d2fd41d",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

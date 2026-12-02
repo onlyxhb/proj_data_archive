@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in flat black-and-white silhouette animation with a warm yellow accent. Main subject: an adult man in a round hat drawn as a black silhouette and his detached shadow. Featured object: a warm yellow streetlamp. Setting: a minimal black-and-white street corner with a wall and diagonal pavement. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The man stretches under the lamp, but his ground shadow stands first and steps right; make a short push-in.\n[Shot 2] At 00:02.000, Close on his hat brim as he looks sharply down; the hat lifts and two white eye dots convey surprise.\n[Shot 3] At 00:04.500, Wide side shot: the man chases his shadow around the lamp while it runs along the wall; track horizontally.\n[Shot 4] At 00:07.000, The shadow hides in the thin black line behind the pole; as the man peeks, it reaches from the other side and taps his shoulder.\n[Shot 5] At 00:09.500, They face each other, shrug, then high-five together; the warm light flashes once and the shadow slides back to the ground.\n[Shot 6] At 00:12.000, The man strides away with his shadow matching him; the shadow secretly gives one last wave, leaving the streetlamp centered.\n\noverall_soundscape: Footsteps, a hat flick, shoulder tap, high-five and a faint lamp hum; no dialogue.\n\nnon_diegetic_music: Easy jazz bass and brushed drums with a pause at the reveal.",
+  "seed": 2026092616,
+  "prompt_id": "38828e1b-aa2d-4113-b27e-e6628c185f0a",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

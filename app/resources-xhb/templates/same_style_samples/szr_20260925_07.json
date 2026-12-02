@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in warm macro photography of handmade ceramics. Main subject: the hands of an adult ceramic artist. Featured object: an unlettered celadon ceramic mug with a round handle and thin gold rim. Setting: a wooden workbench, pottery wheel and pale cream wall. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. Hands guide wet clay on a spinning wheel as it rises into a cup form; the camera moves closely sideways.\n[Shot 2] At 00:02.000, Match the round rim to the finished fired celadon mug, showing its complete handle and gold edge in moving sunlight.\n[Shot 3] At 00:04.500, Cut to glaze macro: fine texture moves from shadow into shine as the camera slides past the handle joint.\n[Shot 4] At 00:07.000, Cut overhead as a hand sets the mug on a wooden coaster. Three small paper flowers pop open beside it, outside the cup.\n[Shot 5] At 00:09.500, Cut to a side medium view. A little hot tea is poured in and light steam rises as the camera arcs toward the front.\n[Shot 6] At 00:12.500, Hero composition of the complete mug and paper flowers. The hand exits and warm light traces the gold rim until 15 seconds.\n\noverall_soundscape: A pottery-wheel hum, ceramic touching wood and a gentle tea pour.\n\nnon_diegetic_music: Original light marimba and plucked strings.",
+  "seed": 2026092507,
+  "prompt_id": "de42edc5-165c-4d70-836f-5937dae76f9a",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

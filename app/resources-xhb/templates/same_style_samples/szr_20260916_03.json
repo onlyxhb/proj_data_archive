@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A fresh 15-second commercial animation in European adventure-comic linework, bright yellow and turquoise. an adult female bicycle courier wearing a yellow helmet cycles through a sunny seaside town market with a plain solid-yellow lemon-soda can with only one small lemon pictogram and no printed lettering secured in the front basket. Low lateral tracking and foreground occlusion create speed. The can is solid yellow with a single small lemon pictogram; its rim and body are entirely free of lettering, numbers and logos. The courier wears plain unprinted clothing. No dialogue, subtitles or visible text anywhere.\n[Shot 2] At 00:03.000, Cut to the wheel stopping beside a square fountain. The courier plants one foot, lifts the same drink from the basket, and the camera tilts up with the hand.\n[Shot 3] At 00:06.000, Cut to a macro view of condensation on the plain yellow can and its small lemon pictogram. A finger lifts the tab; fizz and tiny droplets burst out, sunlight shining through them.\n[Shot 4] At 00:09.000, Cut to a medium close-up. The courier takes one small sip, lowers the can and brightens. Colorful flags flutter behind.\n[Shot 5] At 00:12.000, Cut to the drink standing on a stone ledge, surrounded by lemon slices and ice. Push in briskly then settle, showing the same plain yellow can, its small lemon pictogram clearly visible, until 15 seconds. The smooth rim and label have no lettering.\n\noverall_soundscape: Rolling wheels, a gentle brake, a crisp can opening and fizz.\n\nnon_diegetic_music: Bright original guitar and percussion, landing on an uplifting chord after 12 seconds.",
+  "seed": 2026091603,
+  "prompt_id": "36ff6457-c30a-4edb-82aa-6c647291b126",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second bag ecommerce ad mixing realistic leather with geometric paper craft. An ivory box in a studio of ivory folded-paper boxes and caramel geometric plinths unfolds its four sides in sequence to reveal an unbranded caramel leather tote with two short handles and a detachable shoulder strap. Dive rapidly from overhead into the unboxing; an adult short-haired woman in a cream blouse and black trousers enters later. No lettering.\n[Shot 2] At 00:02.500, Cut to a leather-and-stitching macro. A caramel paper strip slides across for a diagonal wipe, preserving fine realistic texture.\n[Shot 3] At 00:05.000, Cut to a hand-level medium close-up. The woman grasps both short handles and lifts the same tote out of the box. Rise with the bag.\n[Shot 4] At 00:07.500, Cut to a side medium shot with the strap over her shoulder. She takes two steps and turns briskly; the bag swings naturally and an ivory foreground paper sheet wipes the frame.\n[Shot 5] At 00:10.000, Cut overhead into the opening. She places a thin notebook inside, then returns the bag to the plinth; handles and strap remain consistent.\n[Shot 6] At 00:12.500, Cut to the complete frontal product. Four paper sheets slide outward to reveal a clean background; a half orbit settles by 15 seconds, without extra text.\n\noverall_soundscape: Paper folds, leather rubs, handle creaks, footsteps and a notebook sliding in.\n\nnon_diegetic_music: Original upbeat fashion electronica with crisp beats on paper transitions.",
+  "seed": 2026091705,
+  "prompt_id": "00b3d041-c0b1-445c-bf89-120945e0d747",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

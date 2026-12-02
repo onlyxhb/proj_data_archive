@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in clay stop-motion in candy pink and blue with handmade texture. Main subject: an adult clay woman with short blue hair, a yellow jacket and pink knee pads. Featured object: pink-and-blue quad roller skates. Setting: a tabletop candy-colored skate park. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. She tightens her laces; wheels bounce slightly as the low camera retreats ahead of her.\n[Shot 2] At 00:02.500, Close on her raised eyebrow and a small gum bubble as her yellow collar flicks.\n[Shot 3] At 00:05.500, Track crossed skating steps through a curve, the wheels pressing colorful tracks into clay.\n[Shot 4] At 00:08.500, She clears a small ramp with tucked legs; follow the landing and swing to the front.\n[Shot 5] At 00:12.000, She brakes sideways; the bubble pops onto her nose and she blinks into a confident pose.\n\noverall_soundscape: Rolling wheels, laces tightening, landing and a bubble pop.\n\nnon_diegetic_music: Funk bass and upbeat drums.",
+  "seed": 2026092731,
+  "prompt_id": "1cbbde3a-bd9e-4d53-9282-52d70e94aad4",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

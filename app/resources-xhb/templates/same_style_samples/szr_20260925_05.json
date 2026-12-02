@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in paper-sculpted landscapes and a photographic product. Main subject: no people. Featured object: an unlettered olive-green metal flask with a black loop cap. Setting: a tabletop landscape of layered ochre paper mountains and a blue paper river. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A flat paper map rapidly folds into a valley, revealing the complete flask at its center as the camera dives closer.\n[Shot 2] At 00:02.000, Cut to a body macro; mountain shadows cross the olive metal as the camera slides upward to the black loop.\n[Shot 3] At 00:04.500, Cut sideways as the cap twists up, exposing a clean rim while the blue paper river unfolds behind.\n[Shot 4] At 00:07.000, Race low along the paper river, pass over a tiny bridge, and rediscover the same flask beyond the bend.\n[Shot 5] At 00:09.500, Cut overhead as paper peaks fold into a tent and round campsite platform. The cap screws back on; the product stays central.\n[Shot 6] At 00:12.500, Frame the whole flask beside the paper tent. Pull back briefly as a paper sun rises behind the mountains; end at 15 seconds.\n\noverall_soundscape: Folding paper, a softly turning metal cap and light wind.\n\nnon_diegetic_music: Original acoustic guitar and light percussion in a brisk walking rhythm.",
+  "seed": 2026092505,
+  "prompt_id": "8408dea5-f63f-4add-8f85-3a09d4f644c1",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

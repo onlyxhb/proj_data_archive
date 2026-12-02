@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in pastel miniature architecture with clean product photography. Main subject: no people. Featured object: a pale lavender rectangular soap bar with rounded corners. Setting: a mint studio with white miniature arches. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The soap slides through a white arch into the center as three bubbles bounce up behind it; track at floor level.\n[Shot 2] At 00:02.000, Macro on the soap surface: a water film crosses the rounded corner and fine foam forms a bright edge.\n[Shot 3] At 00:04.500, Transparent bubbles form an arcade; pass through one large bubble as its refracted soap image grows larger.\n[Shot 4] At 00:07.000, Overhead: the soap rotates halfway around a tray while bubbles form a loose wreath without hiding its silhouette.\n[Shot 5] At 00:09.500, Front cut: bubbles pop one after another, revealing the lavender bar and white dish as the background arches recede.\n[Shot 6] At 00:12.000, The soap rests centrally on its dish; one tiny bubble rises from the edge as a short push ends on the complete product.\n\noverall_soundscape: Wet sliding, tiny bubble pops and a soft landing on the dish.\n\nnon_diegetic_music: Light plucked notes and bubbly synthesizers without vocals.",
+  "seed": 2026092605,
+  "prompt_id": "ed43a391-4950-465a-8ee8-d28ae2164812",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in animated black-white comics with selective yellow coloring. Main subject: an adult female detective with short black hair, gray trench coat and yellow scarf. Featured object: a yellow pocket watch and an unlettered gray envelope. Setting: a black-white rainy alley and stone steps. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The envelope slips from her hand toward a puddle. She reaches quickly and her yellow scarf sweeps the foreground as the camera follows down.\n[Shot 2] At 00:02.000, Cut to the watch in extreme close-up. She presses its crown, the second hand stops, and raindrops hang above it.\n[Shot 3] At 00:04.500, Cut beside the puddle. Ripples contract to the center and the envelope rises backward from the water as the camera lifts with it.\n[Shot 4] At 00:07.000, Cut to a medium view as she catches the dry envelope. Background raindrops resume falling and her scarf keeps moving.\n[Shot 5] At 00:09.500, Cut close to her gaze toward the alley. Whip to a long shadow disappearing beyond the steps.\n[Shot 6] At 00:12.500, Cut low behind her as she closes the watch and walks toward the steps. Her yellow scarf guides the eye to an unrevealed corner at 15 seconds.\n\noverall_soundscape: Rain, a crown click, reversed droplet sounds and footsteps.\n\nnon_diegetic_music: Original bass clarinet and tight brushed drums, ending on a suspended note.",
+  "seed": 2026092519,
+  "prompt_id": "751c4726-17f1-4b49-ae4c-64116ca66a73",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second retro comic suspense opening, with black-blue backgrounds, ivory paper grain and red accents, hard-edged silhouettes and animated split screens. On a black-and-blue rainy city street, an adult detective in a beige trench coat passes a streetlight as a red envelope slides to their feet. Whip tilt down to the envelope. No dialogue or visible text.\n[Shot 2] At 00:03.000, A red diagonal envelope-shaped wipe reveals two panels: a hand opens the envelope on the left while a stranger’s shadow crosses a window on the right. Both panels animate simultaneously.\n[Shot 3] At 00:06.000, Cut to three comic panels revealing a wet footprint, a turning door handle and the protagonist suddenly looking up. Panel borders slide on drumbeats; each panel has actual motion.\n[Shot 4] At 00:09.000, A vertical car-door wipe reveals a street-corner pursuit. The protagonist runs past, a long shadow divides the frame, and the camera tracks rapidly sideways.\n[Shot 5] At 00:12.000, Cut overhead to the red envelope opening on a desk. Inside is a photograph showing the protagonist’s present back view. Push into the photograph and end on the mystery.\n\noverall_soundscape: Rain, paper rustle, a clicking door handle and running footsteps.\n\nnon_diegetic_music: Original suspense jazz with bass, brushed drums and short saxophone accents, transitions on the beat.",
+  "seed": 2026091608,
+  "prompt_id": "5f8705d2-0e51-4e0f-abe6-c6a90c7445a7",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second home-design ad in photographic interiors, warm white and deep night blue. an unbranded warm-white mushroom table lamp with a domed shade and short cylindrical base sits on a wooden desk, a beige wall and an open book. Start with a clean silhouette in blue night light; the hand of an adult woman shown through a hand operating the lamp and a reading silhouette reaches toward the base switch as the camera moves briskly closer. No dialogue or text.\n[Shot 2] At 00:02.500, Cut to a switch macro. A finger taps once; warm light immediately spreads from the shade and fills the frame as a transition.\n[Shot 3] At 00:05.000, Cut to a shade-edge macro. Slide along the arc, revealing subtle frosted texture and even warm illumination. Rack focus from the edge to the base.\n[Shot 4] At 00:07.500, Cut to a desk medium shot. The woman turns a page; the complete lamp stays visible on the left. A page passes the lens for a matching side-view cut, preserving the room layout.\n[Shot 5] At 00:10.000, Cut to the warm arc of light on the wall. Pull back rapidly to include the light pool, lamp and desk in one frame, contrasting warm interior with blue night outside.\n[Shot 6] At 00:12.500, Cut to a complete lamp hero close-up. Book pages move softly in the distance. A short orbit settles with a clear silhouette and unclipped highlights, holding until 15 seconds.\n\noverall_soundscape: A soft switch tap, turning pages and quiet room tone.\n\nnon_diegetic_music: Original warm piano and a light electronic rhythm; harmony opens when the lamp turns on and resolves gently at the end.",
+  "seed": 2026091706,
+  "prompt_id": "840a3735-cb7f-4530-a38e-9db4e2c395ea",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

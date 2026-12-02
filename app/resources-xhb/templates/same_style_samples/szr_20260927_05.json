@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in saturated geometric beauty advertising. Main subject: an adult female hand with natural skin tone. Featured object: coral-red nail polish in a square glass bottle with a black cap. Setting: cream stairs and a coral circular plinth. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The bottle rotates into light; a hand unscrews the cap as the camera rises with the brush.\n[Shot 2] At 00:02.500, Close on one coral drop leaving the brush; cut to a spreading glossy color ribbon.\n[Shot 3] At 00:05.500, The ribbon folds into three geometric steps; track briskly upward along them.\n[Shot 4] At 00:08.500, Macro on one nail: the brush makes a single root-to-tip stroke, leaving an even coat.\n[Shot 5] At 00:12.000, The fingers pose beside the bottle; its black cap closes as coral steps fold behind it.\n\noverall_soundscape: Cap turns, soft brush strokes and a liquid drop.\n\nnon_diegetic_music: Crisp fashion-electronic beats.",
+  "seed": 2026092705,
+  "prompt_id": "d4c7a93b-8cad-420c-bdce-60c462e8038d",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

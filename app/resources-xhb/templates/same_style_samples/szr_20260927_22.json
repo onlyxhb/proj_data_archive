@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in retro pixel-game animation with crisp pixel edges. Main subject: a small pixel wizard in a purple hat and blue robe. Featured object: a yellow sock and a wooden wand. Setting: a teal pixel laundromat. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The wizard holds the sock before a washer and taps it with a wand; it suddenly glows.\n[Shot 2] At 00:02.500, Close on widening eyes and a tipping hat as yellow pixel stars burst from the sock.\n[Shot 3] At 00:05.500, The sock flies around the washer like a meteor; follow the running wizard in a side-scrolling track.\n[Shot 4] At 00:08.500, The wizard raises a basket; the sock dives into it and its stars collapse into a small glow.\n[Shot 5] At 00:12.000, The wizard sits in relief, then raises an eyebrow as a second sock begins glowing in the basket.\n\noverall_soundscape: Pixel jumps, a washer drum and star effects.\n\nnon_diegetic_music: Upbeat chiptune without vocals.",
+  "seed": 2026092722,
+  "prompt_id": "15db38a4-a175-451c-9368-07ef9940961a",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

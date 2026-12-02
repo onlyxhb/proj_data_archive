@@ -1,0 +1,31 @@
+{
+  "revision": 2,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] One restless 15-second handheld phone take inside an empty old-style tram carriage traveling at dusk. an adult passenger filming on a phone, with only hands and shoe tips visible chases a tram ticket made of apricot-orange glowing crayon lines, a single flat apricot-orange chalk doodle that transforms continuously. Real tram interior, imperfect framing, carriage sway, natural motion blur; hand-redrawn rough powdery outlines, never a solid 3D creature. The doodle escapes first and the camera catches up half a beat late. At 0-2 seconds a fingertip draws on the fogged window; the glowing arc winds around the finger, falls into the palm as a ticket, then folds into a paper swallow. The camera abruptly pans right after it flies off, briefly losing it behind a pole. At 2-4 seconds the swallow loops through a hanging strap, brushes the reaching hand, unravels into comma-like dots that join into a caterpillar racing along a seat back. A hurried Push In and downward Tilt follow as it stretches into an arrow and folds into a tiny sailboat. At 4-7 seconds the camera stoops and tracks low beside the boat skidding along the floor seam. A shoe blocks it, fingers try to scoop it, but it slips between them and through a rolled ticket, emerging as a two-car chalk tram with the boat's pointed nose and dotted windows. At 7-10 seconds a fast sideways Pan follows the miniature tram to a metal pole; its wheels curl into a spiral snail shell and it climbs rapidly. The camera Tilts Up, briefly overshooting the snail, then catches its antenna touching the door button. The glowing button ring springs outward, pulling the same line into an umbrella sliding down the glass. At 10-12 seconds the umbrella flips into a fish, keeping its spiral pattern and dotted tail. The fish whips past the wrist leaving an orange bracelet trail; the camera backs away, bumps a seat and swings toward the carriage center. At 12-14 seconds the fish's trail races over every window, seat seam and ceiling rail, expanding into a flat chalk sunset cloud sea inside the same real carriage: glowing river lines on the floor, cloud ribbons overhead, a doodle town on the route map. A quick Pull Out reveals the whole transformation. At 14-15 seconds one cloud ribbon drops into the open palm and folds back into the original ticket; all other doodles burst into paper flecks. One small paper swallow lands clumsily in the hand. No cuts, no subtitles, no logos, no slow-motion, no prolonged static display. Every form retains a contour from the preceding form.\n\noverall_soundscape: Tram wheels rattling, footsteps hurrying, strap clacking, shoes scuffing wood, paper rustling, a quiet surprised breath, faint chalk scratches synchronized with each transformation.\n\nnon_diegetic_music: N/A",
+  "seed": 2026090852,
+  "notes": "本地H3生成，已检查多时点画面；文字与结构细节仍以实际视频为准。"
+}

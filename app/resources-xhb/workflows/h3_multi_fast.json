@@ -1,0 +1,436 @@
+{
+  "115": {
+    "inputs": {
+      "aspect_ratio": "16:9 (Widescreen)",
+      "megapixels": 0.4,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "Resolution Selector (Size)"
+    }
+  },
+  "119": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE"
+    }
+  },
+  "120": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE"
+    }
+  },
+  "122": {
+    "inputs": {
+      "samples": [
+        "125",
+        0
+      ],
+      "vae": [
+        "119",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码"
+    }
+  },
+  "123": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "K采样器选择"
+    }
+  },
+  "124": {
+    "inputs": {
+      "scheduler": "beta",
+      "steps": 10,
+      "denoise": 1,
+      "model": [
+        "201",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "基本调度器"
+    }
+  },
+  "125": {
+    "inputs": {
+      "noise": [
+        "129",
+        0
+      ],
+      "guider": [
+        "126",
+        0
+      ],
+      "sampler": [
+        "123",
+        0
+      ],
+      "sigmas": [
+        "124",
+        0
+      ],
+      "latent_image": [
+        "226",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "自定义采样器（高级）"
+    }
+  },
+  "126": {
+    "inputs": {
+      "model": [
+        "201",
+        0
+      ],
+      "conditioning": [
+        "136",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "基本引导器"
+    }
+  },
+  "127": {
+    "inputs": {
+      "unet_name": "minimax\\minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器"
+    }
+  },
+  "128": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP"
+    }
+  },
+  "129": {
+    "inputs": {
+      "noise_seed": 407154668639815
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "随机噪波"
+    }
+  },
+  "131": {
+    "inputs": {
+      "expression": "max(5, ceil(a * b)) + (5 - (max(5, ceil(a * b)) % 17)) % 17",
+      "values.a": [
+        "230",
+        0
+      ],
+      "values.b": [
+        "157",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "数学表达式"
+    }
+  },
+  "136": {
+    "inputs": {
+      "prompt": [
+        "197",
+        0
+      ],
+      "width": [
+        "115",
+        0
+      ],
+      "height": [
+        "115",
+        1
+      ],
+      "length": [
+        "131",
+        1
+      ],
+      "ref_image_size": "match",
+      "clip": [
+        "128",
+        0
+      ],
+      "vae": [
+        "119",
+        0
+      ],
+      "audio_vae": [
+        "120",
+        0
+      ],
+      "ref_images.ref_image_0": [
+        "137",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "217",
+        0
+      ],
+      "ref_audios.ref_audio_0": [
+        "189",
+        3
+      ]
+    },
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "_meta": {
+      "title": "MiniMax H3 Reference to Video"
+    }
+  },
+  "137": {
+    "inputs": {
+      "image": "vrgdg_placeholder_i2i.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载图像"
+    }
+  },
+  "143": {
+    "inputs": {
+      "audio": "如果曲-七里香词.mp3"
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "加载音频"
+    }
+  },
+  "157": {
+    "inputs": {
+      "value": 24
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "帧率"
+    }
+  },
+  "189": {
+    "inputs": {
+      "chunk_fade_shape": "linear",
+      "chunk_length": 10,
+      "chunk_overlap": 0.1,
+      "audio": [
+        "191",
+        0
+      ]
+    },
+    "class_type": "AudioSeparation",
+    "_meta": {
+      "title": "🎵 音频分离"
+    }
+  },
+  "190": {
+    "inputs": {
+      "FPS": [
+        "196",
+        0
+      ],
+      "对齐模式": "4+1",
+      "开头缓冲秒": 0,
+      "结尾缓冲秒": 0.2,
+      "取整方式": "ceil",
+      "音频": [
+        "191",
+        0
+      ]
+    },
+    "class_type": "AudioDurationToFrames",
+    "_meta": {
+      "title": "Audio Duration To Frames"
+    }
+  },
+  "191": {
+    "inputs": {
+      "start_time": "0:02",
+      "end_time": "0:13",
+      "audio": [
+        "143",
+        0
+      ]
+    },
+    "class_type": "AudioCrop",
+    "_meta": {
+      "title": "🎵 音频裁剪"
+    }
+  },
+  "195": {
+    "inputs": {
+      "frame_rate": [
+        "157",
+        0
+      ],
+      "loop_count": 0,
+      "filename_prefix": "MiniMax_H3",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 19,
+      "save_metadata": false,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true,
+      "images": [
+        "122",
+        0
+      ],
+      "audio": [
+        "226",
+        1
+      ]
+    },
+    "class_type": "VHS_VideoCombine",
+    "_meta": {
+      "title": "Video Combine 🎥🅥🅗🅢"
+    }
+  },
+  "196": {
+    "inputs": {
+      "_float": [
+        "157",
+        0
+      ]
+    },
+    "class_type": "CR Float To Integer",
+    "_meta": {
+      "title": "🔧 CR Float To Integer"
+    }
+  },
+  "197": {
+    "inputs": {
+      "text": "subject_definitions:\n<Subject 1>: Person from Picture 1, singer, vocal role S1\n<Subject 2>: Stage environment from Picture 2, performance scene, no vocal role\nsummary: reference generation+audio reuse; create a medium close-up performance video of Subject 1 singing emotionally on the Subject 2 stage, with slow camera orbit around the singer; Subject 1 delivers the vocal performance.\nretention_analysis:\nSubject 1: partially_preserved; visible facial identity, hair, costume and figure reference from Picture 1 are preserved; posture, facial expression, singing mouth movement and performance gestures are adjusted for the stage performance\nSubject 2: fully_preserved; stage environment, stage lighting, backdrop, spatial perspective and visible props reference from Picture 2 are preserved\nAudio 1: fully_copy; complete original audio track is reused without trimming, rewriting or extending\ndetailed_description:\nThe video is a medium close-up performance shot. Subject 1 stands on the Subject 2 stage, integrated naturally into the stage space, stage lighting and background atmosphere. The visual style is emotional stage performance, with soft dramatic lighting, slight depth of field and warm concert-like atmosphere. [Shot 1] The camera begins in a stable medium close-up framing the singer from the chest up, then performs a slow smooth orbit around Subject 1 while maintaining consistent framing and focus. Subject 1 sings emotionally, with sincere facial expression, natural eye expression, subtle head tilts, shoulder movement and gentle expressive hand gestures that support the performance. Mouth movements are synchronized with the original audio vocal rhythm. The stage environment from Picture 2 remains visible in the background, providing a coherent performance setting. The camera movement is continuous, slow and stable, without fast cuts, zooming or abrupt angle changes. Subject 1’s visible identity and original appearance reference are maintained throughout the performance.\noverall_soundscape:\nThe original audio track is fully preserved as the complete video audio; no additional sound effects, ambient sounds or voice-over are added.\nnon_diegetic_music:\nNo additional non-diegetic background music is added."
+    },
+    "class_type": "CR Text",
+    "_meta": {
+      "title": "输入基本提示词"
+    }
+  },
+  "200": {
+    "inputs": {
+      "attention": "comfy kitchen attention",
+      "model": [
+        "127",
+        0
+      ]
+    },
+    "class_type": "ModelAttentionBackend",
+    "_meta": {
+      "title": "ModelAttentionBackend"
+    }
+  },
+  "201": {
+    "inputs": {
+      "lora_name": "H3\\minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "strength_model": 1.0,
+      "model": [
+        "200",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA加载器（仅模型）"
+    }
+  },
+  "217": {
+    "inputs": {
+      "image": "vrgdg_placeholder_i2i.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载图像"
+    }
+  },
+  "226": {
+    "inputs": {
+      "av_latent": [
+        "136",
+        1
+      ],
+      "source_audio": [
+        "191",
+        0
+      ],
+      "audio_vae": [
+        "120",
+        0
+      ]
+    },
+    "class_type": "VRGDG_MiniMaxH3AudioDrive",
+    "_meta": {
+      "title": "VRGDG MiniMax H3 Audio Drive"
+    }
+  },
+  "230": {
+    "inputs": {
+      "expression": "a/1000",
+      "values.a": [
+        "190",
+        1
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "数学表达式"
+    }
+  },
+  "250": {
+    "inputs": {
+      "offload_model": true,
+      "offload_cache": true,
+      "anything": [
+        "195",
+        0
+      ]
+    },
+    "class_type": "VRAMCleanup",
+    "_meta": {
+      "title": "镜头结束卸载模型"
+    }
+  },
+  "251": {
+    "inputs": {
+      "clean_file_cache": true,
+      "clean_processes": true,
+      "clean_dlls": true,
+      "retry_times": 3,
+      "anything": [
+        "250",
+        0
+      ]
+    },
+    "class_type": "RAMCleanup",
+    "_meta": {
+      "title": "内存清理"
+    }
+  }
+}

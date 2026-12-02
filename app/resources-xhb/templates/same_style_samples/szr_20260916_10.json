@@ -1,0 +1,32 @@
+{
+  "revision": 2,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second 2D cel-animated character PV: crisp ink outlines, hard-edged flat colors and halftone shadows, not photorealistic 3D. On a flat turquoise-and-yellow graphic stage, an adult young man with blue hair and violet eyes, a teal cropped jacket, loose yellow trousers and white sneakers wears unbranded yellow over-ear headphones. Start in action: a fist thrusts toward the lens in extreme foreshortening and fills the screen, creating a solid yellow occlusion cut. All action is brisk real-time, never slow motion.\n[Shot 2] At 00:01.500, Hard cut to an extreme close-up of one violet eye. A quick blink, then the gaze snaps right. A teal diagonal stripe sweeps across and whips the cut in the gaze direction.\n[Shot 3] At 00:03.000, Cut to the headphones and blue hair. Two fingers adjust an earcup as the camera makes a rapid quarter orbit. The round earcup expands into a circular graphic transition.\n[Shot 4] At 00:04.500, Cut to a low full-body view. Two sideways dance steps flow into a spin, jacket tails whipping. Yellow triangles pop on each beat; large white \"ON AIR\" lettering slides diagonally behind the character.\n[Shot 5] At 00:06.500, Snap into three vertical panels showing the eye, fingers tapping an earcup, and a heel tapping the floor. Panels slide with staggered timing and collapse into a full-body frame.\n[Shot 6] At 00:08.500, In a low close-up a sneaker passes the lens for a white wipe. Cut to a short full-body jump, then a bent-knee landing; magenta speed lines burst behind him.\n[Shot 7] At 00:10.500, Cut to a side medium shot. He snaps his head toward camera, lifts one earcup and gives a confident grin. The teal-yellow checkerboard behind him rotates a quarter turn and stops sharply.\n[Shot 8] At 00:12.500, Hard cut to a full-body hero composition. He reaches forward and a snap pullback reveals oversized \"ON AIR\" lettering. White horizontal bars slide through sequentially while his shoulders keep a lively beat. Land exactly on the final beat at 15 seconds. No other text or dialogue.\n\noverall_soundscape: Jacket swishes, sneaker squeaks, earcup taps and transition whooshes; no dialogue.\n\nnon_diegetic_music: Original high-energy electro-funk with hard drum accents synchronized to cuts, ending cleanly on the final beat.",
+  "seed": 2026091601,
+  "prompt_id": "2ae08922-134a-444b-8a1b-2b82a24b5dc0",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

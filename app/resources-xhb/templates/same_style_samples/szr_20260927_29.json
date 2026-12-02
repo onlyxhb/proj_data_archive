@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in crisp two-dimensional pixel animation in neon violet and cyan. Main subject: an adult female dancer with short purple hair, a cyan jacket and black trousers. Featured object: a pair of glowing wristbands. Setting: a pixel rooftop above a neon city. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A shoe lands and sends cyan squares outward; whip up to the dancer raising her arms.\n[Shot 2] At 00:02.500, Cut from intense eyes to flashing wristbands as purple pixel hair swings with a head turn.\n[Shot 3] At 00:05.500, Full-body side view: crossed steps lead into a fast turn with cyan light trails circling the waist.\n[Shot 4] At 00:08.500, Three pixel panels show shoes, hands and face, then merge on the beat into a full-body glide.\n[Shot 5] At 00:12.000, The dancer stops in a strong pose; wristbands trace a violet-cyan ring as city lights dim to silhouettes.\n\noverall_soundscape: Shoe friction, wristband tones and a short exhale; no singing.\n\nnon_diegetic_music: Fast electronic dance music with crisp accents.",
+  "seed": 2026092729,
+  "prompt_id": "ed1217fe-7108-4f17-96cb-921dd1e84e0b",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

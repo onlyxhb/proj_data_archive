@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in retro space paper-puppet stop-motion. Main subject: a silver-gray paper astronaut with a square helmet and an orange backpack. Featured object: a red unlettered envelope and a white origami rocket. Setting: a deep indigo cardboard cosmos with a paper-ringed Saturn. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The paper astronaut inserts the red envelope into the origami rocket and pats its side; push quickly to its nose.\n[Shot 2] At 00:02.000, Underneath, layered orange paper flames pop open and the rocket rises from its paper platform with clear stop-motion steps.\n[Shot 3] At 00:04.500, Follow the rocket weaving between little paper asteroids that sweep rapidly across the foreground.\n[Shot 4] At 00:07.000, The rocket travels halfway around Saturn’s paper ring; pass through the ring opening as the planet changes scale.\n[Shot 5] At 00:09.500, At a planetary mailbox the rocket stops before the slot; the red envelope pops out and slides inside, raising a paper flag.\n[Shot 6] At 00:12.000, Pull out as the astronaut waves from a little window; the rocket loops around the planet leaving folded paper stars across the complete space tableau.\n\noverall_soundscape: Paper folds, a playful launch whoosh and a paper-flag click.\n\nnon_diegetic_music: Retro synthesizer arpeggios and brisk snare beats.",
+  "seed": 2026092614,
+  "prompt_id": "6d305cae-a0fc-49a1-b8bd-4057e71350d5",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in animated stained glass with black lead outlines. Main subject: an adult violet-haired witch in a teal cape and round gold spectacles. Featured object: an amber wand with a star-shaped tip. Setting: a flat corridor of blue-violet stained-glass arches. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. She taps a glass disc near the lens with the star tip; amber light races along its black lead lines.\n[Shot 2] At 00:02.000, Cut close to her spectacles, reflecting blue-violet panels. She looks up and smiles as the camera snaps back to a medium view.\n[Shot 3] At 00:04.000, Cut beside the corridor as she takes two running steps, cape lifting while successive arches turn cyan and yellow.\n[Shot 4] At 00:06.500, Cut close to the wand sweep. A star-shaped trail crosses the air and glass panels slide along tracks to assemble a round doorway.\n[Shot 5] At 00:09.000, Cut frontally as she hops through the doorway. Follow through it into a mosaic of golden stars.\n[Shot 6] At 00:12.000, She lands and turns in a full-body view, wand raised as colored light fans around her; the cape moves until 15 seconds.\n\noverall_soundscape: Clear glass chimes, light footsteps and wand swishes.\n\nnon_diegetic_music: Original glockenspiel, short string figures and quick electronic bass.",
+  "seed": 2026092516,
+  "prompt_id": "ac2c997f-4799-4069-88fe-6bdf06851405",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

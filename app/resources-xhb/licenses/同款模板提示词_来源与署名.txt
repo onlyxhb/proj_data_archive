@@ -1,0 +1,67 @@
+同款模板提示词 来源与署名（CC BY 4.0）
+==================================================
+
+本软件“一键同款”模块内置的模板提示词改编自下列开源数据集：
+
+  作品名称：awesome-minimax-h3-prompts
+  作者 / 维护者：AtlasCloudAI
+  来源：https://github.com/AtlasCloudAI/awesome-minimax-h3-prompts
+  固定版本：63280a4d8a35d9d14ade6aae607769eb4e617cc7
+  许可：Creative Commons Attribution 4.0 International (CC BY 4.0)
+  许可全文：https://creativecommons.org/licenses/by/4.0/
+
+改动说明：本软件对来源提示词做了中英双语改写、模板化变量与 15 秒本地 H3 适配；
+镜头、声音、文字与素材槽位均有调整。本软件中的示例视频为另行生成，与来源示例无关。
+
+每条模板对应的来源位置（逐条对应）：
+
+  沙漠公路·箱包时装大片   → data/prompts.json#L61
+  人体工学椅·结构卖点展示 → data/prompts.json#L392
+  动感产品页·滚动发布     → data/prompts.json#L430
+  咖啡微距·一镜入沙海     → data/prompts.json#L701
+  黑红中文·动态文字实验   → data/prompts.json#L283
+  红白黑·潮玩动态海报     → data/prompts.json#L194
+  蜡笔小狗·躲手小游戏     → data/prompts.json#L466
+  末班电车·手绘光线奇遇   → data/prompts.json#L970
+
+（完整链接形式：https://github.com/AtlasCloudAI/awesome-minimax-h3-prompts/blob/63280a4d8a35d9d14ade6aae607769eb4e617cc7/data/prompts.json#L<行号>）
+
+同一份署名信息也保存在模板数据 `resources/templates/same_style.json` 中每条模板的
+`attribution` / `license` / `license_url` / `source_url` 字段里。
+
+
+2026-09-16 新增10条模板
+固定版本：ff00e714bf2f972ac9563f9ecfa0e1c3c0b325da
+作者/维护者：AtlasCloudAI；条目作者归属据仓库记录。许可：CC BY 4.0
+许可：https://creativecommons.org/licenses/by/4.0/
+改动：根据公开案例提示词（部分为节选）独立改编15秒中英分镜、默认素材与替换引导。本包样片另行在本机生成，没有分发来源视频。
+
+棱镜眼镜·白棚时装广告 ← High-Fashion Eyewear Advert
+https://github.com/AtlasCloudAI/awesome-minimax-h3-prompts/blob/ff00e714bf2f972ac9563f9ecfa0e1c3c0b325da/data/prompts.json
+
+机械腕表·微距光影 ← Luxury Watch Macro Shot in Exhibition Case
+https://github.com/AtlasCloudAI/awesome-minimax-h3-prompts/blob/ff00e714bf2f972ac9563f9ecfa0e1c3c0b325da/data/prompts.json
+
+柠檬汽水·夏日送达 ← Rider's Sparkling Drink Summer Reveal
+https://github.com/AtlasCloudAI/awesome-minimax-h3-prompts/blob/ff00e714bf2f972ac9563f9ecfa0e1c3c0b325da/data/prompts.json
+
+黑曜新品·光线揭幕 ← Premium Product Launch Film with Black Background
+https://github.com/AtlasCloudAI/awesome-minimax-h3-prompts/blob/ff00e714bf2f972ac9563f9ecfa0e1c3c0b325da/data/prompts.json
+
+厨房奇遇·光线小精灵 ← Evening Kitchen Glow Animation Fusion
+https://github.com/AtlasCloudAI/awesome-minimax-h3-prompts/blob/ff00e714bf2f972ac9563f9ecfa0e1c3c0b325da/data/prompts.json
+
+黏土冒险·勇敢一跃 ← Claymation Fox's Heroic Leap
+https://github.com/AtlasCloudAI/awesome-minimax-h3-prompts/blob/ff00e714bf2f972ac9563f9ecfa0e1c3c0b325da/data/prompts.json
+
+雪夜竹林·密信疑云 ← Ancient Martial Arts Suspense In Snowy Bamboo Forest
+https://github.com/AtlasCloudAI/awesome-minimax-h3-prompts/blob/ff00e714bf2f972ac9563f9ecfa0e1c3c0b325da/data/prompts.json
+
+午夜追踪·漫画片头 ← Retro Anime-Style Crime Movie Title Sequence
+https://github.com/AtlasCloudAI/awesome-minimax-h3-prompts/blob/ff00e714bf2f972ac9563f9ecfa0e1c3c0b325da/data/prompts.json
+
+云海执剑·仙侠人物PV ← Fateful Xianxia Character Sequence
+https://github.com/AtlasCloudAI/awesome-minimax-h3-prompts/blob/ff00e714bf2f972ac9563f9ecfa0e1c3c0b325da/data/prompts.json
+
+雨窗来信·心动人物PV ← Otome Game Male Lead PV
+https://github.com/AtlasCloudAI/awesome-minimax-h3-prompts/blob/ff00e714bf2f972ac9563f9ecfa0e1c3c0b325da/data/prompts.json

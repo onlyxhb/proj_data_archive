@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in photographic product cinematography and miniature CGI. Main subject: no people. Featured object: one squat turquoise tea tin with a matte gold lid and no lettering. Setting: a cream seamless studio and a pale-green round plinth. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. Frame the complete tin centrally. Three tea leaves rush past the lens; push through their gap as a fine highlight travels across the gold lid.\n[Shot 2] At 00:02.000, Cut overhead as the lid lifts straight up. A tiny green mandarin rolls from behind it. Orbit clockwise through a quarter circle.\n[Shot 3] At 00:04.500, Cut to mandarin-peel macro terrain. Skim over the textured surface as a tea leaf casts a moving shadow.\n[Shot 4] At 00:07.000, Match cut wide: three mandarins orbit the same tin on a thin golden ring while leaves pass in the opposite direction.\n[Shot 5] At 00:09.500, Cut low as a foreground mandarin wipes the lens. The lid settles onto the tin; descend with its rim.\n[Shot 6] At 00:12.500, The complete tin rests on its plinth, with mandarins and leaves beside it. A short push settles until 15 seconds.\n\noverall_soundscape: Rustling leaves, soft fruit rolling and a light metal-lid click.\n\nnon_diegetic_music: Lively plucked strings and electronic bass with drum accents on cuts.",
+  "seed": 2026092501,
+  "prompt_id": "aff0854e-0e6d-4b24-a98d-30d5d0070444",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

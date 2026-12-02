@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in two-dimensional cel-shaded action animation in black, white, orange and red. Main subject: an adult female chef with short white hair, a black short-sleeved chef jacket and orange apron, sharp and confident. Featured object: a black wok and a silver spatula. Setting: a graphic open kitchen with black-and-white tiles and orange light strips. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A silver spatula sweeps past the lens to reveal the chef turning with her wok, her orange apron drawing a sharp arc.\n[Shot 2] At 00:01.500, Extreme eye close-up: white hair crosses her brow and orange stove light reflects in the pupil; cut immediately.\n[Shot 3] At 00:03.000, Side medium shot: she tosses the wok once, vegetables rising and falling back into it as the camera sweeps along the rim.\n[Shot 4] At 00:05.500, Low at the burner: a short arc of flame flashes under the wok and a spatula tap creates an orange-white impact frame.\n[Shot 5] At 00:08.000, Three comic panels show the gripping hand, spinning spatula and stepping stance, then close toward the center.\n[Shot 6] At 00:10.000, Overhead white plate: vegetables slide from the wok into a complete arrangement; rotate a quarter turn along the plate edge.\n[Shot 7] At 00:12.500, Full-body front pose: she rests the spatula at her shoulder and holds the plate with the other hand as orange geometric flame shapes open behind her and settle.\n\noverall_soundscape: Crisp utensil taps, sizzling and a short flame whoosh; no dialogue.\n\nnon_diegetic_music: Fast drums and short electric-guitar hits, resolving cleanly on the final pose.",
+  "seed": 2026092618,
+  "prompt_id": "732e42a9-9398-45ea-9848-12733d0a268b",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

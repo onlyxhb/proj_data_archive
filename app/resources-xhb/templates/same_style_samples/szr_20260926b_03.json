@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in food macro photography and transparent glass installations. Main subject: no people. Featured object: a hexagonal clear honey jar with a pale wood lid and amber honey. Setting: a cream studio with hexagonal clear glass steps. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A wooden honey dipper rises from the jar, stretching a thin honey thread; push into the golden highlight.\n[Shot 2] At 00:02.000, Macro cut: one air bubble rises through translucent honey while hexagonal edges refract light behind it.\n[Shot 3] At 00:04.500, Fly over a row of hexagonal glass steps; amber highlights illuminate in sequence, revealing the complete jar at the end.\n[Shot 4] At 00:07.000, Overhead jar opening: turn the dipper half a rotation and let its honey thread draw a single ripple.\n[Shot 5] At 00:09.500, Side close-up: the wood lid descends onto the jar as a golden light sweeps its hexagonal silhouette.\n[Shot 6] At 00:12.000, The complete jar rests on a glass plinth with the dipper beside it; hexagonal light patches cross the background during a short pullback.\n\noverall_soundscape: Sticky honey movement, a soft wood-lid tap and delicate glass chimes; no dialogue.\n\nnon_diegetic_music: Warm plucked strings and sparse bells with gentle cut accents.",
+  "seed": 2026092603,
+  "prompt_id": "068f782b-faed-4ea7-b6a6-0c861732a731",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

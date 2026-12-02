@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in live-action pet photography with miniature space sets. Main subject: an adult orange-and-white short-haired cat. Featured object: a dark green ceramic cat bowl and brown kibble. Setting: a cream tabletop with a paper moon. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The cat peeks from behind the paper moon and flicks an ear; push low toward the empty bowl.\n[Shot 2] At 00:02.500, Kibble slides one piece at a time down a white spiral into the bowl in a close tracking shot.\n[Shot 3] At 00:05.500, Overhead kibble forms a ring; the last piece lands in the middle, with a clear ceramic glaze highlight.\n[Shot 4] At 00:08.500, Close on nose and whiskers; the cat sniffs then eats as the camera withdraws for space.\n[Shot 5] At 00:12.000, Pull out to the bowl and miniature planets; the cat lifts its head and licks its nose.\n\noverall_soundscape: Kibble taps, a sniff and quiet eating sounds.\n\nnon_diegetic_music: Playful plucked strings and marimba.",
+  "seed": 2026092707,
+  "prompt_id": "2215e353-8f9d-4610-9dca-023c3bc46cce",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

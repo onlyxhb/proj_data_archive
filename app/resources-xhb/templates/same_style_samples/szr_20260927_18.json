@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in food macro mixed with candy mountains. Main subject: an adult hand. Featured object: a pistachio-green ice-cream cone. Setting: cream snowy peaks and a crushed-pistachio miniature valley. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A pistachio rolls down a green ice-cream slope in a low tracking shot.\n[Shot 2] At 00:02.500, Macro soft ice-cream texture catches falling nut crumbs as light crosses the grains.\n[Shot 3] At 00:05.500, Travel briskly through a waffle-grid canyon as its brown walls reveal the cone shape.\n[Shot 4] At 00:08.500, Pull out to the complete cone; a hand catches it below and turns it halfway against green-white peaks.\n[Shot 5] At 00:12.000, Finish with the centered cone, a few falling crumbs and its whole scoop and pointed base visible.\n\noverall_soundscape: Rolling nut crumbs, wafer crunches and light wind.\n\nnon_diegetic_music: Playful brass and light drums.",
+  "seed": 2026092718,
+  "prompt_id": "f81c95c5-5f7e-4c87-b351-d01f22445c44",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

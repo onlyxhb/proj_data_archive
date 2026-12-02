@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second premium product-launch film. In a pure black studio with a black reflective plinth, an unbranded matte-black portable speaker with a rounded cube body and metal grille stands centrally, initially outlined by a narrow silver rim light. A low camera pushes forward while light opens across the silhouette from left to right. No people or text.\n[Shot 2] At 00:03.000, Cut to a casing macro. A moving strip light creates layered shading across the matte surface as the camera glides around its rounded corner.\n[Shot 3] At 00:06.000, Cut to the metal grille. Fine holes stay regular and crisp. Rack focus from the front surface to the side buttons.\n[Shot 4] At 00:09.000, Cut to a complete three-quarter view. The product smoothly rotates a quarter turn on a turntable, with continuous reflections and a stable silhouette.\n[Shot 5] At 00:12.000, Pull back into a symmetrical hero composition. A ring of cool white light spreads behind the plinth. The product settles centrally until 15 seconds.\n\noverall_soundscape: Subtle turntable mechanics and room tone.\n\nnon_diegetic_music: Original bass synthesizer layers build with clean percussive cuts and a short final resolution.",
+  "seed": 2026091604,
+  "prompt_id": "919674e8-3e0a-4207-b796-2898a632a7b0",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

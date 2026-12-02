@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in blue-green landscape painting mixed with two-dimensional ink animation. Main subject: a vermilion ink-painted koi with a white belly and flowing tail fins. Featured object: a rolled gold letter without writing. Setting: ancient rooftops amid blue-green cloud mountains and a white cloud river. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The red koi leaps from the cloud river carrying the gold letter; ink splashes outline tiny mountains as the camera rises with it.\n[Shot 2] At 00:02.000, Close on its eye and gold letter; red-black ink edges bloom and its tail wipes the lens in vermilion.\n[Shot 3] At 00:04.500, Overhead rooftops: it swims between ridges as paper-white clouds curl away swiftly on either side.\n[Shot 4] At 00:07.000, Wide side view: it leaps across a round city gate, the letter catching sunlight; follow through the opening.\n[Shot 5] At 00:09.500, At a tower window it releases the letter onto the sill, then flicks its tail into a ring of ink-cloud.\n[Shot 6] At 00:12.000, Pull out to the whole city; the red koi spirals upward through white clouds, framed by blue-green mountains and a gold sunset.\n\noverall_soundscape: Watery ink splashes, wind along tiled eaves and a light paper landing.\n\nnon_diegetic_music: Quick guzheng plucks and small drums, resolving into a sustained flute note.",
+  "seed": 2026092613,
+  "prompt_id": "c02c16a8-7abc-49b7-a504-dc1aea540339",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

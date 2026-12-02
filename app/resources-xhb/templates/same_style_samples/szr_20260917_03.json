@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second sports-design ad combining crisp photography and coral graphic shapes. an adult athlete in black sports trousers, shown only through legs and hands wears a pair of white running shoes with coral-orange soles and laces, without lettering or logos in a studio set of pale-gray urban steps and coral-orange geometric walls. A sole passes close above the lens; orange tread fills the frame and drives a fast wipe. No slow motion or text.\n[Shot 2] At 00:02.000, Cut to a macro of the woven upper. A light strip sweeps across as the camera slides to crossing laces, preserving the material details.\n[Shot 3] At 00:04.000, Cut overhead. Hands tighten and tie the laces; the toe taps once, matching into a step in the same direction.\n[Shot 4] At 00:06.500, Track low from the side as the athlete takes two gray steps. Shoes land in alternating rhythm while an orange foreground pillar sweeps past.\n[Shot 5] At 00:09.000, Cut frontally at ground level. Both feet make a short hop over a narrow floor line and land firmly. Orange graphic rings expand from the landing point and the camera gives a brief impact jolt.\n[Shot 6] At 00:12.000, Hard cut to the same pair arranged on a plinth, one in profile and one showing its sole. Snap back to reveal the complete product pair, settling at 15 seconds.\n\noverall_soundscape: Lace pulls, a toe tap, rhythmic footfalls and a firm landing.\n\nnon_diegetic_music: Original street percussion and syncopated bass synchronized with action.",
+  "seed": 2026091703,
+  "prompt_id": "5c4f2054-d9cb-4f84-b3b7-c7d2a5ea9e6c",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

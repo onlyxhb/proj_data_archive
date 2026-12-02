@@ -1,0 +1,32 @@
+{
+  "revision": 2,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second handmade clay stop-motion short with visible fingerprints, plasticine seams and practical miniature sets. Elastic squash-and-stretch but intact anatomy. In a miniature town with purple pavement and a mint-green wind-up tram, a small orange clay fox with a white muzzle, black paws and a blue backpack carries a yellow star-shaped clay parcel toward the tram. Its doors suddenly close and it departs; a low camera rapidly tracks the wheels.\n[Shot 2] At 00:01.500, Hard cut to the fox face. Eyes widen, ears spring up, the mouth briefly forms a round gasp, then it grits its teeth and darts out of frame.\n[Shot 3] At 00:03.000, Cut to lateral paw-level tracking. Four little paws pump in sequence, squeezing purple clay pavement into ripples; the blue backpack bounces, tram ahead.\n[Shot 4] At 00:04.500, Cut wide. The fox steps on a yellow springboard and launches upward, squashing then stretching. The camera tilts sharply up.\n[Shot 5] At 00:06.500, Cut frontally. It squeezes through a circular street-sign opening, elongates then pops back to its original shape, hugging the parcel. The circle becomes a wipe.\n[Shot 6] At 00:08.500, Cut close beside the tram. The fox catches the rear rail, feet swinging briefly, then vaults inside as the camera rolls with the movement.\n[Shot 7] At 00:10.500, Cut inside. The fox drops onto a soft seat; it squashes then rebounds, tossing the parcel upward. The fox catches it quickly and grins.\n[Shot 8] At 00:12.500, Cut to the parcel opening. A much smaller clay fox peeks out and waves. Snap back to show the large fox startled, then both smiling as the tram keeps moving. End at 15 seconds. No text or dialogue.\n\noverall_soundscape: Clockwork clicks, clay footfalls, spring pops, a rail clink and seat boings.\n\nnon_diegetic_music: Brisk original xylophone and plucked-string comedy music, accents on chases and bounces.",
+  "seed": 2026091603,
+  "prompt_id": "80199afe-741a-4997-a749-5a9393fa87fd",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

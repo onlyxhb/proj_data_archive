@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in wood-grain macro mixed with a paper-cut forest. Main subject: a pair of adult hands. Featured object: a honey-colored wide-tooth wooden comb. Setting: a warm white tabletop with a brown wavy paper forest. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The comb slides into light; its shadow stretches into rows of trees during a low lateral move.\n[Shot 2] At 00:02.500, Macro rounded teeth and wood grain; move through the gap between two teeth.\n[Shot 3] At 00:05.500, Enter a wavy paper forest; brown strips part neatly to either side during a forward glide.\n[Shot 4] At 00:08.500, Cut to an adult woman long hair in profile; a hand draws the comb once from mid-length to the ends.\n[Shot 5] At 00:12.000, The comb settles back on the table; the forest folds into gentle waves behind its fully visible teeth.\n\noverall_soundscape: A wooden tap, brushing hair and unfolding paper strips.\n\nnon_diegetic_music: Gentle but crisp marimba rhythm.",
+  "seed": 2026092714,
+  "prompt_id": "d213bcad-1560-42e8-8aee-7d7b51169b96",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

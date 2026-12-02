@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A fresh 15-second everyday-product ad in soft photographic light and white-blue colors. a white cylindrical spray bottle with a pale-blue cap and one blue dot motif, no lettering on a bright window with a pale-blue acrylic surface and sheer white curtains is reflected in a large water droplet. Rush through its refraction; as the droplet slides away, reveal the complete bottle immediately. an adult woman shown only through close views of her hands and shoulder enters later. No dialogue or text.\n[Shot 2] At 00:02.500, Cut to a bottle-side macro. Three droplets slide down the white casing. Rack focus to the blue dot as sheer curtains move behind.\n[Shot 3] At 00:05.000, Cut to a hand-level medium close-up. One hand picks up the same bottle while the other removes the pale-blue cap, clearly revealing the full nozzle in one clean movement.\n[Shot 4] At 00:07.500, Cut to a shoulder detail. The hand points the nozzle toward the outer shoulder and presses once; fine mist spreads in side light, away from the eyes. Slide laterally with the mist.\n[Shot 5] At 00:10.000, Use mist occlusion to cut overhead. The cap is replaced, then the hand sets the product into a blue circular stand. A ring of water ripples expands outside the stand.\n[Shot 6] At 00:12.500, Cut to a full frontal bottle. Orbit a quarter turn and settle with the blue dot facing front. Clearly show the silhouette until 15 seconds, with no lettering.\n\noverall_soundscape: Droplet taps, a cap click, one fine spray and a gentle bottle placement.\n\nnon_diegetic_music: Original bright electronic pop instrumental with lively light drums, no vocals.",
+  "seed": 2026091702,
+  "prompt_id": "625c5cdd-f7fb-4ab7-94c0-afaeace84b9b",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

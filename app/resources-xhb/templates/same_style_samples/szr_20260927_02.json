@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in fruit stop-motion mixed with clear product photography. Main subject: a pair of adult hands. Featured object: a cream portable blender with a clear cup. Setting: a mint tabletop and a paper-cut orchard. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The cup slides into the center as paper trees unfold; track through their branches.\n[Shot 2] At 00:02.500, Strawberry and mango pieces bounce down a paper-leaf slide into the clear cup, seen overhead.\n[Shot 3] At 00:05.500, Hands close the lid and press its button; cut close to a colorful fruit vortex behind the wall.\n[Shot 4] At 00:08.500, Match the circular color to the cup rim; a hand opens the lid as light crosses the smoothie.\n[Shot 5] At 00:12.000, Pull back to the cup and fruit pieces; the paper orchard folds into a backdrop fan for the product finish.\n\noverall_soundscape: Fruit taps, a lid click and a brief blender whirr.\n\nnon_diegetic_music: Tropical percussion and light bass.",
+  "seed": 2026092702,
+  "prompt_id": "fb4dd06a-2c50-4388-a465-3173441002a8",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

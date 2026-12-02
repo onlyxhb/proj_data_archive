@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in knitted texture and miniature snow scenery. Main subject: an adult short-haired woman in a cream sweater. Featured object: a burgundy knitted beanie. Setting: paper-white snowy mountains in a warm gray studio. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A burgundy yarn ball rolls across the table; its strand knits a circular brim as the camera follows low.\n[Shot 2] At 00:02.500, Travel through macro knit loops as tiny paper snowflakes fall along the fibers.\n[Shot 3] At 00:05.500, Match the knitted valley to the complete beanie; hands lift it from the mountain set.\n[Shot 4] At 00:08.500, The woman puts it on with both hands, adjusts the brim and turns halfway in a short lateral track.\n[Shot 5] At 00:12.000, Finish with a smiling over-shoulder portrait, the entire beanie visible and paper mountains unfolding behind.\n\noverall_soundscape: Rolling yarn, fabric rustle and light wind.\n\nnon_diegetic_music: Warm acoustic guitar and bell accents.",
+  "seed": 2026092712,
+  "prompt_id": "15f09ae3-d0c1-4f02-b38f-c4d237c23b91",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

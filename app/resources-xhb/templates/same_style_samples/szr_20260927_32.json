@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in watercolor two-dimensional animation with paper grain and pigment blooms. Main subject: an adult green-haired female elf in a cream dress. Featured object: an amber cello and bow. Setting: a circular shallow-water stage in a watercolor forest. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The bow traces a green line over water; follow it upward to reveal the elf and cello.\n[Shot 2] At 00:02.500, Extreme close-up of fingers pressing strings; an amber highlight blooms into gold pigment.\n[Shot 3] At 00:05.500, In a side medium view she bows twice; green painted leaves open on the beat during a short arc.\n[Shot 4] At 00:08.500, Pigment ripples spread into an overhead forest ring; match the bow direction back to the front.\n[Shot 5] At 00:12.000, She lowers the bow and looks up; dress and ripples settle into a watercolor frame with the complete cello visible.\n\noverall_soundscape: Bowed strings, light fingertips and shallow-water ripples; no dialogue.\n\nnon_diegetic_music: Cello phrases lead, supported by light drums and harp accents.",
+  "seed": 2026092732,
+  "prompt_id": "9f4fc648-4aee-4870-898d-191d3131590e",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second premium fragrance commercial blending photographic macro and precise product CGI. a clear square perfume bottle with amber liquid, a round black cap and no lettering stands at the center of a cream stone plinth surrounded by suspended transparent prisms in a studio. An amber beam abruptly reveals its silhouette from darkness. A lateral camera move splits the light through a foreground prism into three rays; the complete product is visible within one second. No people or text.\n[Shot 2] At 00:02.500, Cut to a bottle-shoulder macro. Glide down its sharp glass edge as the liquid surface gently rocks and gold caustics move across stone. An edge glint drives a match cut.\n[Shot 3] At 00:05.000, Cut to a frontal medium close-up. The round black cap lifts vertically to reveal the same atomizer. Make a brisk half orbit while preserving bottle shape and fill level.\n[Shot 4] At 00:07.500, Cut to an atomizer side macro. One fine mist burst crosses a narrow light beam. Follow the mist forward into an occlusion transition.\n[Shot 5] At 00:10.000, Cut overhead. Three transparent prisms rotate together around the bottle, interweaving amber and white light patches. Descend through the gap between them.\n[Shot 6] At 00:12.500, Cut to a complete product hero. The cap returns to the bottle; a brief push-in settles, with crisp glass edges and amber liquid. Hold clean negative space until 15 seconds.\n\noverall_soundscape: Delicate glass chimes, a cap click, one fine spray and air whooshes.\n\nnon_diegetic_music: Original minimal electronic beat with bass and crystalline synth accents at cuts.",
+  "seed": 2026091701,
+  "prompt_id": "87271f6b-81d1-4d33-b4a2-bb247531ad62",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

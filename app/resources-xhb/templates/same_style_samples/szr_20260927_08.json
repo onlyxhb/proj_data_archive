@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in celadon photography with ink-steam effects. Main subject: a pair of adult hands. Featured object: a round celadon teapot and a small teacup. Setting: a dark teal table with paper-white mountain shapes. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A hand lifts the lid; steam curls out as the camera follows upward from the rim.\n[Shot 2] At 00:02.500, Macro on the belly: a window highlight moves over celadon glaze and a drop follows the curve.\n[Shot 3] At 00:05.500, Steam briefly forms an ink-cloud dragon that circles the pot and dissolves into mountain mist.\n[Shot 4] At 00:08.500, A hand pours tea; match the stream to a small spring between paper mountains, then return to cup ripples.\n[Shot 5] At 00:12.000, The lid returns; pot and cup sit together in a short pullback with a thin wisp of steam.\n\noverall_soundscape: A ceramic lid tap, pouring tea and ripples.\n\nnon_diegetic_music: Flute and lightly rhythmic guzheng.",
+  "seed": 2026092708,
+  "prompt_id": "e37f712a-4c2a-45db-a954-9f7d611075e8",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

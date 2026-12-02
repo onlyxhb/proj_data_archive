@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in stained-glass animation with clear lead outlines. Main subject: a violet-and-gold stained-glass jellyfish with glass tentacles. Featured object: a blue crystal baton. Setting: a circular stained-glass undersea theater. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The jellyfish rises from darkness, lifting the blue baton with a tentacle as gold light touches its bell.\n[Shot 2] At 00:02.500, Close on the baton drawing a circle; glass fish light in sequence with crisp lead outlines.\n[Shot 3] At 00:05.500, Follow the fish through a tentacle arch as violet and gold glass highlights sweep backward.\n[Shot 4] At 00:08.500, The jellyfish gives two quick beats; fish split left and right, circle and reunite in a ring.\n[Shot 5] At 00:12.000, Pull out to the complete circular window; the jellyfish lowers its baton and all panels glow warmly.\n\noverall_soundscape: Clear glass chimes, soft water and short baton swishes.\n\nnon_diegetic_music: Glockenspiel and rising orchestral music without vocals.",
+  "seed": 2026092726,
+  "prompt_id": "16567860-5ddc-40b2-b652-496873070e21",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

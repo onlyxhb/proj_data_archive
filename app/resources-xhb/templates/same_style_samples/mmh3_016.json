@@ -1,0 +1,31 @@
+{
+  "revision": 2,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A dense, designer-made 15-second kinetic Chinese typography film. Pure black background; white type with occasional dark-red offset duplicates. Only typography, no objects or fixed UI. Open with the main phrase \"打破常规\" tiny in the center; it instantly multiplies into eight offset rows, then one row rushes toward the camera while the others compress into narrow horizontal strips.\n[Shot 2] At 00:02.000, snap to oversized separate characters \"打\" \"破\" \"常\" \"规\" on an asymmetric black plane. Characters arrive from opposing edges, overshoot and spring into a tight stacked block; red duplicates lag a few pixels behind.\n[Shot 3] At 00:04.000, the words \"重构\" and \"边界\" alternate in four vertical columns. One column rotates90 degrees, another stretches tall and thin, the remaining columns slide in opposite directions with crisp stop-motion timing.\n[Shot 4] At 00:06.000, the words \"灵感\" \"此刻\" \"发生\" fill three different typographic scales. Small repeated \"灵感\" lines pour diagonally across the frame as a massive \"发生\" pushes through and clears them.\n[Shot 5] At 00:08.000, the main phrase \"打破常规\" appears as a dense wall of tiny white repetitions; a moving negative-space gap opens through the wall. The gap expands into a giant black Chinese character on a white field for a brief graphic inversion, then snaps back to black.\n[Shot 6] At 00:10.000, \"无界\" \"重组\" \"开始\" collide in staggered layers, scale down rapidly, break into individual characters and reassemble into three clean diagonally stepped lines. Dark-red offset accents hit only the impact beats.\n[Shot 7] At 00:12.500, all secondary words rush offscreen. The main phrase \"打破常规\" resolves sharply in the center, occupying two-thirds of the width, with one small line \"灵感不设限\" beneath. Hold this legible final composition through15 seconds. Rapid but deliberate typography, seven distinct compositions, no static four-word loop.\n\noverall_soundscape: Precise dry clicks, paper-like snaps and short synthetic swishes synchronized with letter impacts; no spoken words.\n\nnon_diegetic_music: A taut120 BPM electronic beat with sparse bass, syncopated percussion and a decisive final hit at12.5 seconds.",
+  "seed": 2026090804,
+  "notes": "本地H3生成，已检查多时点画面；文字与结构细节仍以实际视频为准。"
+}

@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in ukiyo-e woodblock two-dimensional animation in indigo and vermilion. Main subject: a white lucky cat with a red scarf. Featured object: a short indigo surfboard. Setting: woodblock-textured waves and a circular sunset. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The cat rushes into the surf carrying its board, its red scarf trailing a vermilion line in a low lateral move.\n[Shot 2] At 00:02.500, Close on paws landing on the board; a blue wave lifts its nose as the cat crouches.\n[Shot 3] At 00:05.500, Track into a curling wave tunnel; toothed white foam rotates around the frame and the sun appears at the exit.\n[Shot 4] At 00:08.500, The cat jumps from the crest and turns its board halfway, its scarf drawing a red arc.\n[Shot 5] At 00:12.000, It lands on the water; foam becomes tiny fish-stamp patterns as the cat raises a paw and the camera reveals the full print.\n\noverall_soundscape: Papery surf, the board slapping water and wind.\n\nnon_diegetic_music: Quick shamisen plucks and taiko accents.",
+  "seed": 2026092725,
+  "prompt_id": "044ca4ea-fe22-41d6-8534-671f74dbf36b",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

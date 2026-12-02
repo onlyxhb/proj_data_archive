@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in cardboard-toy stop-motion with visible tape and corrugation. Main subject: a small knight in blue cardboard armor. Featured object: a paper sword and a copper-colored teapot dragon. Setting: a tabletop cardboard castle. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The knight jumps a cardboard gate and charges at the copper kettle with its sword raised in a fast low track.\n[Shot 2] At 00:02.500, The teapot dragon emits a small white paper-steam ring; the knight stops abruptly and its helmet tilts.\n[Shot 3] At 00:05.500, The knight climbs the handle and lifts the lid; white paper coils open like flowers.\n[Shot 4] At 00:08.500, The dragon nods; the paper sword folds into a spoon and the knight stirs a small cup.\n[Shot 5] At 00:12.000, Pull out to both sitting before the paper castle; they clink cups and the helmet slides over the knight eyes again.\n\noverall_soundscape: Cardboard steps, a lid chime, paper steam and cup clinks.\n\nnon_diegetic_music: Toy brass and playful drums.",
+  "seed": 2026092728,
+  "prompt_id": "72ea171e-527d-4210-aa22-d0a0e9c7ad5e",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

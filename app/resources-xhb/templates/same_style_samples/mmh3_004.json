@@ -1,0 +1,31 @@
+{
+  "revision": 2,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A premium 15-second fashion campaign in a retro car beside a desert road at dusk, warm 35mm film texture, cool restrained performances and agile editorial rhythm. an adult woman wearing a beige trench coat strides past a vintage car; a low tracking camera catches coat fabric lifting across the lens. A second adult man waits beside the front fender, understated in a dark jacket.\n[Shot 2] At 00:02.000, match cut from the moving fabric to a close-up of a hand releasing the trunk latch; the trunk lid swings upward and wipes the top of frame. Metallic reflections sweep past the camera.\n[Shot 3] At 00:03.500, cut inside the trunk looking outward; the protagonist reaches toward camera, grips an unbranded black leather handbag, and lifts it past the lens to create a brief natural dark foreground wipe.\n[Shot 4] At 00:05.500, match cut to the bag swinging beside the coat at hip level. A short lateral tracking move reveals the bag hardware catching a single sun glint; the protagonist walks toward the waiting man.\n[Shot 5] At 00:07.500, cut to a close profile two-shot across the car roof. They exchange one quiet glance; rack focus from the man's eyes to the protagonist's eyes, then the protagonist turns away.\n[Shot 6] At 00:10.000, cut to a low detail of one step on gravel, then a smooth tilt up follows the bag and coat into a three-quarter walking view. Wind carries a thin trail of dust through warm backlight.\n[Shot 7] At 00:12.000, cut to a wide symmetrical desert-road composition. The protagonist walks away carrying the bag; the car stays in the foreground. The camera gently pulls back. Set the short title \"自在出发\" in clean white type in negative space, with a small \"ON THE ROAD\" line beneath. Hold the composed end card through second15. No dialogue.\n\noverall_soundscape: Soft gravel footsteps, fabric movement, trunk latch click, a restrained car-door thud and dry desert wind.\n\nnon_diegetic_music: Crisp minimal fashion beat, muted bass and brushed percussion; edits land on the beat, a soft final chord at second14.",
+  "seed": 2026090800,
+  "notes": "本地H3生成，已检查多时点画面；文字与结构细节仍以实际视频为准。"
+}

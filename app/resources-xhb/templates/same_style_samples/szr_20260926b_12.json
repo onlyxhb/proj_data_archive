@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in knitted stop-motion animation with visible soft fibers. Main subject: a blue-and-white knitted penguin wearing an orange knitted scarf. Featured object: a ball of silver-white yarn and two short wooden knitting needles. Setting: a dark blue felt snowfield under a crescent yarn moon. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The silver yarn ball rolls away from the penguin; it misses with its short flippers and scurries after it in a side tracking shot.\n[Shot 2] At 00:02.000, Close on the ball unwinding down a snowy slope; track along the loose strand with visible fibers.\n[Shot 3] At 00:04.500, The yarn knits into a narrow bridge; the penguin hurries across with its scarf flying over fluffy clouds.\n[Shot 4] At 00:07.000, At the crescent edge, it crosses the two needles and threads silver-white loops into a small missing notch.\n[Shot 5] At 00:09.500, The moon glows warmly around the penguin; orbit behind it to reveal the snowfield.\n[Shot 6] At 00:12.000, Wide back on the snow: the penguin slides to a seat on its scarf, the yarn ball beside it, and waves a flipper toward the moon.\n\noverall_soundscape: Rolling yarn, softly clicking wooden needles and padded snow footsteps.\n\nnon_diegetic_music: Toy piano and glockenspiel, gentle with a clear beat.",
+  "seed": 2026092612,
+  "prompt_id": "cc122acc-4daa-4eab-b9ed-e747359bf2e7",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

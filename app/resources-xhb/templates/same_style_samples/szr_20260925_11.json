@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in needle-felt stop-motion with soft visible fibers. Main subject: an orange felt cat in a cream apron with round brown eyes. Featured object: a felt baguette with tiny black eyes. Setting: a miniature bakery with a wooden counter and pale-blue oven. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The cat sets the baguette on the counter, but it suddenly rolls away. The cat widens its eyes as the camera snaps toward its reaction.\n[Shot 2] At 00:02.000, Cut low along the counter as the baguette rolls past two bowls. The cat runs after it while the camera tracks at counter level.\n[Shot 3] At 00:04.500, Cut frontally as the cat misses with a paw and bumps a flour bag. Small white wool tufts pop up and obscure the lens.\n[Shot 4] At 00:07.000, Use the occlusion to cut overhead. The cat lifts a corner of a square cloth and gently catches the rolling baguette.\n[Shot 5] At 00:09.500, Cut to the cat beside a basket. The baguette slides in; the cat brushes flour off its ear and gives a proud shoulder bounce.\n[Shot 6] At 00:12.500, The cat raises the basket. The baguette peeks out and blinks as the camera pulls back to the warm bakery until 15 seconds.\n\noverall_soundscape: Soft felt impacts, wooden bowl taps and a gentle flour puff.\n\nnon_diegetic_music: Original brisk clarinet and pizzicato strings, without vocals.",
+  "seed": 2026092511,
+  "prompt_id": "a1ad8e42-0cb5-4a59-8380-a2c3ea58ece9",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

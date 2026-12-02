@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in bright clay stop-motion in a miniature vegetable garden. Main subject: a yellow clay snail with a blue spiral shell. Featured object: a green leaf and a small red parcel. Setting: a dewy vegetable garden and small soil slope. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The snail slowly nudges the red parcel, then its eyestalks spring up at a nearby leaf.\n[Shot 2] At 00:02.500, It pushes the parcel onto the leaf and coils at its rear in a low launch view.\n[Shot 3] At 00:05.500, The leaf slides downhill between stalks; track rapidly as the eyestalks stream backward.\n[Shot 4] At 00:08.500, A large dewdrop serves as a ramp; the leaf briefly jumps and lands steadily at a mushroom door.\n[Shot 5] At 00:12.000, It delivers the parcel and looks proud, then turns in surprise as the leaf slides away by itself.\n\noverall_soundscape: Soft clay steps, leaf sliding and a droplet pop.\n\nnon_diegetic_music: Comic bassoon and accelerating drums.",
+  "seed": 2026092721,
+  "prompt_id": "30d0e5a2-2c1f-4975-9cb2-8a20955c853e",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

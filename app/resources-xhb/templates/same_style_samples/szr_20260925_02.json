@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in paper stop-motion with crisp contrasting colors. Main subject: no people. Featured object: an unlettered coral-red lipstick in a square black tube with a gold band. Setting: cream paper flooring and coral folded scenery. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. Folded sheets pop open into stairs. The complete lipstick rises through the bottom step as a low camera rapidly tracks in.\n[Shot 2] At 00:02.000, Cut frontally: the black cap slides right, a highlight sweeps the gold band, and paper fans open behind it.\n[Shot 3] At 00:04.500, Cut to a macro of the lipstick tip and its clean coral bevel. Orbit halfway while a paper strip curls behind it.\n[Shot 4] At 00:07.000, Cut overhead as the lipstick turns along a circular paper track. Three contrasting paper panels flip on successive beats.\n[Shot 5] At 00:09.500, A panel wipes into a side view. The cap fits back precisely as the stairs fold into a small square platform, leaving the lipstick upright.\n[Shot 6] At 00:12.500, Hero view of the complete product framed by a paper-fan halo. Pull back briskly and settle at the 15-second ending.\n\noverall_soundscape: Paper folds, light pops and a cap click.\n\nnon_diegetic_music: Original brisk electronic drums and short xylophone phrases.",
+  "seed": 2026092502,
+  "prompt_id": "c5af9ccf-81a9-435a-86c4-1d066f1f90e4",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

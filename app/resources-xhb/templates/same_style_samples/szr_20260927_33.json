@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in retro cel-shaded science-fiction animation with orange-cyan machinery light. Main subject: an adult black-haired female pilot in a white-and-orange flight suit. Featured object: a dark teal bipedal mecha. Setting: a nighttime orbital hangar. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The pilot clicks down a clear visor; orange light crosses her face during a quick push to her eyes.\n[Shot 2] At 00:02.500, Close on a hand pushing the control stick as cyan graphic lights ignite forward without text.\n[Shot 3] At 00:05.500, Cut to mecha feet on rails; metal clamps release in sequence during a fast low pullback.\n[Shot 4] At 00:08.500, The mecha accelerates along the rail out of the hangar; track sideways as Earth appears beyond the doors.\n[Shot 5] At 00:12.000, Merge panels of visor eyes and full mecha; it spreads its arms into a stable pose against the stars.\n\noverall_soundscape: Visor clicks, clamp releases, hydraulics and propulsion; no dialogue.\n\nnon_diegetic_music: Tight synth-rock and drums.",
+  "seed": 2026092733,
+  "prompt_id": "ede32a74-cc78-4aea-9489-e4abcffb65e0",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

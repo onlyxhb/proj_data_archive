@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in polymer-clay coral animation with translucent pink, violet and blue. Main subject: a golden polymer-clay seahorse with a small blue scarf. Featured object: a glowing white pearl. Setting: a coral village with a shell lighthouse. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The lighthouse dims; a white pearl rolls from its shell window and the seahorse flicks its tail in pursuit.\n[Shot 2] At 00:02.500, Close on the pearl passing between seaweed as the blue scarf sweeps past behind it.\n[Shot 3] At 00:05.500, The seahorse circles a coral pillar and catches the pearl in its curled tail during a half-orbit.\n[Shot 4] At 00:08.500, It rises to the shell lighthouse and places the pearl in its central socket; the beam begins turning.\n[Shot 5] At 00:12.000, Pull out as fish swim in a line along the beam; the seahorse waves its tail beside the warmly lit coral town.\n\noverall_soundscape: Water currents, bubbles, a pearl tap and soft chimes.\n\nnon_diegetic_music: Bright harp and island percussion.",
+  "seed": 2026092736,
+  "prompt_id": "58299acb-e65c-4ce2-8c19-ecacb71cfdf1",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

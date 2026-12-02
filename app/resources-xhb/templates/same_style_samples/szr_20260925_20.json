@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in gummy-material 3D animation with contrasting pastels. Main subject: a translucent peach jelly sprite with round eyes and short limbs. Featured object: a blue gummy rain cloud inside a clear square box. Setting: a miniature weather factory of mint counters and pink pipes. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The sprite taps the clear box. The blue cloud shakes off three drops, splashing the sprite into a bounce as the camera pushes in quickly.\n[Shot 2] At 00:02.000, Cut to its hand turning a small knob on the pink pipe. A yellow light ball rolls upward inside.\n[Shot 3] At 00:04.500, Cut sideways as the pipe emits a short rainbow arc, gently nudging the sprite two steps backward before its gummy body springs upright.\n[Shot 4] At 00:07.000, Cut close inside the box. The light ball enters the cloud center, turning blue to white as the rain stops.\n[Shot 5] At 00:09.500, Cut overhead as the sprite opens the lid. The white cloud rises to reveal a tiny yellow sun; lift with the cloud.\n[Shot 6] At 00:12.500, The sprite hops under the rainbow, with the box and tiny sun fully visible. Let its soft body settle in small bounces until 15 seconds.\n\noverall_soundscape: Droplets, gummy bounces, knob clicks and a puff of air.\n\nnon_diegetic_music: Original bouncy synth, marimba and light drums.",
+  "seed": 2026092520,
+  "prompt_id": "27554828-63b6-44cb-bae3-4a8ec081b06e",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

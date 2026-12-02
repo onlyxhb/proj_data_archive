@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second macro product commercial. Only a minimalist unbranded silver mechanical wristwatch, with a plain black dial, thin baton hour markers, a smooth bezel and silver bracelet rests on a dark brushed-metal tabletop. Open extremely close on the balance wheel through the exhibition caseback, its tiny metallic mechanism oscillating regularly under a warm sidelight. Realistic scale and shallow depth of field. All metal surfaces are smooth and unengraved. The plain black dial has only twelve thin baton markers and three hands. The bezel is smooth silver. No lettering, words, logos, date window, numbers or people anywhere.\n[Shot 2] At 00:03.000, Cut to the case edge. Track tightly across the metal bevel as a hard light strip reveals the boundary between brushed and polished surfaces.\n[Shot 3] At 00:06.000, Cut to an oblique close-up of the black dial. The same plain black dial has only slim baton markers and three hands, completely free of lettering. The seconds hand advances steadily; a blue reflection travels around the glass edge. Rack focus from the hands to the bezel.\n[Shot 4] At 00:09.000, Cut to the bracelet. Glide rapidly along connected metal links and pull back to reveal the complete watch.\n[Shot 5] At 00:12.000, The complete watch stands on a low black support. A turntable rotates a small angle, rim lighting gathers, and the product holds clearly until 15 seconds.\n\noverall_soundscape: Close mechanical ticking and subtle metallic vibration.\n\nnon_diegetic_music: Restrained bass pulses with sparse chimes, ending cleanly.",
+  "seed": 2026091602,
+  "prompt_id": "9cb7204f-448e-4d6e-ab0f-e19f3754a3a8",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

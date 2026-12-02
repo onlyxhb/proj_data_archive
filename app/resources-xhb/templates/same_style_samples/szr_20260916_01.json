@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second premium fashion advertisement. In a seamless white photography studio, an adult woman with short hair wearing a tailored black suit walks briskly toward the camera holding unbranded silver geometric sunglasses. A low tracking camera retreats; the moving jacket hem and crisp shadow establish rhythm. Keep one consistent product design. No dialogue, subtitles or branding.\n[Shot 2] At 00:03.000, Cut to a chest-up view. The model lifts and puts on the same sunglasses, withdrawing the hand to reveal the complete frame. Slide the camera laterally along the face.\n[Shot 3] At 00:06.000, Cut to an extreme close-up of the temple and hinge. A white highlight travels along the silver edge. A clean rectangular light reflects in the lens; rack focus rapidly to the front rim.\n[Shot 4] At 00:09.000, Cut to a profile medium close-up. The model turns toward camera as it makes a half orbit. The lens reflection changes from dark to bright and the collar opens with the movement.\n[Shot 5] At 00:12.000, Match cut to the same product alone on a white plinth. A short push-in settles, preserving the complete silhouette until 15 seconds.\n\noverall_soundscape: Light heel taps, fabric movement and a soft hinge click.\n\nnon_diegetic_music: Crisp original fashion electronic percussion, cuts on the beat, resolving at the end.",
+  "seed": 2026091601,
+  "prompt_id": "43cfd41e-edd7-4e0b-bec2-268fc54c5768",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

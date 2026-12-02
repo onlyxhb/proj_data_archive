@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in clear aquatic scenery and precise product CGI. Main subject: no people. Featured object: unlettered pearl-white wireless earbuds and an oval charging case. Setting: a dry white display stand in front of a glass aquarium. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. Aquarium bubbles rise as the camera passes a glass reflection to reveal the full charging case on the dry display stand.\n[Shot 2] At 00:02.000, Cut to a three-quarter close-up. The lid opens smoothly to reveal both earbuds, with soft watery light behind.\n[Shot 3] At 00:04.500, Cut to one earbud in macro. Glide along its pearl-white curve toward the clear speaker opening, still on the dry stand.\n[Shot 4] At 00:07.000, Cut from inside the aquarium: bubbles briefly form a ring. Rack focus through the glass to the earbuds outside.\n[Shot 5] At 00:09.500, Match the ring to the oval case overhead. Both earbuds settle into place and the lid closes as the camera rotates a quarter turn.\n[Shot 6] At 00:12.500, Place one earbud before the complete case. Blue-green aquarium light ripples behind the settled composition until 15 seconds.\n\noverall_soundscape: Bubbles, a soft case click and gentle air swishes.\n\nnon_diegetic_music: Brisk crystalline synth and elastic bass, without vocals.",
+  "seed": 2026092506,
+  "prompt_id": "01541d82-21d3-4eee-b5fc-2dc61b9eec06",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

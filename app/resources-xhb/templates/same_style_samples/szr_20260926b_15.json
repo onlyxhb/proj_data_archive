@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in frame-by-frame chalkboard animation with visible erasure marks. Main subject: a small white chalk astronaut with an orange helmet outline. Featured object: a green chalkboard eraser and a yellow chalk star. Setting: a dark green chalkboard with drawn planets and dotted orbits. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The chalk astronaut runs along a dotted line while a green eraser chases it and removes the trail; track sideways.\n[Shot 2] At 00:02.000, Close on the steps kicking up chalk dust, with short orange arcs trailing the boots.\n[Shot 3] At 00:04.500, The eraser sweeps a circular blank patch; the astronaut flips into it as the circular opening fills the frame.\n[Shot 4] At 00:07.000, On another chalkboard plane, it grabs the yellow star and draws a bridge with one point; bridge lines appear section by section.\n[Shot 5] At 00:09.500, The astronaut leaps across; the eraser slides to the bridge edge and stops, becoming a little chalk car with drawn wheels.\n[Shot 6] At 00:12.000, The astronaut rides the little car toward a chalk moon, leaving star dots as the camera pulls out to the complete board drawing.\n\noverall_soundscape: Chalk strokes, eraser swishes and tiny footsteps without voices.\n\nnon_diegetic_music: Mischievous percussion and short melodica phrases.",
+  "seed": 2026092615,
+  "prompt_id": "f369187a-d035-4619-9e32-ff21c5b3b82e",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

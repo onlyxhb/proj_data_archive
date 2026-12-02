@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in jewelry studio photography with abstract celestial installations. Main subject: no people. Featured object: a thin silver ring set with one oval pale blue gemstone. Setting: a midnight-blue studio with floating silver spheres. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A silver sphere passes the lens to reveal the upright ring; a highlight catches the gemstone edge during a short push-in.\n[Shot 2] At 00:02.000, Gemstone macro: oval facets refract pale blue light as the camera glides along the prong setting.\n[Shot 3] At 00:04.500, The ring rotates half a turn; pass through its open band toward silver spheres aligned in an orbit.\n[Shot 4] At 00:07.000, Side cut along the band: a long highlight slides across the curved metal edge while the gem remains in its top setting.\n[Shot 5] At 00:09.500, Pull out to silver spheres orbiting the ring through a quarter turn, forming a clean orrery composition.\n[Shot 6] At 00:12.000, The spheres recede; the ring settles on a small blue plinth as the camera rises slightly to frame the complete stone and band.\n\noverall_soundscape: Delicate metallic resonance and crystalline ticks without voices.\n\nnon_diegetic_music: Sparse piano and a low atmospheric bed, elegant and restrained.",
+  "seed": 2026092609,
+  "prompt_id": "d48c37df-a2df-4061-8e28-f1ea73234549",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

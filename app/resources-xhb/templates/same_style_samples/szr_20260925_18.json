@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in brass clockwork fairy tale in miniature stop-motion. Main subject: a brass clockwork owl with round glass eyes and segmented metal wings. Featured object: one small blue glass star. Setting: a gear-filled clock tower against an ink-blue paper night. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A small chest gear turns and its glass eyes light in sequence; pull quickly from the gear macro to its complete head.\n[Shot 2] At 00:02.000, Cut to a full side view as it picks up the blue star in its beak and opens its segmented wings joint by joint.\n[Shot 3] At 00:04.500, Cut low outside the tower. It jumps from a rail and flies past two large gears as the camera cranes after it.\n[Shot 4] At 00:07.000, Cut close to the glass star lighting the owl rivets. Its wings flap regularly as the camera tracks parallel.\n[Shot 5] At 00:09.500, Cut to the tower top as it sets the star into a little lamp. Light travels downward along the gear linkages in stages.\n[Shot 6] At 00:12.500, Pull back as the owl folds its wings beside the lamp, with the whole tower turning slowly until 15 seconds.\n\noverall_soundscape: Gear clicks, light metal taps and glass chimes.\n\nnon_diegetic_music: Original pizzicato strings and glockenspiel opening into a chord as the lamp lights.",
+  "seed": 2026092518,
+  "prompt_id": "a690e4f9-e0a9-463b-a7d1-3a0c2bbe86e7",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

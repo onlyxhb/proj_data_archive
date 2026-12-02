@@ -1,0 +1,13 @@
+MiniMax H3 随包文件的修改说明（2026-10-20）
+依 MiniMax H3 Community License 的再分发要求保留修改标记及原始版权。
+
+1. 主模型：minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors。
+   该社区衍生模型将 FL2VA 与 REF2VA 的 b25–49 部分融合，并以INT8形式提供；不是未经修改的官方原始主模型。来源与校验见 H3-融合与两阶段采样说明.txt。
+2. 加速权重：minimax_h3_dmad_full_dareties_v4_step600_comfy_fro.safetensors。
+   属于社区转换、合并权重，当前组合使用强度0.8；不能表述为官方原样加速文件。
+3. 配套文件：qwen3vl_32b_minimax_h3_nvfp4_awq 文本编码器、minimax_h3_video_vae_int8_convrot 视频VAE、原有音频VAE；保留上游原始署名和许可。
+4. 推理方式：SelfLift两阶段采样使用h3_upscaler_lms_v0.1潜空间提升权重；Motion Context布局与SelfLift音频驱动适配经过局部修改，说明见同目录 H3-融合与两阶段采样说明.txt。
+5. 当前组合使用的文戏、武戏LoRA为社区衍生权重，额外再分发授权尚待确认；不把可运行或可下载视为商业分发授权。
+
+旧的独立剪枝/满血主模型、八步与其他旧加速权重已从产品目录迁出，原有旧版本转换清单不再代表当前随包内容。
+本说明不改变任何上游许可；H3完整许可见同目录 MiniMax-H3-COMMUNITY-LICENSE.txt。

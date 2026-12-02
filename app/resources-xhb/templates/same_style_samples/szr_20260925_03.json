@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in cyberpunk miniatures and sharp product photography. Main subject: one adult hand visible only during the key press. Featured object: an unlettered dark-gray mechanical keyboard with cyan keys and one orange space bar. Setting: a black reflective desk and cyan-orange strip lights. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. Fly low and fast between two rows of keys as cyan light fills their gaps in sequence; the orange space bar resembles a bridge ahead.\n[Shot 2] At 00:02.000, Cut to a key-edge macro and crane above its square rim, revealing a finger approaching the orange space bar.\n[Shot 3] At 00:04.500, Cut close: the finger presses and releases the space bar once. Show its downstroke and return as orange light spreads outward.\n[Shot 4] At 00:07.000, Cut to an oblique overhead view. Cyan strips on either side light alternately as the camera slides rapidly diagonally.\n[Shot 5] At 00:09.500, Cut to a very low wide view, the complete keyboard forming a skyline. A curved foreground cable guides a fast pullback.\n[Shot 6] At 00:12.500, Rise to a complete three-quarter product view. Keep every key consistent and hold the settled lights until 15 seconds.\n\noverall_soundscape: One crisp key click, a soft electrical hum and camera whooshes.\n\nnon_diegetic_music: Original fast synth pulses and staccato electronic drums, no vocals.",
+  "seed": 2026092503,
+  "prompt_id": "94baafc8-aa48-4e32-a7fa-b49069b6af3d",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

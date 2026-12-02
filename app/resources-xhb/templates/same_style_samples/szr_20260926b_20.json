@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in low-poly toy animation in a candy-colored geometric undersea world. Main subject: an orange-red low-poly crab wearing a small blue driver cap. Featured object: a translucent pale blue bubble bus with four small white wheels. Setting: a pink-and-purple coral town with green geometric seaweed. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The crab scuttles sideways out of a shell doorway, straightens its cap and hops into the pale blue bus; follow low.\n[Shot 2] At 00:02.000, Close on all four wheels rolling as the bus reverses half a parking space and turns forward in a playful maneuver.\n[Shot 3] At 00:04.500, At a stop, three geometric fish swim through the door in order; the crab taps a door button with its claw and it closes.\n[Shot 4] At 00:07.000, The bus passes through a pink coral ring; track backward on the far side as seaweed sweeps past.\n[Shot 5] At 00:09.500, Overhead shell station: the bus follows a curve and parks neatly, its door opening for fish passengers to exit in order.\n[Shot 6] At 00:12.000, The crab waves a claw from the window; a bubble lifts its cap and drops it back onto its head, ending on the bus and coral town.\n\noverall_soundscape: Soft bubbles, quiet wheels and a door chime; no dialogue.\n\nnon_diegetic_music: Playful funk and marimba with a short cheerful resolution after parking.",
+  "seed": 2026092620,
+  "prompt_id": "374ee6d4-2f30-4f1c-974e-84ba8e1e7654",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

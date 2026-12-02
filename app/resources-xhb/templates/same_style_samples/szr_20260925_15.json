@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in Chinese papercut shadow puppetry with red-gold cutouts. Main subject: an adult dancer rendered as a papercut figure in long red sleeves and a perforated gold crown. Featured object: a white fox-shaped mask with fine red patterns. Setting: layered paper lanterns against a deep-blue papercut night. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The fox mask fills the lens, hiding the dancer as long sleeves sweep past both sides. Show crisp paper edges and transmitted backlight.\n[Shot 2] At 00:02.000, Hard cut to a full side view as the dancer spins once, red sleeves forming a ring while the camera tracks sideways.\n[Shot 3] At 00:04.500, Cut close to the mask. The dancer tilts it to reveal one eye as the golden crown moves slightly.\n[Shot 4] At 00:07.000, Cut overhead as lantern layers unfold from near to far. The dancer passes through the center and a sleeve makes a red wipe.\n[Shot 5] At 00:09.500, Cut frontally to a medium shot. The mask moves aside to reveal the full face, the other sleeve rises, and lanterns light together behind.\n[Shot 6] At 00:12.500, Pull back to a held pose with the mask raised. Lanterns sway and layered shadows remain distinct until 15 seconds.\n\noverall_soundscape: Paper friction, tiny bells and sleeve swishes.\n\nnon_diegetic_music: Original fast guzheng plucks and small drums, ending in one clear bell.",
+  "seed": 2026092515,
+  "prompt_id": "6461eb8f-7913-4d41-8863-f5afe1f4e4b8",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

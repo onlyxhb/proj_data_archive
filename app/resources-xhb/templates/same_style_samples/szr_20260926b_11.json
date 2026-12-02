@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in clay stop-motion comedy with coarse handmade texture. Main subject: a palm-sized orange-red clay dragon with a round nose and short wings. Featured object: a small blue flowerpot and a seed. Setting: a cardboard garden on an old desk. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The dragon runs in pushing the blue flowerpot; its sudden stop bounces the seed into the pot, tracked from low beside it.\n[Shot 2] At 00:02.000, Nose close-up: its cheeks puff as it inhales, its nose trembles and a tiny curl of smoke rises without forming text.\n[Shot 3] At 00:04.500, Side cut: it sneezes a stream of colorful paper petals and tumbles backward onto its bottom.\n[Shot 4] At 00:07.000, Overhead pot: petals land around the seed; a green sprout rises quickly and opens two leaves.\n[Shot 5] At 00:09.500, The dragon gets up and leans in; a large flower pops open against its nose, making it blink and then smile.\n[Shot 6] At 00:12.000, Pull out as it hugs the flowerpot and proudly flutters its short wings twice; one petal settles on its head.\n\noverall_soundscape: Tiny footsteps, an inhale, a comic sneeze and papery flower pops; no speech.\n\nnon_diegetic_music: Playful woodwinds and plucked strings, a pause at the sneeze and a bright resolution.",
+  "seed": 2026092611,
+  "prompt_id": "a8c62f29-eb57-4583-92d6-fcaf6c926fef",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

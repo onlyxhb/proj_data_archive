@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in pastel paper-craft product animation. Main subject: a pair of adult hands. Featured object: a mint handheld fan with a circular grille. Setting: a pale peach tabletop with paper windmills. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A hand stands the fan in the center and presses its button; paper strips lift in front.\n[Shot 2] At 00:02.500, Close on the grille and spinning blades; arc sideways to reveal the slim body.\n[Shot 3] At 00:05.500, Three paper windmills spin in sequence; track low across the table between them.\n[Shot 4] At 00:08.500, A white paper plane passes above the fan; a hand catches it while the fan stays in place.\n[Shot 5] At 00:12.000, Pull out as windmills form a semicircle around the fully visible mint fan.\n\noverall_soundscape: A switch click, soft airflow and paper rustles.\n\nnon_diegetic_music: Bright whistled melody and light drums without lyrics.",
+  "seed": 2026092709,
+  "prompt_id": "f227a185-a8d4-45f9-9955-08f62655182d",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

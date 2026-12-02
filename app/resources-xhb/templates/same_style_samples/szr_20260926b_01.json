@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in photoreal rain cinematography with reverse-motion particle effects. Main subject: an adult woman wearing a light gray coat. Featured object: a mustard-yellow umbrella with a curved handle. Setting: a blue-gray city stone walkway with wet reflections. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A heel steps into a shallow puddle; the yellow umbrella tip makes a ring in the water. Tilt rapidly from the reflection to its holder.\n[Shot 2] At 00:02.000, Front close-up: she snaps the umbrella open, its canopy filling the lens as nearby raindrops freeze in midair.\n[Shot 3] At 00:04.500, Cut inside to the black ribs tightening along radial lines; track one drop along the yellow fabric edge.\n[Shot 4] At 00:07.000, Side view: she spins the umbrella half a turn, throwing a silver arc of droplets. Follow the arc around her back.\n[Shot 5] At 00:09.500, Overhead canopy view: drops rise in reverse motion; the pavement reflection shifts from blue-gray to warm as she walks onward.\n[Shot 6] At 00:12.000, Cut to a medium-wide portrait with the complete umbrella tilted to reveal her face. Warm light crosses its yellow canopy after the shower; finish with a short pullback.\n\noverall_soundscape: Wet footsteps, a crisp umbrella snap and distinct droplets; no dialogue.\n\nnon_diegetic_music: Light electronic percussion, an accent on opening and a soft final resolution.",
+  "seed": 2026092601,
+  "prompt_id": "a62a6111-a530-4598-907a-afcf091c26d8",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

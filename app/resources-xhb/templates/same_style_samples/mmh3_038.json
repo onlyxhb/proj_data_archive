@@ -1,0 +1,31 @@
+{
+  "revision": 2,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] One continuous 15-second macro-to-landscape transformation with no cuts. In a sequence of backlit golden sand dunes, begin above foamy coffee in a white porcelain cup with fine cocoa powder on its surface in a ceramic cup: crema, milk-foam islands and fine cocoa grains form an intricate topographic pattern. Warm side backlight and very shallow macro depth of field. The camera starts pushing forward immediately, passing the rim by second2. Between seconds2 and5, accelerate deeper toward a single dark curling coffee eddy while cocoa dust drifts across the lens. By second5 the coffee texture fills every edge: no cup, spoon or tabletop remains visible. The foam ridge stretches into a sunlit sand crest while the dark liquid eddy becomes its shaded valley; every visible cocoa grain keeps its position and becomes a grain of blowing sand. From seconds5 to9 the same curved ridge continuously expands in scale as the lens glides low over its surface; make the micro-to-macro change gradual, seamless and spatially coherent, never a dissolve or a sudden replacement of one image by another. By second10, deep focus reveals a vast desert beyond the very same ridge. From seconds10 to13 the camera rises and speeds gently forward over two dunes, fine sand streaming from their crests in warm light. During the final two seconds, the flight settles into a spacious horizon view and the small white title \"一口远方\" fades in within the sky. No split screens, cracks, hard cuts, black frames or dialogue.\n\noverall_soundscape: Close, delicate powder and liquid sounds gradually blend into airy sand and distant desert wind, one uninterrupted sound transition.\n\nnon_diegetic_music: A low warm cinematic drone gradually opens into a spacious ambient chord; subtle rising pulse supports the accelerating push.",
+  "seed": 2026090803,
+  "notes": "本地H3生成，已检查多时点画面；文字与结构细节仍以实际视频为准。"
+}

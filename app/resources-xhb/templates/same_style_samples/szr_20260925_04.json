@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in miniature space exploration and studio product CGI. Main subject: no people. Featured object: a white round robot vacuum with a black top and cyan indicator dot, no lettering. Setting: a round gray tabletop against deep blue, with tiny biscuit crumbs forming lunar craters. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. Skim over crumb craters as the round vacuum rolls in from behind, its front light revealing the tabletop and complete silhouette.\n[Shot 2] At 00:02.000, Cut to a front-edge macro as crumbs enter beneath the rim, leaving a visible clean path. Track parallel to it.\n[Shot 3] At 00:04.500, Cut overhead as the vacuum turns smoothly around a coaster, keeping its cyan dot in the same position.\n[Shot 4] At 00:07.000, Cut sideways as a few crumbs roll into its route. It continues cleaning while the camera trucks briskly to the front.\n[Shot 5] At 00:09.500, Pull back overhead to reveal a dining table, with a cup and saucer beyond; the lunar illusion becomes a tidy real tabletop.\n[Shot 6] At 00:12.500, The complete vacuum stops in the clean circular area. Make a small orbit showing its top and rim until 15 seconds.\n\noverall_soundscape: Soft wheels, crumbs being collected and a gentle motor hum.\n\nnon_diegetic_music: Playful space-electronic instrumental ending on three notes.",
+  "seed": 2026092504,
+  "prompt_id": "2fb3f6c0-e4dd-4dab-9f3d-0191acef9d32",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

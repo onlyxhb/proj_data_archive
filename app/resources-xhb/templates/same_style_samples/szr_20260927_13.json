@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in black-and-gold fashion still life with geometric orbits. Main subject: a pair of adult hands. Featured object: a caramel leather belt with a brushed silver rectangular buckle. Setting: a charcoal plinth and suspended square frames. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The belt uncoils across a round plinth; its silver buckle slides from shadow into a narrow light.\n[Shot 2] At 00:02.500, Track along macro leather grain; two stitched lines lead toward the buckle.\n[Shot 3] At 00:05.500, Hands feed the tip through the rectangular buckle and tighten it one notch in a clear close-up.\n[Shot 4] At 00:08.500, Match-cut to an adult model waist; the caramel belt cinches cream clothing during a lateral slide.\n[Shot 5] At 00:12.000, Return to the plinth; the belt forms a complete loop with its buckle facing forward as square shadows converge.\n\noverall_soundscape: Sliding leather and a light metal buckle click.\n\nnon_diegetic_music: Restrained bass and fashion percussion.",
+  "seed": 2026092713,
+  "prompt_id": "7fa1fe41-84f6-4b2b-92cd-e7d878348c30",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

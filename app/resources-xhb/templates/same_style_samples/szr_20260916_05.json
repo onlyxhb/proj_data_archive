@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second single take combining live action and glowing hand-drawn animation. In a lived-in small kitchen in warm dusk light, an adult resident visible only by one hand places a white ceramic mug on a wooden table. At 0-3 seconds the camera approaches the rim; an orange crayon line peeks over it and curls into a tiny outlined paper bird. At 3-6 seconds the bird hops onto a dishcloth edge and stretches into a line-drawn fish; the camera tracks briskly sideways with a small focus hesitation. At 6-9 seconds the fish swims along the sink rim, passes through a water droplet and becomes a spiral snail; tilt down and move closer. At 9-12 seconds the snail stretches into a bridge; a finger passes underneath and the bridge folds into a paper plane. At 12-15 seconds retreat with the plane as it circles the mug and settles into a small glowing line on its rim. Warm playful mood, realistic kitchen, flat hand-drawn lines and continuous transformations. No subtitles.\n\noverall_soundscape: Water drops, a cup clink, cloth friction, footsteps and tiny paper rustles.\n\nnon_diegetic_music: N/A",
+  "seed": 2026091605,
+  "prompt_id": "80cff181-c904-46ca-8461-508217349c37",
+  "notes": "本机满血版480p、8步直出；按实际样片展示。"
+}

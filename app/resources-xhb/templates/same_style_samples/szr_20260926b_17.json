@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in painted wooden mechanical puppets in stop-motion with visible wood grain. Main subject: a pine-colored jointed wooden deer with blue overalls and short antlers. Featured object: a loose brass gear. Setting: the inside of a wooden clock tower with gears and stairways. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A brass gear falls from its axle and rolls away; the wooden deer drops its tool and chases it, tracked close to the gear.\n[Shot 2] At 00:02.000, Close on jointed wooden feet stepping onto a slowly rotating large gear and springing up to the next level.\n[Shot 3] At 00:04.500, Overhead gear platform: the deer slides across a narrow plank and catches the loose gear at the edge with both hands.\n[Shot 4] At 00:07.000, Axle close-up: the deer aligns and pushes the gear onto its shaft, its teeth meshing with the neighboring wheel.\n[Shot 5] At 00:09.500, Mechanisms begin turning from near to far; the deer catches a railing as the camera rises along the stairs toward the clock face.\n[Shot 6] At 00:12.000, A small tower door opens; the deer leans out, wipes its brow and smiles while the pendulum resumes swinging behind it in warm light.\n\noverall_soundscape: Wooden joint clicks, a rolling gear and regular ticking at the end.\n\nnon_diegetic_music: Bouncy plucked strings and glockenspiel locking into rhythm as the gear returns.",
+  "seed": 2026092617,
+  "prompt_id": "763ab599-78f1-468a-a239-1d85b09c42eb",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in two-tone halftone comics in ink blue and lemon yellow. Main subject: an anthropomorphic raccoon detective in a yellow trench coat and blue hat. Featured object: a silver magnifying glass. Setting: an ink-blue rainy alley with round yellow neon lamps. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A magnifying glass reveals an enlarged raccoon eye, then pulls away quickly beneath a dripping hat.\n[Shot 2] At 00:02.500, Close on a puddle where yellow footprints light ahead; the raccoon steps in to follow.\n[Shot 3] At 00:05.500, It vaults a low rail; its coat trails comic speed lines in a fast lateral track.\n[Shot 4] At 00:08.500, A blue umbrella wipes to overhead; the tracks form a circle and its tail draws the same marks in water.\n[Shot 5] At 00:12.000, It sheepishly adjusts its hat and hides half its face behind the glass as a yellow lamp frames the portrait.\n\noverall_soundscape: Rain, wet steps, cloth and a light metal-rim tap.\n\nnon_diegetic_music: Brisk detective jazz and short brass stabs.",
+  "seed": 2026092734,
+  "prompt_id": "e12db630-dba7-48cb-a660-f5384ba4a9af",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

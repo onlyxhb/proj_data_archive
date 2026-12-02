@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in miniature racing sets and macro technology advertising. Main subject: no people. Featured object: a matte white wireless mouse with an orange scroll wheel. Setting: a charcoal tabletop race track with orange curve markings. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The white mouse slides out of shadow and an orange-wheel highlight flashes; a low camera catches up.\n[Shot 2] At 00:02.000, Macro of the scroll wheel turning rapidly with crisp grooves and surface texture; an orange highlight sweeps across.\n[Shot 3] At 00:04.500, Overhead track view: the mouse slides through a bend with a brief drift, leaving a thin light trail rather than smoke.\n[Shot 4] At 00:07.000, Close on the left and right buttons pressing and returning in sequence; track across their seam.\n[Shot 5] At 00:09.500, Low at the finish: the mouse passes through two orange light bands; tilt up with it to reveal the tabletop circuit.\n[Shot 6] At 00:12.000, The mouse stops on a clean charcoal surface with the orange wheel facing the camera; track lines close into a ring behind the full product.\n\noverall_soundscape: Quick gliding, scroll detents and crisp button clicks.\n\nnon_diegetic_music: Compact electronic drums with a strong accent at the finish.",
+  "seed": 2026092607,
+  "prompt_id": "b81b9483-5d70-4160-b01c-a3200f65bc69",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

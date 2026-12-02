@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in mixed clay and real-object stop-motion. Main subject: no people. Featured object: an unlettered orange canvas backpack with dark-gray zippers and two shoulder straps. Setting: clay hills and white paper clouds on a blue tabletop. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. Four cardboard flaps pop open and the complete orange backpack hops onto the table in stop-motion as the camera pushes in quickly.\n[Shot 2] At 00:02.000, Cut to a zipper macro. It opens a short section along the top, revealing crisp canvas texture as the camera slides sideways.\n[Shot 3] At 00:04.500, Cut frontally as a small notebook and folded map enter one by one. The zipper closes without changing the bag size.\n[Shot 4] At 00:07.000, Cut low as the bag makes stop-motion hops over clay hills. Its straps swing naturally while paper clouds pass quickly.\n[Shot 5] At 00:09.500, Cut overhead. A map unfolds beside the bag into a tiny tent while the bag turns halfway to show both straps.\n[Shot 6] At 00:12.500, The complete bag turns frontward and settles in the campsite. Paper clouds drift as its silhouette remains clear until 15 seconds.\n\noverall_soundscape: Box pops, zipper slides, light landings and paper friction.\n\nnon_diegetic_music: Playful bass, melodica and brisk drums, without lyrics.",
+  "seed": 2026092508,
+  "prompt_id": "79bf132c-a973-4b66-96ed-b9155998a282",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

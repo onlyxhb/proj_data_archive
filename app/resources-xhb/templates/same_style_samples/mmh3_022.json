@@ -1,0 +1,30 @@
+{
+  "notes": "已检查椅子结构特写、调节和入座关键帧；更换产品后需重新验看结构。",
+  "resolution": "480p",
+  "steps": 8,
+  "language": "zh",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] 极简产品短片，时长15秒。无标志黑色网背办公椅居中位于冷色极简办公室，浅灰墙面与木质书桌。摄影机缓慢弧绕，在宽广柔光下展示网面、扶手和底座，椅子本身不旋转。保持比例一致，不显示未经证实的性能宣称。\n[Shot 2] At 00:04.000, 镜头切至靠背和扶手近景。一位穿灰色衬衫的成年设计师把手放在可见调节部件上，调节一次后松开。只演示产品实际可见的机构，不添加隐藏部件或骨骼医学示意图。\n[Shot 3] At 00:09.000, 镜头切至侧面中景。人物轻轻坐下，双脚放在地板上，前臂移至桌面。椅子产生小幅自然运动，结构保持完整。\n[Shot 4] At 00:12.000, 镜头切至均衡的室内全景，缓慢后拉。清楚保留椅子和坐着的人物，若非空，在上方留白显示\"为日常而设计\"。第15秒结束，无对白。\n\noverall_soundscape: 安静室内底噪、衣料摩擦声、一次调节咔嗒声和轻微落座声。\n\nnon_diegetic_music: 稀疏电钢琴音符伴随缓慢低音脉冲，结尾收束。",
+  "seed": 2026090701
+}

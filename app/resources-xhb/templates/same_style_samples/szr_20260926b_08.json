@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in paper-sculpture plants mixed with a photographic speaker. Main subject: no people. Featured object: a dark green cylindrical portable speaker with a woven grille. Setting: an ivory studio with multicolored folded-paper plants. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The speaker stands amid folded paper leaves; on the first beat they spring open in sequence during a quick push-in.\n[Shot 2] At 00:02.000, Macro of a highlight traveling across the woven grille; the speaker remains solid and undeformed.\n[Shot 3] At 00:04.500, Overhead: orange and blue paper flowers form a ring, their petals flipping alternately to the beat.\n[Shot 4] At 00:07.000, Fly through a corridor of paper leaves toward the speaker top; show clean button shapes without lettering.\n[Shot 5] At 00:09.500, Orbit from the side as paper flowers rise one by one into stepped tiers, keeping the speaker unobstructed.\n[Shot 6] At 00:12.000, Finish frontally on the complete speaker and blooming paper garden; two leaves nod softly on the final beat.\n\noverall_soundscape: Light paper flicks and a button click; music is off-screen with no dialogue.\n\nnon_diegetic_music: Lively funk bass and crisp drums with a short melodic motif.",
+  "seed": 2026092608,
+  "prompt_id": "193510e4-5af4-4541-a410-9d6e7ced9c40",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

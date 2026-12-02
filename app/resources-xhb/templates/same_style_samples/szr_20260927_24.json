@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in retro two-color comic animation with halftone paper texture. Main subject: an adult short-haired female conductor in a navy uniform. Featured object: a flying unlettered red ticket. Setting: a black-and-white comic night train. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A red ticket flies from the clip; the conductor misses it and immediately tracks it with her eyes.\n[Shot 2] At 00:02.500, Alternate comic panels of footsteps and train wheels as the ticket crosses their borders.\n[Shot 3] At 00:05.500, Chase the ticket down the aisle as racks and seats pass rapidly; it slips into the last row.\n[Shot 4] At 00:08.500, The conductor opens a seat curtain; a round white ghost raises the ticket and waves politely.\n[Shot 5] At 00:12.000, She smiles, punches and returns the ticket; pull through the window as the train enters a giant open comic book.\n\noverall_soundscape: Train wheels, footsteps, fluttering paper and a ticket punch; no speech.\n\nnon_diegetic_music: Light mystery jazz turning playful at the reveal.",
+  "seed": 2026092724,
+  "prompt_id": "900014ad-46c3-4a9b-9aa5-59a7eebdf75e",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

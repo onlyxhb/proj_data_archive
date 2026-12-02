@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in Chinese paper-cut shadow animation in red, black and ivory. Main subject: a red paper-cut crane with long black legs. Featured object: a gold circular paper ring. Setting: layered window cutouts and a glowing rice-paper screen. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. A red crane in a window pattern shakes free of a paper edge during a quick push-in.\n[Shot 2] At 00:02.500, Its black legs cross a folded bridge in a low track with distinct paper-layer shadows.\n[Shot 3] At 00:05.500, The crane folds its wings through the gold ring, which turns into a round window in a side follow.\n[Shot 4] At 00:08.500, Overhead, its spreading wings rotate; red feather pieces form petals as the background warms.\n[Shot 5] At 00:12.000, Pull back as it settles into a new window-cutout pattern, ending with one secret wingtip flick.\n\noverall_soundscape: A paper edge tearing, folded bridge clicks and light wind.\n\nnon_diegetic_music: Quick pipa plucks and crisp woodblocks.",
+  "seed": 2026092723,
+  "prompt_id": "9b4c7cd8-fa3c-4694-bfeb-88c7e0985ceb",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

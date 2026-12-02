@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 864,
+        "height": 480,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in miniature model cinematography in a warm golden cosmos. Main subject: a dark-green miniature steam train with golden windows. Featured object: a deep-blue ceramic teacup and small round saucer. Setting: a deep-blue tabletop with suspended paper stars. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. The train rushes from behind the cup handle along a circular saucer track. Track low beside it as golden windows pass.\n[Shot 2] At 00:02.000, Cut to spinning miniature wheels. Small steam puffs drift backward as the camera rises toward the engine.\n[Shot 3] At 00:04.500, Cut beside the cup rim as a paper star slides down. The train passes through the arch of the cup handle.\n[Shot 4] At 00:07.000, Cut overhead: the round track and swirling tea form concentric circles. Orbit the center as the train keeps circling outside.\n[Shot 5] At 00:09.500, Cut head-on as the train enters a ring of hanging stars. They light in sequence while the camera retreats ahead of the engine.\n[Shot 6] At 00:12.500, Pull rapidly wide to reveal the tabletop galaxy, with the full cup, saucer and train together; the train keeps moving until 15 seconds.\n\noverall_soundscape: Tiny wheel clicks, soft steam and rustling paper stars.\n\nnon_diegetic_music: Original brisk accordion, glockenspiel and plucked bass.",
+  "seed": 2026092517,
+  "prompt_id": "70320654-9505-4b48-88a1-b7cbc93735cd",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}

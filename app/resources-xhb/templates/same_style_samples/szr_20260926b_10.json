@@ -1,0 +1,32 @@
+{
+  "revision": 1,
+  "resolution": "480p",
+  "steps": 8,
+  "language": "en",
+  "video_quality": "full",
+  "style_lora": null,
+  "duration": 15,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 864,
+        "nb_frames": "360"
+      },
+      {
+        "codec_type": "audio",
+        "nb_frames": "470"
+      }
+    ],
+    "format": {
+      "duration": "15.000000"
+    }
+  },
+  "prompt": "integrated_multimodal_description: [Shot 1] A 15-second film in food stop-motion in a bright miniature amusement park. Main subject: no people. Featured object: a pale blue unlettered box of ring cereal and a white bowl. Setting: a sunny breakfast table with banana slices and strawberries forming a miniature slide. Keep designs consistent throughout, with brisk real-time action, no dialogue or lettering. Three cereal rings bounce from the box opening onto a banana-slice slide; follow the first ring.\n[Shot 2] At 00:02.000, Low cut: the rings roll through a strawberry tunnel, with crisp toasted texture and brisk motion.\n[Shot 3] At 00:04.500, Overhead bowl: rings drop into milk one by one, making small realistic white splashes.\n[Shot 4] At 00:07.000, Macro at the rim: a ring turns halfway on the milk surface as a strawberry slice lands nearby.\n[Shot 5] At 00:09.500, Pull back quickly as the fruit slide becomes a tidy breakfast arrangement and the pale blue box moves behind the bowl.\n[Shot 6] At 00:12.000, Window light frames the complete box and cereal bowl; one final ring hops into a spoon and settles.\n\noverall_soundscape: Crisp cereal taps, rolling rings and small milk splashes.\n\nnon_diegetic_music: Cheerful marimba and handclap rhythm without vocals.",
+  "seed": 2026092610,
+  "prompt_id": "317242f6-400e-4123-b12e-58724a35eddd",
+  "notes": "H3满血版 · 480p · 8步 · 15秒演示"
+}
