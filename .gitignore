@@ -66,3 +66,7 @@ out/
 app/models/**/*.pt
 app/models/**/*.safetensors
 app/models/**/*.bin
+
+# Sensitive config files (contain API keys/secrets)
+custom_llm/custom_llm.json
+*.json.local
