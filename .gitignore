@@ -61,3 +61,8 @@ out/
 *.tmp
 *.temp
 ~$*
+
+# Large binary models (exceed GitHub 100MB limit)
+app/models/**/*.pt
+app/models/**/*.safetensors
+app/models/**/*.bin
